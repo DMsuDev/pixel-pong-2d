@@ -7,6 +7,8 @@ Godot is not on `PATH`: `D:\INSTALLERS\GAME_ENGINES\Godot\Godot_v4.8-stable_win6
 ## Project layout
 
 - `scenes/`, `scripts/`, `assets/`, `tests/`, `tools/`: created when they get their first file.
+- `scenes/dev/test_room.tscn` (F6): test room to set off any power-up, weapon, train or effect. Only for development:
+  keep the `dev` folders out of the exports, and add a button there for each new mechanic.
 - Pixel art settings: 960x540 viewport, `viewport` stretch mode, integer scaling, nearest texture filter.
 - `addons/`, `.agents/`, `skills-lock.json` and `.claude/skills/` are local tooling and are not versioned.
 - The lines of `project.godot` that enable `godot_ai` (`[editor_plugins]` and the `_mcp_game_helper` autoload)
