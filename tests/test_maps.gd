@@ -9,6 +9,7 @@ func _play() -> void:
 		MatchSetup.map = i
 		await _start(false)
 		_test_map(NAMES[i])
+		await _test_prizes(NAMES[i])
 		# Nobody plays, so the match could end before the towers shoot.
 		_game.set_physics_process(false)
 		await _test_clock(NAMES[i])
@@ -49,6 +50,21 @@ func _test_map(map_name: String) -> void:
 
 
 ## The biggest second cart and a ball fit between its rails and the crystal.
+## The second cart is only a prize where it is not already there.
+func _test_prizes(map_name: String) -> void:
+	var items: Items = _game.get_node("%Items")
+	for side: int in [-1, 1]:
+		for i in 60:
+			items.scatter(Vector2(480, 290), side)
+		await _ticks(1)
+		var seen: Dictionary[StringName, bool] = {}
+		for power_up: PowerUp in items.find_children("*", "PowerUp", true, false):
+			seen[power_up.kind] = true
+			power_up.free()
+		_expect(seen.has(&"mirror"), map_name != "Dungeon", "%s: mirror prize for %d" % [map_name, side])
+		_expect(seen.size(), items.kinds.size() - int(map_name == "Dungeon"), "%s: every other prize for %d" % [map_name, side])
+
+
 func _is_clear_of_mirror_carts(crystal: Crystal) -> bool:
 	for team: Team in [_game.get_node("%RedTeam"), _game.get_node("%BlueTeam")]:
 		if absf(crystal.position.x - team.mirror_cart.global_position.x) < 37.0 + 17.0 + 24.0:
