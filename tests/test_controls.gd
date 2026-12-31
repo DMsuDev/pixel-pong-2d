@@ -16,7 +16,7 @@ func run(root: Node) -> Array[String]:
 	var old_settings: GameSettings = Settings.current
 	Settings.save_path = PATH
 	Controls.changed.connect(_count)
-	for test: Callable in [_test_pads, _test_device, _test_players, _test_forced, _test_buttons, _test_swaps, _test_saved, _test_page, _test_waiting]:
+	for test: Callable in [_test_pads, _test_device, _test_players, _test_forced, _test_buttons, _test_swaps, _test_saved, _test_page, _test_waiting, _test_menu_stick]:
 		Settings.current = GameSettings.new()
 		Controls.start_match(false)
 		_push(_key(KEY_SHIFT))
@@ -157,6 +157,58 @@ func _test_waiting() -> void:
 	_push(_button(JOY_BUTTON_Y, 0))
 	_expect([InputBindings.button_of(&"p1_parry"), parry.get_node("Icon").visible], [JOY_BUTTON_B, true], "waiting: a button cancels a key")
 	await _close_page(screen)
+
+
+## The time goes by hand, so that it does not depend on the frames.
+func _test_menu_stick() -> void:
+	var stick: MenuStick = Controls.get_node("MenuStick")
+	stick.set_process(false)
+	var screen := await _open_page()
+	screen.show_page(1)
+	var music: SettingRow = screen.find_child("Music", true, false)
+	var steps := [0]
+	music.changed.connect(func(_value: float) -> void: steps[0] += 1)
+	music.show_value(0.5)
+	music.grab_focus()
+	_tilt(stick, JOY_AXIS_LEFT_X, [0.2, 0.5, 0.7, 0.9, 1.0, 0.98, 1.0])
+	_expect(steps[0], 1, "menu stick: one push is one step")
+	_tilt(stick, JOY_AXIS_LEFT_X, [0.52, 0.48, 0.61, 0.4, 0.62])
+	_expect(steps[0], 1, "menu stick: a stick that shakes is still the same push")
+	_tilt(stick, JOY_AXIS_LEFT_X, [0.1, 0.9])
+	_expect(steps[0], 2, "menu stick: it counts again after it comes back")
+	stick._process(stick.repeat_delay - 0.05)
+	_expect(steps[0], 2, "menu stick: held, it waits")
+	stick._process(0.06)
+	stick._process(stick.repeat_interval)
+	_expect(steps[0], 4, "menu stick: and then repeats")
+	_tilt(stick, JOY_AXIS_LEFT_X, [0.0])
+	var moves := [0]
+	var count := func(_control: Control) -> void: moves[0] += 1
+	_root.gui_focus_changed.connect(count)
+	_tilt(stick, JOY_AXIS_LEFT_X, [0.5])
+	_tilt(stick, JOY_AXIS_LEFT_Y, [0.4, 0.8, 1.0, 0.55, 0.45, 0.55, 0.9])
+	_expect([moves[0], steps[0]], [1, 4], "menu stick: a diagonal only moves the longer way")
+	_tilt(stick, JOY_AXIS_LEFT_X, [0.0])
+	_tilt(stick, JOY_AXIS_LEFT_Y, [0.0])
+	_root.gui_focus_changed.disconnect(count)
+	screen.show_page(2)
+	var parry := _key_button(screen, &"p1_parry")
+	_push(_button(JOY_BUTTON_Y, 0))
+	parry.pressed.emit()
+	_tilt(stick, JOY_AXIS_LEFT_Y, [1.0, 0.0])
+	_expect(parry.text, "...", "menu stick: it does not cancel the wait for a button")
+	await _close_page(screen)
+	stick.set_process(true)
+
+
+## Moves a real stick, as the game reads it.
+func _tilt(stick: MenuStick, axis: JoyAxis, values: Array) -> void:
+	for value: float in values:
+		var event := _stick(value, 0)
+		event.axis = axis
+		Input.parse_input_event(event)
+		Input.flush_buffered_events()
+		stick._process(0.001)
 
 
 func _open_page() -> SettingsScreen:
