@@ -1,13 +1,13 @@
 # PixelPong2D
 
-2D pixel art ping pong game in Godot 4.8 (GL Compatibility, 480x270).
+2D pixel art ping pong game in Godot 4.8 (GL Compatibility, 640x360).
 There is no GDD yet: ask the user before assuming rules, modes or platforms.
 Godot is not on `PATH`: `D:\INSTALLERS\GAME_ENGINES\Godot\Godot_v4.8-stable_win64.exe`.
 
 ## Project layout
 
 - `scenes/`, `scripts/`, `assets/`, `tests/`, `tools/`: created when they get their first file.
-- Pixel art settings: 480x270 viewport, `viewport` stretch mode, integer scaling, nearest texture filter.
+- Pixel art settings: 640x360 viewport, `viewport` stretch mode, integer scaling, nearest texture filter.
 - `addons/`, `.agents/`, `skills-lock.json` and `.claude/skills/` are local tooling and are not versioned.
 - The lines of `project.godot` that enable `godot_ai` (`[editor_plugins]` and the `_mcp_game_helper` autoload)
   stay uncommitted: without the plugin a clone would fail.
@@ -31,7 +31,7 @@ Everything written about the project lives in `.claude/`, with English file name
 
 - `.claude/docs/gdd.md`: game design, written in Spanish.
 - `.claude/docs/art-style.md`: visual design rules, written in Spanish. It is the only place where the art style
-  is defined. Once it exists, import it here with `@docs/art-style.md`.
+  is defined and it is imported below: read it before drawing, and correct it there, not here.
 - `.claude/docs/specs/` and `.claude/docs/plans/`: superpowers specs and plans (instead of `docs/superpowers/`).
 - `.claude/previews/`: every preview picture made for the user. Not versioned.
 - Only `gdd.md` and `art-style.md` are in Spanish. Every other document is in English.
@@ -64,10 +64,15 @@ Always show the user what changed, without being asked. Look at each picture fir
 then open it for them (`Start-Process <path>`, or the `.claude/previews` folder when there are several) and give
 the full path in the reply.
 
-- Art is drawn by code: edit the `tools/draw_*.gd` script and run it, never the PNGs by hand.
+- Draw sprites and animations with the `aseprite` MCP server. Keep the `.aseprite` source next to its exported PNG,
+  edit the source and export again, never the PNG. Use absolute paths and `create_snapshot` before risky changes.
+- Repetitive or procedural art (floors, walls, large effects) can be generated with a `tools/draw_*.gd` script instead.
+- If `aseprite` is not connected, tell the user before drawing sprites another way.
 - Created or edited sprites: make an enlarged, numbered sheet with new and changed tiles marked.
 - Edited a scene's look or lighting: make a before and after. "Before" is where the branch left `main`,
   so make the pictures before merging.
+
+@docs/art-style.md
 
 ## Tests
 
