@@ -32,7 +32,7 @@ var _random := RandomNumberGenerator.new()
 func _initialize() -> void:
 	var folder := "res://assets/audio" if OS.get_cmdline_user_args().is_empty() else OS.get_cmdline_user_args()[0]
 	var failed := false
-	for sound: String in ["ui_move", "ui_confirm", "ui_back", "ball_hit", "wall_hit", "goal",
+	for sound: String in ["ui_move", "ui_confirm", "ui_back", "ball_hit", "wall_hit", "parry", "goal",
 			"train_warning", "cannon_aim", "cannon_lock", "cannon_shot",
 			"sign_drop", "sign_land", "sign_hoist"]:
 		_random.seed = SEED
@@ -72,6 +72,16 @@ func _wall_hit() -> PackedFloat32Array:
 	var sound := _silence(0.16)
 	_mix(sound, _strike(340.0, WOOD, 0.16), 0.0, 0.8)
 	_mix(sound, _noise(0.08, 0.35, 0.012), 0.0, 0.8)
+	return sound
+
+
+## Iron against the ball, brighter than a normal hit.
+func _parry() -> PackedFloat32Array:
+	var sound := _silence(0.7)
+	_mix(sound, _strike(210.0, WOOD, 0.2), 0.0, 0.6)
+	_mix(sound, _strike(740.0, IRON, 0.7), 0.0, 1.0)
+	_mix(sound, _strike(1110.0, IRON, 0.5), 0.03, 0.6)
+	_mix(sound, _noise(0.1, 0.4, 0.015), 0.0, 0.6)
 	return sound
 
 
