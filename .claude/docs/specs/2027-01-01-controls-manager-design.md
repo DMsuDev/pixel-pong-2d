@@ -13,6 +13,8 @@ gamepad, and nothing else could ask.
 - The Controls page of the settings changes as soon as the player touches the other device.
 - Gamepad buttons can be changed like the keys: the parry, the pause and the D-pad. The stick always moves.
   A button that is already in use is swapped, only among the actions that share a gamepad.
+- In the menus the stick works as a D-pad: one push is one step, and holding it repeats after a short wait. The node
+  `MenuStick` of the manager does it, and holds the distances and the times.
 - With one gamepad connected, "Single gamepad" chooses which player has it. Against the AI it is always player 1.
 - While the game waits for a button, a key or a click cancels, and the other way round.
 - In the scene of the manager: how far a stick has to move, how far the mouse has to move, the place of each icon in
