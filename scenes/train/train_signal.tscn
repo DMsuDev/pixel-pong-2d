@@ -1,10 +1,12 @@
 [gd_scene format=3 uid="uid://b7l3jjligrucj"]
 
+[ext_resource type="Material" path="res://assets/arena/lights/lit.tres" id="1_1ctfv"]
 [ext_resource type="SpriteFrames" uid="uid://cii0tk2vrhcfp" path="res://assets/train/train_signal.tres" id="1_g1ugf"]
 [ext_resource type="Script" uid="uid://gha6alil8dli" path="res://scripts/train/train_signal.gd" id="2_1ctfv"]
 [ext_resource type="Texture2D" uid="uid://cvxeo1pxqvgby" path="res://assets/arena/lights/light_bands.png" id="3_fb21m"]
 
 [node name="TrainSignal" type="AnimatedSprite2D" unique_id=2130609007]
+material = ExtResource("1_1ctfv")
 sprite_frames = ExtResource("1_g1ugf")
 animation = &"idle"
 script = ExtResource("2_1ctfv")

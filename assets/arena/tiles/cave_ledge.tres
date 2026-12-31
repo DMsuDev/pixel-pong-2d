@@ -8,3 +8,5 @@ shader_parameter/crack = Color(0.0902, 0.0784, 0.1216, 1)
 shader_parameter/rim = Color(0.4902, 0.4353, 0.4000, 1)
 shader_parameter/inset = 3.0
 shader_parameter/rough = 4.0
+shader_parameter/light_lift = 0.85
+shader_parameter/light_purity = 0.15

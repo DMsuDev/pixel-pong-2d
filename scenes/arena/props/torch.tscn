@@ -29,7 +29,7 @@ centered = false
 
 [node name="Light" type="PointLight2D" parent="." unique_id=1937071211 groups=["torch_lights"]]
 position = Vector2(6, -4)
-color = Color(1, 0.72, 0.3, 1)
+color = Color(1, 0.8392157, 0.52156866, 1)
 energy = 0.75
 shadow_enabled = true
 shadow_color = Color(0, 0, 0, 0.6)

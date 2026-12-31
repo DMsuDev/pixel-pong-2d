@@ -2,6 +2,7 @@ shader_type canvas_item;
 // Loose rocks with a natural outline for the walls of the cave. Paint the Wall terrain and this draws the stones.
 
 #include "res://assets/arena/tiles/cave.gdshaderinc"
+#include "res://assets/arena/lights/pixel_light.gdshaderinc"
 
 /// From the darkness to the lightest stone.
 uniform vec3 ramp[6] : source_color;

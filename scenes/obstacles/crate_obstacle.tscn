@@ -5,7 +5,8 @@
 [ext_resource type="Resource" path="res://assets/audio/cues/obstacle_land.tres" id="3_n0iti"]
 [ext_resource type="Resource" path="res://assets/audio/cues/obstacle_hit.tres" id="4_1rdir"]
 [ext_resource type="Resource" path="res://assets/audio/cues/obstacle_break.tres" id="5_mmgqm"]
-[ext_resource type="SpriteFrames" path="res://assets/obstacles/crate.tres" id="6_dc6r5"]
+[ext_resource type="SpriteFrames" uid="uid://doylfaims22mv" path="res://assets/obstacles/crate.tres" id="6_dc6r5"]
+[ext_resource type="Material" path="res://assets/arena/lights/lit.tres" id="6_n0iti"]
 [ext_resource type="OccluderPolygon2D" path="res://assets/arena/props/blocker_medium.tres" id="7_m5sjm"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fmpbv"]
@@ -22,6 +23,7 @@ break_cue = ExtResource("5_mmgqm")
 
 [node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=80627835]
 unique_name_in_owner = true
+material = ExtResource("6_n0iti")
 sprite_frames = ExtResource("6_dc6r5")
 animation = &"idle"
 

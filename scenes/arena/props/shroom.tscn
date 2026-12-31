@@ -1,10 +1,12 @@
 [gd_scene format=3 uid="uid://m8x4hl6f15tx"]
 
 [ext_resource type="SpriteFrames" uid="uid://cwmv50iegt2hm" path="res://assets/arena/props/shroom.tres" id="1_lucyr"]
+[ext_resource type="Material" path="res://assets/arena/lights/lit.tres" id="1_ms060"]
 [ext_resource type="Texture2D" uid="uid://cvxeo1pxqvgby" path="res://assets/arena/lights/light_bands.png" id="2_q2erl"]
 [ext_resource type="Script" uid="uid://dxod0pbvh6t3a" path="res://scripts/arena/living_light.gd" id="3_q2erl"]
 
 [node name="Shroom" type="AnimatedSprite2D" unique_id=944722657]
+material = ExtResource("1_ms060")
 sprite_frames = ExtResource("1_lucyr")
 animation = &"glow"
 autoplay = "glow"

@@ -5,6 +5,7 @@
 [ext_resource type="Resource" path="res://assets/audio/cues/cannon_lock.tres" id="3_txplb"]
 [ext_resource type="Resource" path="res://assets/audio/cues/cannon_shot.tres" id="4_qerhx"]
 [ext_resource type="Texture2D" uid="uid://b2rxevubuceh0" path="res://assets/cannon/gun.png" id="5_pa4kb"]
+[ext_resource type="Material" path="res://assets/arena/lights/lit.tres" id="5_styri"]
 [ext_resource type="Texture2D" uid="uid://3cw0knbr6ljb" path="res://assets/cannon/gun_n.png" id="6_fdrfv"]
 
 [sub_resource type="CanvasTexture" id="CanvasTexture_2n5ve"]
@@ -19,6 +20,7 @@ shot_cue = ExtResource("4_qerhx")
 
 [node name="Gun" type="Sprite2D" parent="." unique_id=1528036152]
 unique_name_in_owner = true
+material = ExtResource("5_styri")
 texture = SubResource("CanvasTexture_2n5ve")
 hframes = 8
 vframes = 8

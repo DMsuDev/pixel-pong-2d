@@ -2,6 +2,8 @@ shader_type canvas_item;
 // Moves the chains and the gears of the mirror rails with the carts. The links of the tiles repeat, so they slide inside
 // their own tile, and each gear shows one of its drawn turns.
 
+#include "res://assets/arena/lights/pixel_light.gdshaderinc"
+
 const float TILE = 20.0;
 // Godot leaves a pixel around each tile in the texture that it makes from the sheet.
 const float PADDING = 1.0;

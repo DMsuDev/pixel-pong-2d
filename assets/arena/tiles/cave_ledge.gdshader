@@ -2,6 +2,7 @@ shader_type canvas_item;
 // A worn step around the court of the cave. Paint the Curb terrain over the court.
 
 #include "res://assets/arena/tiles/cave.gdshaderinc"
+#include "res://assets/arena/lights/pixel_light.gdshaderinc"
 
 uniform vec3 crack : source_color = vec3(0.09, 0.075, 0.12);
 uniform vec3 rim : source_color = vec3(0.49, 0.435, 0.4);

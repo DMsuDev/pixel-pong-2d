@@ -1,6 +1,8 @@
 shader_type canvas_item;
 // Repaints the dark outline of a sprite, so the props match the floor of their map.
 
+#include "res://assets/arena/lights/pixel_light.gdshaderinc"
+
 /// Tone of the joints of the floor.
 uniform vec3 tone : source_color = vec3(0.1647, 0.1451, 0.1882);
 
