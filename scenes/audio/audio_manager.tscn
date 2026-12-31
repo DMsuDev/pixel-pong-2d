@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://8vgkgs21mda3"]
+
+[ext_resource type="Script" uid="uid://curq3myhanrqb" path="res://scripts/audio/audio_manager.gd" id="1_f113j"]
+
+[node name="AudioManager" type="Node" unique_id=177953061]
+process_mode = 3
+script = ExtResource("1_f113j")
+
+[node name="Voices" type="Node" parent="." unique_id=460369768]
+unique_name_in_owner = true
+
+[node name="Voice1" type="AudioStreamPlayer" parent="Voices" unique_id=2079564934]
+
+[node name="Voice2" type="AudioStreamPlayer" parent="Voices" unique_id=143688717]
+
+[node name="Voice3" type="AudioStreamPlayer" parent="Voices" unique_id=2018072668]
+
+[node name="Voice4" type="AudioStreamPlayer" parent="Voices" unique_id=1960813077]
+
+[node name="Voice5" type="AudioStreamPlayer" parent="Voices" unique_id=242270497]
+
+[node name="Voice6" type="AudioStreamPlayer" parent="Voices" unique_id=449715830]
+
+[node name="Voice7" type="AudioStreamPlayer" parent="Voices" unique_id=120623090]
+
+[node name="Voice8" type="AudioStreamPlayer" parent="Voices" unique_id=1540223616]
+
+[node name="Voice9" type="AudioStreamPlayer" parent="Voices" unique_id=1409650890]
+
+[node name="Voice10" type="AudioStreamPlayer" parent="Voices" unique_id=462311197]
+
+[node name="Voice11" type="AudioStreamPlayer" parent="Voices" unique_id=881817333]
+
+[node name="Voice12" type="AudioStreamPlayer" parent="Voices" unique_id=735769318]
+
+[node name="Voice13" type="AudioStreamPlayer" parent="Voices" unique_id=1166298534]
+
+[node name="Voice14" type="AudioStreamPlayer" parent="Voices" unique_id=625323992]
+
+[node name="Voice15" type="AudioStreamPlayer" parent="Voices" unique_id=383519445]
+
+[node name="Voice16" type="AudioStreamPlayer" parent="Voices" unique_id=1860855989]
+
+[node name="Music" type="Node" parent="." unique_id=108522214]
+unique_name_in_owner = true
+
+[node name="MusicA" type="AudioStreamPlayer" parent="Music" unique_id=1559204998]
+unique_name_in_owner = true
+bus = &"Music"
+
+[node name="MusicB" type="AudioStreamPlayer" parent="Music" unique_id=1547099316]
+unique_name_in_owner = true
+bus = &"Music"
