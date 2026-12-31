@@ -62,6 +62,10 @@ func _ready() -> void:
 	_prepare_serve(-1.0 if randf() < 0.5 else 1.0, first_serve_wait)
 
 
+func _process(_delta: float) -> void:
+	(%Map.get_child(0) as Arena).pull_chains(%RedTeam.chain_travel, %BlueTeam.chain_travel)
+
+
 func _physics_process(delta: float) -> void:
 	if state != State.SERVING:
 		return

@@ -27,6 +27,12 @@ var always_mirror := false:
 		always_mirror = value
 		_update_mirror()
 
+## How far down the carts have pulled the chain of the second rail.
+var chain_travel := 0.0
+
+## Cart that pulls the chain now, and where it was.
+var _puller: Cart
+var _puller_y := 0.0
 ## Time left of each power-up that is working.
 var _powers: Dictionary[StringName, float] = {}
 
@@ -40,6 +46,7 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	cart.steering = steering
 	mirror_cart.steering = -steering
+	_pull_chain()
 	for kind: StringName in _powers.keys():
 		_powers[kind] -= delta
 		if _powers[kind] <= 0.0:
@@ -110,6 +117,16 @@ func _update_mirror() -> void:
 func _line_up(back: Cart, other: Cart) -> void:
 	if other.is_working():
 		back.position.y = back.rail_top + back.rail_bottom - other.position.y
+
+
+func _pull_chain() -> void:
+	var carts := working_carts()
+	var puller: Cart = null if carts.is_empty() else carts[0]
+	# Another cart takes over from its own place, so the chain never jumps.
+	if puller != null and puller == _puller:
+		chain_travel += (puller.position.y - _puller_y) * (1.0 if puller == cart else -1.0)
+	_puller = puller
+	_puller_y = 0.0 if puller == null else puller.position.y
 
 
 func _attract(delta: float) -> void:

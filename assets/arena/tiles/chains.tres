@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/arena/tiles/chains.gdshader" id="1"]
+[ext_resource type="Texture2D" uid="uid://h06etq4qvsit" path="res://assets/arena/tiles/rails.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://cjfpv3vnstuwd" path="res://assets/arena/tiles/rails_n.png" id="3"]
+
+[resource]
+shader = ExtResource("1")
+shader_parameter/sheet = ExtResource("2")
+shader_parameter/sheet_normal = ExtResource("3")

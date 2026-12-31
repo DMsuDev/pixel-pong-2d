@@ -12,6 +12,8 @@ func _play() -> void:
 		# Nobody plays, so the match could end before the towers shoot.
 		_game.set_physics_process(false)
 		await _test_clock(NAMES[i])
+		if NAMES[i] == "Dungeon":
+			await _test_chain()
 		if NAMES[i] == "Castle":
 			await _test_towers()
 		await _stop()
@@ -75,6 +77,24 @@ func _test_clock(map_name: String) -> void:
 	var last := day_night.color
 	day_night.hour = 0.0
 	_expect(day_night.color.is_equal_approx(last), true, "%s: the next day starts where this one ends" % map_name)
+
+
+## The chain goes with the main cart, and with the other one while the main one is broken.
+func _test_chain() -> void:
+	var team: Team = _game.get_node("%BlueTeam")
+	team.cart.position.y = 200.0
+	team.mirror_cart.position.y = 379.0
+	await _ticks(2)
+	var from := team.chain_travel
+	team.cart.position.y += 30.0
+	await _ticks(2)
+	_expect(is_equal_approx(team.chain_travel - from, 30.0), true, "chain: it follows the cart")
+	team.cart.take_shot()
+	await _ticks(2)
+	_expect(is_equal_approx(team.chain_travel - from, 30.0), true, "chain: it stays when the cart breaks")
+	team.mirror_cart.position.y -= 20.0
+	await _ticks(2)
+	_expect(is_equal_approx(team.chain_travel - from, 50.0), true, "chain: it follows the second cart")
 
 
 ## Both towers shoot for the whole match, each one at the player of the other side.

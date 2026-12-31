@@ -35,5 +35,10 @@ func first_hour() -> float:
 	return %DayNight.cycle.start_hours[starts_at]
 
 
+## Moves the chains of the second rails. Each number is how far down that player has pulled.
+func pull_chains(left: float, right: float) -> void:
+	(%Chains.material as ShaderMaterial).set_shader_parameter(&"pulled", Vector2(left, right))
+
+
 func _update_rails() -> void:
 	%MirrorRails.visible = rails == Rails.TWO
