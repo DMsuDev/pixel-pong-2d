@@ -7,19 +7,19 @@
 diffuse_texture = ExtResource("1_b0yb2")
 normal_texture = ExtResource("2_4so88")
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_of8uv"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_idle"]
 atlas = SubResource("CanvasTexture_31ig8")
-region = Rect2(0, 31, 40, 31)
+region = Rect2(0, 0, 56, 48)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_svjm8"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_cracked"]
 atlas = SubResource("CanvasTexture_31ig8")
-region = Rect2(0, 0, 40, 31)
+region = Rect2(56, 0, 56, 48)
 
 [resource]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_of8uv")
+"texture": SubResource("AtlasTexture_cracked")
 }],
 "loop": 1,
 "name": &"cracked",
@@ -27,7 +27,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_svjm8")
+"texture": SubResource("AtlasTexture_idle")
 }],
 "loop": 1,
 "name": &"idle",

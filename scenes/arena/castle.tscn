@@ -38,12 +38,12 @@ rendering_quadrant_size = 6
 
 [node name="Holes" type="TileMapLayer" parent="." unique_id=2003802928]
 material = ExtResource("2_2j7m6")
-tile_map_data = PackedByteArray("AAAmAAgAAAAAAAgAAAASABQAAAABAAkAAAARABQAAAACAAgAAAA=")
+tile_map_data = PackedByteArray("AAAmAAgAAAAAAAgAAAA=")
 tile_set = ExtResource("2_dvap2")
 
 [node name="Details" type="TileMapLayer" parent="." unique_id=1357655707]
 material = ExtResource("2_2j7m6")
-tile_map_data = PackedByteArray("AAAJAAgAAAAAABYAAAASABEAAAABABYAAAAMAA4AAAACABYAAAAeAAkAAAADABYAAAAlABIAAAABABYAAAAhAA8AAAAAABYAAAAQABUAAAAGABYAAAAfAAcAAAAGABYAAAAKAAwAAAAHABYAAAAlAA0AAAAIABYAAAAbABAAAAAFABYAAAAUAAwAAAAFABYAAAAFABgAAAALABYAAAAqABgAAAALABYAAAA=")
+tile_map_data = PackedByteArray("AAAJAAgAAAAAABYAAAASABEAAAABABYAAAAMAA4AAAACABYAAAAeAAkAAAADABYAAAAlABIAAAABABYAAAAhAA8AAAAAABYAAAAKAAwAAAAHABYAAAAlAA0AAAAIABYAAAAFABgAAAALABYAAAAqABgAAAALABYAAAA=")
 tile_set = ExtResource("2_dvap2")
 
 [node name="Liquid" type="TileMapLayer" parent="." unique_id=1948246928]
@@ -114,12 +114,6 @@ position = Vector2(798, 66)
 
 [node name="BannerBlue3" parent="Props" unique_id=1398107816 instance=ExtResource("4_qu22l")]
 position = Vector2(888, 66)
-
-[node name="Crater1" parent="Props" unique_id=1814803580 instance=ExtResource("5_vgn0t")]
-position = Vector2(330, 330)
-
-[node name="Crater2" parent="Props" unique_id=1019327197 instance=ExtResource("5_vgn0t")]
-position = Vector2(590, 190)
 
 [node name="Crater3" parent="Props" unique_id=1487543072 instance=ExtResource("5_vgn0t")]
 position = Vector2(212, 172)
@@ -219,7 +213,7 @@ shows_front = false
 
 [node name="DayNight" type="CanvasModulate" parent="." unique_id=1027815248]
 unique_name_in_owner = true
-color = Color(0.31, 0.35, 0.68, 1)
+color = Color(0.28, 0.37, 0.76, 1)
 script = ExtResource("11_h8uu3")
 cycle = ExtResource("12_2l4st")
 

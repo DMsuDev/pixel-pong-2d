@@ -7,9 +7,16 @@
 [ext_resource type="Resource" path="res://assets/audio/cues/obstacle_break.tres" id="5_omwas"]
 [ext_resource type="SpriteFrames" uid="uid://bsxa05f0fhn4o" path="res://assets/obstacles/spikes.tres" id="6_botie"]
 [ext_resource type="Material" path="res://assets/arena/lights/lit.tres" id="6_fcgug"]
+[ext_resource type="Texture2D" path="res://assets/obstacles/obstacle_shadow.png" id="shadow"]
+[ext_resource type="SpriteFrames" path="res://assets/obstacles/spikes_rim.tres" id="rim"]
+[ext_resource type="Texture2D" uid="uid://cvxeo1pxqvgby" path="res://assets/arena/lights/light_bands.png" id="light"]
+[ext_resource type="Script" uid="uid://dxod0pbvh6t3a" path="res://scripts/arena/living_light.gd" id="living"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_rim"]
+light_mode = 1
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fcgug"]
-size = Vector2(34, 20)
+size = Vector2(40, 24)
 
 [node name="SpikesObstacle" type="StaticBody2D" unique_id=706433745 groups=["obstacles"]]
 collision_layer = 32
@@ -20,11 +27,34 @@ land_cue = ExtResource("3_f74xm")
 hit_cue = ExtResource("4_4qt7a")
 break_cue = ExtResource("5_omwas")
 
+[node name="Shadow" type="Sprite2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(0, 13)
+texture = ExtResource("shadow")
+hframes = 3
+
 [node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=80627835]
 unique_name_in_owner = true
 material = ExtResource("6_fcgug")
 sprite_frames = ExtResource("6_botie")
 animation = &"idle"
+
+[node name="Rim" type="AnimatedSprite2D" parent="Sprite"]
+unique_name_in_owner = true
+material = SubResource("CanvasItemMaterial_rim")
+sprite_frames = ExtResource("rim")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="Light" type="PointLight2D" parent="."]
+color = Color(1, 0.8392157, 0.52156866, 1)
+energy = 0.5
+texture = ExtResource("light")
+texture_scale = 0.7
+height = 40.0
+script = ExtResource("living")
+depth = 0.4
+pulse_time = 1.0
 
 [node name="Shape" type="CollisionShape2D" parent="." unique_id=151795520]
 unique_name_in_owner = true

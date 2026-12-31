@@ -74,7 +74,7 @@ func _test_cargo() -> void:
 		_expect(distance >= 70.0 and distance <= 160.0, true, "cargo: out of the rails, at %.0f px" % distance)
 		_expect(obstacle.position.y > 150.0 and obstacle.position.y < 430.0, true, "cargo: in the court")
 		for other: Obstacle in obstacles:
-			_expect(other == obstacle or other.position.distance_to(obstacle.position) >= 44.0, true, "cargo: they do not overlap")
+			_expect(other == obstacle or other.position.distance_to(obstacle.position) >= 52.0, true, "cargo: they do not overlap")
 	for i in 20:
 		_items.drop(Vector2(480, randf_range(160, 420)))
 	_expect(_group(&"obstacles").size() <= 6, true, "cargo: never more than six")
@@ -91,6 +91,7 @@ func _test_obstacle() -> void:
 		if degrees == 0.0:
 			_expect(_ball.velocity.x < 0.0, true, "obstacle: the ball goes back")
 			_expect(obstacle.get_node("%Sprite").animation, &"cracked", "obstacle: cracks first")
+			_expect(obstacle.get_node("%Rim").animation, &"cracked", "obstacle: its border cracks too")
 	await _ticks(2)
 	_expect(is_instance_valid(obstacle), false, "obstacle: breaks with the second hit")
 

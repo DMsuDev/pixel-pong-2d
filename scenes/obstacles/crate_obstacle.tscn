@@ -8,9 +8,16 @@
 [ext_resource type="SpriteFrames" uid="uid://doylfaims22mv" path="res://assets/obstacles/crate.tres" id="6_dc6r5"]
 [ext_resource type="Material" path="res://assets/arena/lights/lit.tres" id="6_n0iti"]
 [ext_resource type="OccluderPolygon2D" path="res://assets/arena/props/blocker_medium.tres" id="7_m5sjm"]
+[ext_resource type="Texture2D" path="res://assets/obstacles/obstacle_shadow.png" id="shadow"]
+[ext_resource type="SpriteFrames" path="res://assets/obstacles/crate_rim.tres" id="rim"]
+[ext_resource type="Texture2D" uid="uid://cvxeo1pxqvgby" path="res://assets/arena/lights/light_bands.png" id="light"]
+[ext_resource type="Script" uid="uid://dxod0pbvh6t3a" path="res://scripts/arena/living_light.gd" id="living"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_rim"]
+light_mode = 1
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fmpbv"]
-size = Vector2(24, 24)
+size = Vector2(28, 28)
 
 [node name="CrateObstacle" type="StaticBody2D" unique_id=706433745 groups=["obstacles"]]
 collision_layer = 32
@@ -21,11 +28,34 @@ land_cue = ExtResource("3_n0iti")
 hit_cue = ExtResource("4_1rdir")
 break_cue = ExtResource("5_mmgqm")
 
+[node name="Shadow" type="Sprite2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(0, 13)
+texture = ExtResource("shadow")
+hframes = 3
+
 [node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=80627835]
 unique_name_in_owner = true
 material = ExtResource("6_n0iti")
 sprite_frames = ExtResource("6_dc6r5")
 animation = &"idle"
+
+[node name="Rim" type="AnimatedSprite2D" parent="Sprite"]
+unique_name_in_owner = true
+material = SubResource("CanvasItemMaterial_rim")
+sprite_frames = ExtResource("rim")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="Light" type="PointLight2D" parent="."]
+color = Color(1, 0.8392157, 0.52156866, 1)
+energy = 0.5
+texture = ExtResource("light")
+texture_scale = 0.7
+height = 40.0
+script = ExtResource("living")
+depth = 0.4
+pulse_time = 1.0
 
 [node name="Shape" type="CollisionShape2D" parent="." unique_id=151795520]
 unique_name_in_owner = true
