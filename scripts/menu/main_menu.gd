@@ -53,15 +53,13 @@ func _on_landed(hanging: HangingSign, force: float) -> void:
 
 
 func _open_setup(setup: SetupMenu) -> void:
-	%Menu.close()
-	await %Menu.hoisted
+	await %Menu.close_with_a_crash()
 	%Backdrop.show_map(setup.chosen_map())
 	setup.open(true)
 
 
 func _open_settings() -> void:
-	%Menu.close()
-	await %Menu.hoisted
+	await %Menu.close_with_a_crash()
 	%SettingsScreen.open()
 	await %SettingsScreen.closed
 	%Menu.open(false)

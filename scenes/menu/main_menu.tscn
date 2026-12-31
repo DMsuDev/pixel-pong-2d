@@ -8,6 +8,7 @@
 [ext_resource type="Script" uid="uid://dv3g0jh7gbtj1" path="res://scripts/ui/hanging_menu.gd" id="7_1bw8o"]
 [ext_resource type="Resource" path="res://assets/audio/cues/ui_move.tres" id="8_q78k2"]
 [ext_resource type="Resource" path="res://assets/audio/cues/ui_confirm.tres" id="9_neoyv"]
+[ext_resource type="Resource" path="res://assets/audio/cues/ball_hit.tres" id="9_si58d"]
 [ext_resource type="Resource" path="res://assets/ui/hanging_motion.tres" id="10_wof4p"]
 [ext_resource type="Texture2D" uid="uid://bip70l4wnh6lm" path="res://assets/ui/chain_link.png" id="11_fgrcj"]
 [ext_resource type="Resource" path="res://assets/audio/cues/sign_drop.tres" id="12_ofc3y"]
@@ -54,6 +55,7 @@ unique_name_in_owner = true
 script = ExtResource("7_1bw8o")
 move_cue = ExtResource("8_q78k2")
 confirm_cue = ExtResource("9_neoyv")
+crash_cue = ExtResource("9_si58d")
 motion = ExtResource("10_wof4p")
 chain_link = ExtResource("11_fgrcj")
 drop_cue = ExtResource("12_ofc3y")

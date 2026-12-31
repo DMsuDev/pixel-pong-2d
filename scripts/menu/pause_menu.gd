@@ -38,8 +38,7 @@ func _resume() -> void:
 
 
 func _open_settings() -> void:
-	%Menu.close()
-	await %Menu.hoisted
+	await %Menu.close_with_a_crash()
 	%SettingsScreen.open()
 	await %SettingsScreen.closed
 	%Menu.open(false)

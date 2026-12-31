@@ -51,6 +51,8 @@ func _test_main_menu() -> void:
 	_press("ui_cancel")
 	await _wait(1.2)
 	_expect(_focus_owner(), "Settings", "main menu: the focus comes back to the settings sign")
+	_expect(menu.get_node("%Menu").signs.any(func(sign: HangingSign) -> bool: return sign.is_cut), false,
+		"main menu: the signs that fell are back")
 	await _remove(menu)
 
 

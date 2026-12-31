@@ -43,8 +43,7 @@ func _start() -> void:
 	MatchSetup.map = chosen_map()
 	if versus_ai:
 		MatchSetup.difficulty = %Difficulty.index
-	close_with_a_crash()
-	await hoisted
+	await close_with_a_crash()
 	started.emit()
 
 
