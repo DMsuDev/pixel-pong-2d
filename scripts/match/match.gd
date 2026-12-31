@@ -53,6 +53,7 @@ func _ready() -> void:
 	%Items.balls_wanted.connect(add_balls)
 	for team: Team in [%RedTeam, %BlueTeam]:
 		team.power_started.connect(_show_mirror_rails.unbind(1))
+		team.mirror_lost.connect(_on_mirror_lost)
 		team.power_ended.connect(_show_mirror_rails.unbind(1))
 		team.power_ended.connect(func(_kind: StringName) -> void: Audio.play(power_end_cue))
 	%LeftGoal.body_entered.connect(_on_goal_entered.bind(-1))
@@ -133,8 +134,13 @@ func _load_map() -> void:
 
 
 func _show_mirror_rails() -> void:
-	var is_shown: bool = _has_mirror_rails or %RedTeam.has_power(&"mirror") or %BlueTeam.has_power(&"mirror")
-	%Map.get_child(0).rails = Arena.Rails.TWO if is_shown else Arena.Rails.ONE
+	var map: Arena = %Map.get_child(0)
+	map.show_rail(-1, _has_mirror_rails or %RedTeam.has_power(&"mirror"), %RedTeam.mirror_cart.position.y)
+	map.show_rail(1, _has_mirror_rails or %BlueTeam.has_power(&"mirror"), %BlueTeam.mirror_cart.position.y)
+
+
+func _on_mirror_lost(at: Vector2) -> void:
+	%Map.get_child(0).tear_rail(at)
 
 
 func _prepare_serve(side: float, wait: float) -> void:

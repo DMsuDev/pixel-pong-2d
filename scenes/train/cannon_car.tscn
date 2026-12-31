@@ -23,10 +23,12 @@ shape = SubResource("RectangleShape2D_2jylk")
 
 [node name="LeftCannon" parent="." unique_id=905447072 instance=ExtResource("3_0jr7q")]
 unique_name_in_owner = true
+goes_first = true
 position = Vector2(0, -28)
 rest_angle = 3.14159
 
 [node name="RightCannon" parent="." unique_id=81108935 instance=ExtResource("3_0jr7q")]
 unique_name_in_owner = true
+goes_first = true
 position = Vector2(0, 9)
 target_side = 1

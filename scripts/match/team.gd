@@ -4,6 +4,8 @@ extends Node2D
 
 signal power_started(kind: StringName)
 signal power_ended(kind: StringName)
+## A cannon ball destroyed the cart of the power-up, and its rail with it.
+signal mirror_lost(at: Vector2)
 
 @export var cart: Cart
 ## Cart of the inner rail. It moves opposite to the other one.
@@ -39,6 +41,7 @@ var _powers: Dictionary[StringName, float] = {}
 
 func _ready() -> void:
 	cart.came_back.connect(_line_up.bind(cart, mirror_cart))
+	mirror_cart.broke.connect(_lose_mirror)
 	mirror_cart.came_back.connect(_line_up.bind(mirror_cart, cart))
 	_update()
 
@@ -111,6 +114,13 @@ func _update_mirror() -> void:
 	if is_wanted and not mirror_cart.is_present:
 		_line_up(mirror_cart, cart)
 	mirror_cart.is_present = is_wanted
+
+
+## The rail of a power-up goes away with its cart. The one of a map stays.
+func _lose_mirror() -> void:
+	if has_power(&"mirror") and not always_mirror:
+		mirror_lost.emit(mirror_cart.global_position)
+		_end(&"mirror")
 
 
 ## Both carts mirror each other again after one of them was broken.

@@ -33,7 +33,7 @@ func aim(side: int) -> Shot:
 	var carts := team_of(side).working_carts()
 	if not is_open or carts.is_empty():
 		return null
-	return _add(carts[0])
+	return _add(carts.pick_random())
 
 
 ## Ends every shot, for the end of the match.
@@ -43,9 +43,12 @@ func close() -> void:
 		shot.queue_free()
 
 
-## Only one locked or flying shot for each player.
+## Only one locked or flying shot for each player. The train is only here for a moment, so it goes before the towers.
 func can_lock(shot: Shot) -> bool:
-	return danger(shot.cart.side) == null
+	if danger(shot.cart.side) != null:
+		return false
+	return shot.goes_first or not find_children("*", "Shot", false, false).any(func(other: Shot) -> bool:
+		return other.goes_first and other.stage == Shot.Stage.AIMING and other.cart.side == shot.cart.side)
 
 
 ## The next cannon ball that a player has to avoid, or null.
@@ -74,6 +77,7 @@ func _add(cart: Cart) -> Shot:
 	var shot: Shot = shot_scene.instantiate()
 	shot.cart = cart
 	shot.arrived.connect(_on_arrived)
+	shot.blocked.connect(_on_blocked)
 	add_child(shot)
 	return shot
 
@@ -101,6 +105,13 @@ func _on_arrived(shot: Shot) -> void:
 			Audio.play(miss_cue)
 
 
+func _on_blocked(shot: Shot, obstacle: Obstacle) -> void:
+	shot.queue_free()
+	add_effect(&"impact", shot.bullet())
+	Audio.play(miss_cue)
+	obstacle.break_apart()
+
+
 func _send_back(shot: Shot) -> void:
 	var rival := -shot.cart.side
 	var carts := team_of(rival).working_carts()
@@ -115,6 +126,6 @@ func _send_back(shot: Shot) -> void:
 			other.stage = Shot.Stage.AIMING
 		elif other.stage == Shot.Stage.FLYING:
 			last = maxf(last, other.time_left)
-	var back := _add(carts[0])
+	var back := _add(carts.pick_random())
 	back.aim(Vector2(shot.cart.front(), shot.cart.global_position.y))
 	back.fire(last + gap if last > 0.0 else 0.0)

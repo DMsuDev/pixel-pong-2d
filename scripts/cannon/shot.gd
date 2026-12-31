@@ -3,6 +3,8 @@ extends Node2D
 ## One cannon ball, from the moment someone aims with it. It shows where it will land.
 
 signal arrived(shot: Shot)
+## Something in the court was in the way.
+signal blocked(shot: Shot, obstacle: Obstacle)
 
 enum Stage { AIMING, LOCKED, FLYING }
 
@@ -33,11 +35,11 @@ var from := Vector2.ZERO
 var to := Vector2.ZERO
 ## Time until it arrives. Before the shot, it does not count yet.
 var time_left := INF
+## The other cannons wait until this one has shot.
+var goes_first := false
 
 var _flight_time := 0.0
 var _clock := 0.0
-## Each ball is only pushed once.
-var _touched: Array[Ball] = []
 
 
 func _ready() -> void:
@@ -48,8 +50,8 @@ func _physics_process(delta: float) -> void:
 	_clock += delta
 	if stage == Stage.FLYING:
 		time_left -= delta
-		_push_balls()
-		if time_left <= 0.0:
+		_meet_obstacles()
+		if time_left <= 0.0 and is_physics_processing():
 			set_physics_process(false)
 			arrived.emit(self)
 	var is_on := stage != Stage.LOCKED or fmod(_clock, blink * 2.0) < blink
@@ -104,12 +106,12 @@ func reaches_cart() -> bool:
 	return cart.is_working() and absf(cart.global_position.y - to.y) < cart.half_height() + radius
 
 
-func _push_balls() -> void:
-	for ball: Ball in get_tree().get_nodes_in_group(&"balls"):
-		var way := ball.global_position - bullet()
-		if ball.is_physics_processing() and ball not in _touched and way.length() < radius + ball.radius():
-			_touched.append(ball)
-			ball.deflect(way)
+func _meet_obstacles() -> void:
+	for obstacle: Obstacle in get_tree().get_nodes_in_group(&"obstacles"):
+		if obstacle.stops(bullet(), radius):
+			set_physics_process(false)
+			blocked.emit(self, obstacle)
+			return
 
 
 func _dot(at: Vector2, size: float, color: Color) -> void:

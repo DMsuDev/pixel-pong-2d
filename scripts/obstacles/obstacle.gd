@@ -3,6 +3,8 @@ extends StaticBody2D
 ## Something that the train leaves in the court. It falls, gets in the way and breaks.
 
 @export var hits := 2
+## A cannon ball this close to the middle hits it.
+@export_custom(PROPERTY_HINT_NONE, "suffix:px") var shot_reach := 18.0
 
 @export_group("Fall")
 @export_custom(PROPERTY_HINT_NONE, "suffix:px") var fall_height := 60.0
@@ -48,6 +50,11 @@ func take_ball(_ball: Ball) -> void:
 	%Sprite.play(&"cracked")
 	%Rim.play(&"cracked")
 	Audio.play(hit_cue)
+
+
+## Whether a cannon ball hits it here. One that is still falling does not count.
+func stops(at: Vector2, radius: float) -> bool:
+	return _is_on_the_floor and not is_queued_for_deletion() and global_position.distance_to(at) < shot_reach + radius
 
 
 func break_apart() -> void:

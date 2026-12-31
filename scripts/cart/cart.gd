@@ -76,7 +76,11 @@ var is_present := true:
 		if value == is_present:
 			return
 		is_present = value
-		visible = value
+		if value:
+			is_broken = false
+			%Sprite.play(&"idle")
+		# A broken one stays until its pieces have fallen.
+		visible = value or is_broken
 		_update_collision()
 
 var _break_left := 0.0
@@ -84,6 +88,8 @@ var _safe_left := 0.0
 var _speed := 0.0
 var _window_left := 0.0
 var _wait_left := 0.0
+## This parry has already sent something back.
+var _has_parried := false
 
 
 func _ready() -> void:
@@ -114,7 +120,7 @@ func _physics_process(delta: float) -> void:
 	_wait_left = maxf(_wait_left - delta, 0.0)
 	if _window_left > 0.0:
 		_window_left -= delta
-		if _window_left <= 0.0:
+		if _window_left <= 0.0 and not _has_parried:
 			_wait_left = parry_wait
 
 
@@ -127,17 +133,17 @@ func steering_to(y: float) -> float:
 
 
 func can_parry() -> bool:
-	return is_working() and _window_left <= 0.0 and _wait_left <= 0.0
+	return is_working() and (_window_left <= 0.0 or _has_parried) and _wait_left <= 0.0
 
 
 func is_working() -> bool:
 	return is_present and not is_broken
 
 
-## A cannon ball arrives at the cart.
+## A cannon ball arrives at the cart. A parry sends back everything that comes while it lasts.
 func take_shot() -> ShotResult:
 	if _window_left > 0.0:
-		_window_left = 0.0
+		_has_parried = true
 		return ShotResult.PARRIED
 	if _safe_left > 0.0:
 		return ShotResult.SAFE
@@ -149,13 +155,14 @@ func parry() -> void:
 	if not can_parry():
 		return
 	_window_left = parry_window
+	_has_parried = false
 	%Sprite.play(&"parry")
 
 
 ## The ball touches the cart. Returns whether it was parried.
 func take_ball() -> bool:
 	if _window_left > 0.0:
-		_window_left = 0.0
+		_has_parried = true
 		return true
 	%Sprite.play(&"hit")
 	return false
@@ -200,6 +207,8 @@ func _break() -> void:
 
 func _come_back() -> void:
 	is_broken = false
+	if not is_present:
+		return
 	_safe_left = safe_time
 	%Sprite.play(&"respawn")
 	_update_collision()
@@ -208,6 +217,7 @@ func _come_back() -> void:
 
 
 func _on_animation_finished() -> void:
+	visible = is_present
 	%Sprite.play(&"wreck" if is_broken else &"idle")
 
 

@@ -52,8 +52,12 @@ func _physics_process(delta: float) -> void:
 	if _ball == null:
 		place = _power_up_height(cart, place)
 	_watch_shots(delta)
-	if _will_dodge and _shot.cart == cart:
-		place = _safe_height(cart, place)
+	if _will_dodge:
+		# When the shot goes to the mirror cart, the place is measured from the other end of the rail.
+		var is_mirrored := _shot.cart != cart
+		place = cart.rail_top + cart.rail_bottom - place if is_mirrored else place
+		place = _safe_height(_shot.cart, place)
+		place = cart.rail_top + cart.rail_bottom - place if is_mirrored else place
 	# The mirror cart moves the other way.
 	team.steering = cart.steering_to(place) * (1.0 if cart == team.cart else -1.0)
 	if _will_parry and _time_to_arrive(_ball, cart) < cart.parry_window / 2.0:

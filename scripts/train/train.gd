@@ -63,8 +63,6 @@ func load_cars(chosen: Array[TrainCar]) -> void:
 		if place >= 0:
 			car.position.y = places[place]
 		car.refill()
-		if car is CannonCar:
-			car.drift = Vector2(0.0, speed)
 
 
 func _advance(delta: float) -> void:
