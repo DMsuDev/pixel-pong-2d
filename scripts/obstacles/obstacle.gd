@@ -48,7 +48,7 @@ func take_ball(_ball: Ball) -> void:
 		break_apart()
 		return
 	%Sprite.play(&"cracked")
-	%Rim.play(&"cracked")
+	%Glint.play(&"cracked")
 	Audio.play(hit_cue)
 
 

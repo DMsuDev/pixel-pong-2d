@@ -4,7 +4,6 @@
 [ext_resource type="Script" uid="uid://be3q8i0blqkd4" path="res://scripts/arena/arena.gd" id="1_3wgp0"]
 [ext_resource type="TileSet" uid="uid://6n0d2h8kuwiy" path="res://assets/arena/tiles/tavern.tres" id="2_sdu07"]
 [ext_resource type="PackedScene" uid="uid://ppymideme702" path="res://scenes/arena/props/crate.tscn" id="3_2xo2v"]
-[ext_resource type="Material" path="res://assets/arena/props/outline_tavern.tres" id="3_ccu53"]
 [ext_resource type="Material" path="res://assets/arena/tiles/chains.tres" id="3_ivhxa"]
 [ext_resource type="Script" uid="uid://fyefr7yr5njn" path="res://scripts/arena/prop_group.gd" id="4_ivhxa"]
 [ext_resource type="PackedScene" uid="uid://cvrt6u8rwntfi" path="res://scenes/arena/props/barrel.tscn" id="4_wpfnl"]
@@ -84,7 +83,6 @@ rendering_quadrant_size = 6
 
 [node name="Props" type="Node2D" parent="." unique_id=1358235707]
 unique_name_in_owner = true
-material = ExtResource("3_ccu53")
 script = ExtResource("4_ivhxa")
 ground = ExtResource("5_3tb7c")
 
@@ -263,7 +261,6 @@ position = Vector2(190, 40)
 position = Vector2(770, 40)
 
 [node name="Torches" type="Node2D" parent="." unique_id=53266582]
-material = ExtResource("3_ccu53")
 script = ExtResource("4_ivhxa")
 ground = ExtResource("5_3tb7c")
 wall_bottom = 100.0

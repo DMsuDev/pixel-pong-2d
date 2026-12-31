@@ -16,7 +16,6 @@
 [ext_resource type="PackedScene" uid="uid://cvrt6u8rwntfi" path="res://scenes/arena/props/barrel.tscn" id="7_n0vo5"]
 [ext_resource type="PackedScene" uid="uid://b40al5b7urn1u" path="res://scenes/arena/props/skull.tscn" id="8_p4wb5"]
 [ext_resource type="Script" uid="uid://fyefr7yr5njn" path="res://scripts/arena/prop_group.gd" id="9_58r5a"]
-[ext_resource type="Material" path="res://assets/arena/props/outline_cavern.tres" id="9_78p6k"]
 [ext_resource type="PackedScene" uid="uid://r1op7v81wf5r" path="res://scenes/obstacles/crystal_violet.tscn" id="9_biu5g"]
 [ext_resource type="PackedScene" uid="uid://708kchju7d2d" path="res://scenes/obstacles/crystal_ice.tscn" id="10_1nmuh"]
 [ext_resource type="Texture2D" uid="uid://gwfjf01rjvi8" path="res://assets/arena/props/ground_cavern.png" id="10_42rke"]
@@ -105,7 +104,6 @@ rendering_quadrant_size = 6
 
 [node name="Props" type="Node2D" parent="." unique_id=1358235707]
 unique_name_in_owner = true
-material = ExtResource("9_78p6k")
 script = ExtResource("9_58r5a")
 ground = ExtResource("10_42rke")
 
@@ -243,7 +241,6 @@ cycle = ExtResource("18_78p6k")
 
 [node name="Torches" type="Node2D" parent="." unique_id=53266582]
 z_index = 1
-material = ExtResource("9_78p6k")
 
 [node name="Torch1" parent="Torches" unique_id=572845710 instance=ExtResource("14_eyixf")]
 position = Vector2(425, 60)
