@@ -1,0 +1,93 @@
+# Estilo de arte
+
+Pixel art medieval de taberna desgastada, visto desde arriba. La piedra es fría, y la madera y el fuego son cálidos.
+Las imágenes de referencia son `.claude/previews/32_big_tavern_day.png` y `.claude/previews/32_big_tavern_night.png`.
+
+## Paleta
+
+Los sprites se dibujan solo con estos colores, de la sombra a la luz. La iluminación puede teñirlos en pantalla. Las sombras van hacia violeta o azul y las luces hacia dorado.
+
+- Piedra: `#1f1a2b` `#332c42` `#4a4258` `#645b6c` `#82777f` `#a59a94` `#cbbfa9`
+- Madera: `#2e1a2b` `#4b2a34` `#6e3f3a` `#935a42` `#b5784b` `#d49a5c` `#eec07c`
+- Hierro: `#20203a` `#383c5c` `#586484` `#8494a8` `#b6c4c8` `#eef0dc`
+- Hierro negro, locomotora: `#0f0d13` `#1c1a20` `#2c2a30` `#444147` `#6f6a6c` `#b0a89c`
+- Tierra bajo las vías y las tablas rotas: `#17131f` `#241d2b` `#352b38` `#4a3e46` `#625458`
+- Musgo: `#16242a` `#223a34` `#35573d` `#527a45`
+- Rojo, jugador 1: `#4a1236` `#84203f` `#c03a42` `#e8664c` `#f9a06c`
+- Azul, jugador 2: `#1e2058` `#2b438c` `#3b74bc` `#58a8d8` `#a0dce4`
+- Fuego: `#6e1c34` `#b43a2c` `#e86a28` `#f8a53a` `#fcd868` `#fff6cc`
+- Verde: `#1c4040` `#2f7048` `#64a84c` `#b4d868` `#ecf6b0`
+- Cristal violeta: `#2a1648` `#4e2a86` `#8048c0` `#b884e8` `#ecd0ff`
+- Roca de caverna: `#17141f` `#2a2530` `#423a42` `#5e5352` `#7d6f66` `#a39483`
+- Piedra de castillo: `#221f2e` `#3c3a4c` `#5d5b6a` `#82807f` `#a8a494` `#ccc6ac`
+- Hueso: `#3a2f3a` `#6c5c58` `#a3927c` `#d4c6a4` `#f2ead0`
+- Agua: `#0f1a2c` `#16304a` `#22536b` `#3f8a96` `#9ad8d0`
+- Humo: `#332c42` `#574e62` `#756b78` `#978c93`
+- Sombra del interior de los muros: `#0b0911` `#100d18` `#171322` `#201b2d`
+- Tonos intermedios para suelos y ladrillos: `#574e62` `#7f4c3e` `#a2684a` `#ab704a` `#c3884f`
+
+## Reglas
+
+- Cada material se sombrea con su propia familia. Una sombra de madera nunca usa grises de piedra.
+- La luz viene de arriba a la izquierda.
+- Todo lo que se mueve o se puede golpear lleva un contorno de 1 px en `#1f1a2b`. Los suelos no lo llevan.
+- El blanco cálido `#fff6cc` se reserva para lo importante: el núcleo de la pelota, el parry, los golpes y los iconos.
+- La trama de puntos solo une dos bandas de color. No se rellena un área entera con ella, salvo al reaparecer.
+- Rojo y azul identifican a los jugadores. El decorado no los usa en piezas grandes cerca de la cancha.
+- La pelota tiene que ser lo más visible de la pantalla, también sobre la madera clara.
+
+## Volumen y materiales
+
+- Ninguna pieza es un rectángulo de color liso. Cada una tiene altura: biseles, curvas y sombras de unas partes sobre otras.
+- Los objetos se ven desde arriba y un poco de frente, así que enseñan la tapa y la cara delantera.
+- Madera: tablones separados, vetas y tono distinto en cada tabla.
+- Hierro: canto claro arriba y remaches.
+- Tela: pliegues verticales, ribete de latón y emblema.
+- Piedra: bloques con junta oscura y bisel, cada uno de un solo tono. Gemas y cristal: un brillo pequeño arriba a la izquierda.
+- Nada de ruido ni manchas al azar: cada píxel suelto tiene que ser algo reconocible, como un clavo, una veta o musgo.
+- Barriles, cajas y antorchas comparten luz, sombra y contorno con la sala. No pueden parecer pegados encima.
+- Un detalle que no se distingue a tamaño real se quita.
+- El humo es claro y se deshace en trozos. No puede tapar la pelota ni el tren.
+
+## Luz
+
+- Los sprites con volumen llevan un mapa de normales, para que la pelota, las antorchas y las explosiones los iluminen.
+- El fuego, el humo y los destellos no lo llevan, porque la luz no los sombrea.
+- La luz cae en bandas de color planas, sin degradados suaves.
+- Los objetos altos proyectan sombra desde cada antorcha y desde la pelota.
+- Cada vagoneta lleva su propia luz, para que se distinga también de noche.
+
+## Día y noche
+
+- La partida pasa por amanecer, día, atardecer y noche, y vuelve a empezar. La duración del ciclo es ajustable.
+- El sol y la luna entran por las mismas ventanas con rejas. Los rayos giran con la hora y llevan polvo.
+- De día la luz es cálida y las antorchas alumbran poco. De noche todo se enfría y mandan las antorchas y la luna.
+- El cambio es gradual. La pelota, las vagonetas y los marcadores se leen igual de bien a cualquier hora.
+
+## Tiles y hojas de sprites
+
+Los mapas se pintan en el editor con tiles. Ningún mapa es una imagen fija.
+
+- Cada tile mide 20x20. Las tablas y los ladrillos encajan en esa medida.
+- Muro, bordillo, suelo roto y líquido tienen los 47 casos de bordes y esquinas, también las piezas de un solo tile.
+- Los suelos traen un bloque de 6x4 variantes que se repite sin costuras.
+- Los cuatro temas usan la misma posición para cada tile, así que un mapa cambia de tema al cambiar la textura.
+- La vía tiene tramos rectos, gastados, curvas, cruce y topes. La cadena y los engranajes del raíl espejo van en piezas aparte.
+- Los barriles, las antorchas, los estandartes y demás objetos son sprites sueltos, con fondo transparente.
+- Cada objeto tiene una hoja: una fila por animación y todos los fotogramas del mismo tamaño.
+- El agua y la lava tienen 6 fotogramas. El bloque de 47 casos se repite de lado, una vez por fotograma.
+- La pelota está dibujada en 32 direcciones, con 4 fotogramas cada una, para no rotarla en el motor.
+- Cada hoja lleva al lado su mapa de normales, con la misma distribución. El fuego, el humo y los destellos no lo necesitan.
+
+## Tamaños
+
+La pantalla mide 960x540 y nada se escala ni se rota fuera de la rejilla de píxeles. Son tamaños de lienzo.
+
+- Tile: 20x20. Un mapa que llena la pantalla mide 48x27 tiles.
+- Vagoneta: 96x84, con sitio para el parry y los restos.
+- Locomotora: 58x128. Vagones: 56x100. Vagón cañón: 112x100.
+- Pelota: 80x80, con la estela incluida. Bala de cañón: 16x16.
+- Power-ups: 24x28, con su sombra. Barriles y cajas: unos 20x22.
+- Explosión y parry: 80x80. Impacto: 56x56. Fogonazo y recogida: 48x48. Diana: 40x36.
+- Humo: 32x40. Llama de antorcha: 16x24.
+- Torre con cañón: 60x64. Cristal: 34x34.

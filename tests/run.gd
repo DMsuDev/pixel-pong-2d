@@ -1,0 +1,57 @@
+## Runs the headless test suites.
+## Usage: godot --headless --path . --script tests/run.gd -- <name>
+## Names: tiles (terrains, liquid animation and painted cells), settings (saved values),
+## input (actions and key changes), audio (sounds and music),
+## signs (hanging signs), menus (menu, settings and pause),
+## mouse (areas that the mouse can press).
+## No name runs them all.
+extends SceneTree
+
+const SUITES: Dictionary[String, String] = {
+	"tiles": "res://tests/test_tiles.gd",
+	"settings": "res://tests/test_settings.gd",
+	"input": "res://tests/test_input.gd",
+	"audio": "res://tests/test_audio.gd",
+	"signs": "res://tests/test_signs.gd",
+	"menus": "res://tests/test_menus.gd",
+	"mouse": "res://tests/test_mouse.gd",
+}
+
+
+func _initialize() -> void:
+	var names := OS.get_cmdline_user_args()
+	if names.is_empty():
+		names = PackedStringArray(SUITES.keys())
+	var logger := ScriptErrorLogger.new()
+	OS.add_logger(logger)
+	# Nodes only get _ready once the tree is running.
+	await process_frame
+	var failures := 0
+	for suite_name in names:
+		if suite_name not in SUITES:
+			printerr("unknown suite: ", suite_name)
+			failures += 1
+			continue
+		var errors: Array[String] = []
+		logger.errors.clear()
+		var suite: GDScript = load(SUITES[suite_name])
+		if suite != null and suite.can_instantiate():
+			errors = await suite.new().run(root)
+		else:
+			errors.append("the suite does not compile")
+		errors.append_array(logger.errors)
+		for error in errors:
+			printerr(suite_name, ": ", error)
+		failures += errors.size()
+		print(suite_name, ": ", "ok" if errors.is_empty() else "FAILED")
+	quit(1 if failures else 0)
+
+
+## A script error stops a test halfway without failing it, so each one counts as a failure.
+class ScriptErrorLogger extends Logger:
+	var errors: Array[String] = []
+
+	func _log_error(_function: String, file: String, line: int, code: String, rationale: String,
+			_editor_notify: bool, error_type: int, _backtraces: Array[ScriptBacktrace]) -> void:
+		if error_type == ERROR_TYPE_SCRIPT:
+			errors.append("script error at %s:%d: %s" % [file, line, rationale if rationale else code])

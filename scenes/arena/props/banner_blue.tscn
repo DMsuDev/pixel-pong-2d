@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://b6s33c6kiwqe7"]
+
+[ext_resource type="Texture2D" uid="uid://cosu61qygwku6" path="res://assets/arena/props/banner_blue.png" id="1_8di46"]
+[ext_resource type="Texture2D" uid="uid://byye5ht7c2cu1" path="res://assets/arena/props/banner_blue_n.png" id="2_57dxn"]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_thflw"]
+diffuse_texture = ExtResource("1_8di46")
+normal_texture = ExtResource("2_57dxn")
+
+[node name="BannerBlue" type="Sprite2D" unique_id=1095061577]
+texture = SubResource("CanvasTexture_thflw")
+centered = false

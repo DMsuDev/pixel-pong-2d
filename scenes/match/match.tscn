@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://dd7b3utyc0b5c"]
+
+[ext_resource type="PackedScene" uid="uid://p2ux3dlo77sp" path="res://scenes/menu/backdrop.tscn" id="1_klj7n"]
+[ext_resource type="PackedScene" uid="uid://brv4tt3g523rx" path="res://scenes/menu/pause_menu.tscn" id="2_h1ndw"]
+
+[node name="Match" type="Node2D" unique_id=1946754551]
+
+[node name="Backdrop" parent="." unique_id=255603808 instance=ExtResource("1_klj7n")]
+quiet = false
+
+[node name="PauseMenu" parent="." unique_id=1518650747 instance=ExtResource("2_h1ndw")]

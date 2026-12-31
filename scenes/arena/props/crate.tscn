@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://ppymideme702"]
+
+[ext_resource type="Texture2D" uid="uid://fbusk2sdcv61" path="res://assets/arena/props/crate.png" id="1_2bjme"]
+[ext_resource type="Texture2D" uid="uid://hc5fpokhimkr" path="res://assets/arena/props/crate_n.png" id="2_sm6bh"]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_4vfv4"]
+diffuse_texture = ExtResource("1_2bjme")
+normal_texture = ExtResource("2_sm6bh")
+
+[node name="Crate" type="Sprite2D" unique_id=1695429026]
+texture = SubResource("CanvasTexture_4vfv4")
+centered = false

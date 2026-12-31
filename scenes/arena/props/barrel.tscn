@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://cvrt6u8rwntfi"]
+
+[ext_resource type="Texture2D" uid="uid://btln0j2nlk5nt" path="res://assets/arena/props/barrel.png" id="1_rwl7e"]
+[ext_resource type="Texture2D" uid="uid://dicvv2yltrm71" path="res://assets/arena/props/barrel_n.png" id="2_tjgtl"]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_083mi"]
+diffuse_texture = ExtResource("1_rwl7e")
+normal_texture = ExtResource("2_tjgtl")
+
+[node name="Barrel" type="Sprite2D" unique_id=1081971485]
+texture = SubResource("CanvasTexture_083mi")
+centered = false

@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://c1ilrondfc5sa"]
+
+[ext_resource type="Texture2D" uid="uid://culpmr21b4hw4" path="res://assets/arena/props/anvil.png" id="1_325x0"]
+[ext_resource type="Texture2D" uid="uid://yfx28djmfes4" path="res://assets/arena/props/anvil_n.png" id="2_mto3h"]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_l2imj"]
+diffuse_texture = ExtResource("1_325x0")
+normal_texture = ExtResource("2_mto3h")
+
+[node name="Anvil" type="Sprite2D" unique_id=1307099805]
+texture = SubResource("CanvasTexture_l2imj")
+centered = false

@@ -1,0 +1,206 @@
+[gd_resource type="Theme" format=3 uid="uid://g47ogfvo3row"]
+
+[ext_resource type="Texture2D" uid="uid://cjb5ytyootchu" path="res://assets/ui/button.png" id="button"]
+[ext_resource type="Texture2D" uid="uid://bqi30puljux5v" path="res://assets/ui/button_focus.png" id="button_focus"]
+[ext_resource type="FontFile" uid="uid://cic2x62vgexux" path="res://assets/ui/font/tavern_font.fnt" id="font"]
+[ext_resource type="Texture2D" uid="uid://dxms4t40ca57d" path="res://assets/ui/groove.png" id="groove"]
+[ext_resource type="Texture2D" uid="uid://dmh4bvsvjj458" path="res://assets/ui/hint.png" id="hint"]
+[ext_resource type="Texture2D" uid="uid://bbp4gclqwgr8f" path="res://assets/ui/keycap.png" id="keycap"]
+[ext_resource type="Texture2D" uid="uid://60romdn426n4" path="res://assets/ui/keycap_focus.png" id="keycap_focus"]
+[ext_resource type="Texture2D" uid="uid://dun6y3sf8iaow" path="res://assets/ui/knob.png" id="knob"]
+[ext_resource type="Texture2D" uid="uid://bxvknd4h3fplk" path="res://assets/ui/knob_focus.png" id="knob_focus"]
+[ext_resource type="Texture2D" uid="uid://basihewm3fkfe" path="res://assets/ui/sign.png" id="sign"]
+[ext_resource type="Texture2D" uid="uid://bungmix1rr5yx" path="res://assets/ui/sign_focus.png" id="sign_focus"]
+
+[sub_resource type="StyleBoxEmpty" id="empty"]
+
+[sub_resource type="StyleBoxTexture" id="sign"]
+content_margin_left = 16.0
+content_margin_top = 4.0
+content_margin_right = 16.0
+content_margin_bottom = 4.0
+texture = ExtResource("sign")
+texture_margin_left = 16.0
+texture_margin_top = 8.0
+texture_margin_right = 16.0
+texture_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxTexture" id="sign_focus"]
+content_margin_left = 16.0
+content_margin_top = 4.0
+content_margin_right = 16.0
+content_margin_bottom = 4.0
+texture = ExtResource("sign_focus")
+texture_margin_left = 16.0
+texture_margin_top = 8.0
+texture_margin_right = 16.0
+texture_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxFlat" id="fill"]
+bg_color = Color(0.709804, 0.470588, 0.294118, 1)
+border_width_left = 4
+border_width_top = 5
+border_width_bottom = 5
+border_color = Color(0, 0, 0, 0)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="fill_focus"]
+bg_color = Color(0.972549, 0.647059, 0.227451, 1)
+border_width_left = 4
+border_width_top = 5
+border_width_bottom = 5
+border_color = Color(0, 0, 0, 0)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxTexture" id="groove"]
+content_margin_left = 0.0
+content_margin_top = 7.0
+content_margin_right = 0.0
+content_margin_bottom = 7.0
+texture = ExtResource("groove")
+texture_margin_left = 5.0
+texture_margin_top = 6.0
+texture_margin_right = 5.0
+texture_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxTexture" id="hint"]
+content_margin_left = 14.0
+content_margin_top = 6.0
+content_margin_right = 14.0
+content_margin_bottom = 6.0
+texture = ExtResource("hint")
+texture_margin_left = 6.0
+texture_margin_top = 6.0
+texture_margin_right = 6.0
+texture_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxTexture" id="keycap"]
+content_margin_left = 10.0
+content_margin_top = 4.0
+content_margin_right = 10.0
+content_margin_bottom = 4.0
+texture = ExtResource("keycap")
+texture_margin_left = 8.0
+texture_margin_top = 6.0
+texture_margin_right = 8.0
+texture_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxTexture" id="keycap_focus"]
+content_margin_left = 10.0
+content_margin_top = 4.0
+content_margin_right = 10.0
+content_margin_bottom = 4.0
+texture = ExtResource("keycap_focus")
+texture_margin_left = 8.0
+texture_margin_top = 6.0
+texture_margin_right = 8.0
+texture_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxFlat" id="row"]
+content_margin_left = 24.0
+content_margin_right = 24.0
+bg_color = Color(0, 0, 0, 0)
+
+[sub_resource type="StyleBoxFlat" id="row_focus"]
+content_margin_left = 24.0
+content_margin_right = 24.0
+bg_color = Color(0.294118, 0.164706, 0.203922, 1)
+anti_aliasing = false
+border_width_left = 4
+border_width_right = 4
+border_color = Color(0.972549, 0.647059, 0.227451, 1)
+
+[sub_resource type="StyleBoxTexture" id="button"]
+content_margin_left = 16.0
+content_margin_top = 4.0
+content_margin_right = 16.0
+content_margin_bottom = 4.0
+texture = ExtResource("button")
+texture_margin_left = 16.0
+texture_margin_top = 8.0
+texture_margin_right = 16.0
+texture_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxTexture" id="button_focus"]
+content_margin_left = 16.0
+content_margin_top = 4.0
+content_margin_right = 16.0
+content_margin_bottom = 4.0
+texture = ExtResource("button_focus")
+texture_margin_left = 16.0
+texture_margin_top = 8.0
+texture_margin_right = 16.0
+texture_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxFlat" id="frame"]
+bg_color = Color(0, 0, 0, 0)
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.964706, 0.8, 1)
+anti_aliasing = false
+
+[resource]
+default_font = ExtResource("font")
+default_font_size = 16
+ArrowButton/base_type = &"Button"
+ArrowButton/colors/font_hover_color = Color(0.988235, 0.847059, 0.407843, 1)
+ArrowButton/styles/disabled = SubResource("empty")
+ArrowButton/styles/focus = SubResource("empty")
+ArrowButton/styles/hover = SubResource("empty")
+ArrowButton/styles/normal = SubResource("empty")
+ArrowButton/styles/pressed = SubResource("empty")
+Button/colors/font_color = Color(0.831373, 0.776471, 0.643137, 1)
+Button/colors/font_disabled_color = Color(0.831373, 0.776471, 0.643137, 1)
+Button/colors/font_focus_color = Color(1, 0.964706, 0.8, 1)
+Button/colors/font_hover_color = Color(0.831373, 0.776471, 0.643137, 1)
+Button/colors/font_hover_pressed_color = Color(1, 0.964706, 0.8, 1)
+Button/colors/font_pressed_color = Color(1, 0.964706, 0.8, 1)
+Button/colors/font_shadow_color = Color(0.121569, 0.101961, 0.168627, 1)
+Button/constants/shadow_offset_x = 2
+Button/constants/shadow_offset_y = 2
+Button/styles/disabled = SubResource("sign")
+Button/styles/focus = SubResource("sign_focus")
+Button/styles/hover = SubResource("sign")
+Button/styles/hover_pressed = SubResource("sign_focus")
+Button/styles/normal = SubResource("sign")
+Button/styles/pressed = SubResource("sign_focus")
+HSlider/icons/grabber = ExtResource("knob")
+HSlider/icons/grabber_disabled = ExtResource("knob")
+HSlider/icons/grabber_highlight = ExtResource("knob_focus")
+HSlider/styles/grabber_area = SubResource("fill")
+HSlider/styles/grabber_area_highlight = SubResource("fill_focus")
+HSlider/styles/slider = SubResource("groove")
+Hint/base_type = &"PanelContainer"
+Hint/styles/panel = SubResource("hint")
+KeyButton/base_type = &"Button"
+KeyButton/styles/disabled = SubResource("keycap")
+KeyButton/styles/focus = SubResource("keycap_focus")
+KeyButton/styles/hover = SubResource("keycap")
+KeyButton/styles/hover_pressed = SubResource("keycap_focus")
+KeyButton/styles/normal = SubResource("keycap")
+KeyButton/styles/pressed = SubResource("keycap_focus")
+Label/colors/font_color = Color(0.831373, 0.776471, 0.643137, 1)
+Label/colors/font_shadow_color = Color(0.121569, 0.101961, 0.168627, 1)
+Label/constants/line_spacing = 6
+Label/constants/shadow_offset_x = 2
+Label/constants/shadow_offset_y = 2
+PanelContainer/styles/panel = SubResource("row")
+SettingRowFocus/base_type = &"PanelContainer"
+SettingRowFocus/styles/panel = SubResource("row_focus")
+SmallButton/base_type = &"Button"
+SmallButton/styles/disabled = SubResource("button")
+SmallButton/styles/focus = SubResource("button_focus")
+SmallButton/styles/hover = SubResource("button")
+SmallButton/styles/hover_pressed = SubResource("button_focus")
+SmallButton/styles/normal = SubResource("button")
+SmallButton/styles/pressed = SubResource("button_focus")
+TabButton/base_type = &"Button"
+TabButton/styles/disabled = SubResource("button")
+TabButton/styles/focus = SubResource("frame")
+TabButton/styles/hover = SubResource("button")
+TabButton/styles/hover_pressed = SubResource("button_focus")
+TabButton/styles/normal = SubResource("button")
+TabButton/styles/pressed = SubResource("button_focus")

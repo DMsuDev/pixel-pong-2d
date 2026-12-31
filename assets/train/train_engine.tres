@@ -1,0 +1,44 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://chi2pgbw1ib3j"]
+
+[ext_resource type="Texture2D" uid="uid://utm1p2oyp1xj" path="res://assets/train/train_engine.png" id="1_7580p"]
+[ext_resource type="Texture2D" uid="uid://e5cu22vhwmbk" path="res://assets/train/train_engine_n.png" id="2_pxsk8"]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_523dy"]
+diffuse_texture = ExtResource("1_7580p")
+normal_texture = ExtResource("2_pxsk8")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ghem6"]
+atlas = SubResource("CanvasTexture_523dy")
+region = Rect2(0, 0, 58, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n8hyo"]
+atlas = SubResource("CanvasTexture_523dy")
+region = Rect2(58, 0, 58, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uw3fg"]
+atlas = SubResource("CanvasTexture_523dy")
+region = Rect2(116, 0, 58, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pba2s"]
+atlas = SubResource("CanvasTexture_523dy")
+region = Rect2(174, 0, 58, 128)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ghem6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n8hyo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uw3fg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pba2s")
+}],
+"loop": 1,
+"name": &"run",
+"speed": 14.285714285714286
+}]

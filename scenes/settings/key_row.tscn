@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://de3kruehmsry1"]
+
+[ext_resource type="Theme" uid="uid://g47ogfvo3row" path="res://assets/ui/tavern_theme.tres" id="1_d61kx"]
+[ext_resource type="Script" uid="uid://dt8wt12pv85ah" path="res://scripts/settings/key_row.gd" id="2_g52uv"]
+[ext_resource type="Script" uid="uid://cxd4xh48r3qhv" path="res://scripts/settings/key_button.gd" id="3_d8xms"]
+
+[node name="KeyRow" type="PanelContainer" unique_id=151563167]
+custom_minimum_size = Vector2(624, 38)
+theme = ExtResource("1_d61kx")
+script = ExtResource("2_g52uv")
+
+[node name="Line" type="HBoxContainer" parent="." unique_id=433882988]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Line" unique_id=1760284525]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(240, 0)
+layout_mode = 2
+
+[node name="FirstPlace" type="CenterContainer" parent="Line" unique_id=724980079]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="First" type="Button" parent="Line/FirstPlace" unique_id=357793624]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(34, 26)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_type_variation = &"KeyButton"
+script = ExtResource("3_d8xms")
+
+[node name="SecondPlace" type="CenterContainer" parent="Line" unique_id=98029501]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Second" type="Button" parent="Line/SecondPlace" unique_id=274333524]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(34, 26)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_type_variation = &"KeyButton"
+script = ExtResource("3_d8xms")

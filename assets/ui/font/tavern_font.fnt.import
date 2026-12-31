@@ -1,0 +1,17 @@
+[remap]
+
+importer="font_data_bmfont"
+type="FontFile"
+uid="uid://cic2x62vgexux"
+path="res://.godot/imported/tavern_font.fnt-9236a4dc21b06776f85caccb8dd38792.fontdata"
+
+[deps]
+
+source_file="res://assets/ui/font/tavern_font.fnt"
+dest_files=["res://.godot/imported/tavern_font.fnt-9236a4dc21b06776f85caccb8dd38792.fontdata"]
+
+[params]
+
+fallbacks=[]
+compress=true
+scaling_mode=1

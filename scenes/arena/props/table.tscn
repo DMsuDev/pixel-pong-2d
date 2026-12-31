@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://cptprsqg7d6sm"]
+
+[ext_resource type="Texture2D" uid="uid://byxcfcov7xtgc" path="res://assets/arena/props/table.png" id="1_xlwgk"]
+[ext_resource type="Texture2D" uid="uid://ddhudfnkf4lck" path="res://assets/arena/props/table_n.png" id="2_tupxm"]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_6bcu7"]
+diffuse_texture = ExtResource("1_xlwgk")
+normal_texture = ExtResource("2_tupxm")
+
+[node name="Table" type="Sprite2D" unique_id=1305531122]
+texture = SubResource("CanvasTexture_6bcu7")
+centered = false
