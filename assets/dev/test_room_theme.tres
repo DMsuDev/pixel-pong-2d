@@ -1,6 +1,6 @@
-[gd_resource type="Theme" format=3]
+[gd_resource type="Theme" format=3 uid="uid://b00n76mrwk2pf"]
 
-[ext_resource type="FontFile" path="res://assets/ui/font/tavern_font.fnt" id="font"]
+[ext_resource type="FontFile" uid="uid://cic2x62vgexux" path="res://assets/ui/font/tavern_font.fnt" id="font"]
 
 [sub_resource type="StyleBoxFlat" id="normal"]
 content_margin_left = 6.0
@@ -52,26 +52,26 @@ anti_aliasing = false
 [resource]
 default_font = ExtResource("font")
 default_font_size = 16
-Button/styles/normal = SubResource("normal")
-Button/styles/hover = SubResource("hover")
-Button/styles/pressed = SubResource("pressed")
-Button/styles/hover_pressed = SubResource("pressed")
-Button/styles/disabled = SubResource("normal")
 Button/colors/font_color = Color(0.8314, 0.7765, 0.6431, 1)
 Button/colors/font_hover_color = Color(0.8314, 0.7765, 0.6431, 1)
-Button/colors/font_pressed_color = Color(1, 0.9647, 0.8, 1)
 Button/colors/font_hover_pressed_color = Color(1, 0.9647, 0.8, 1)
-OptionButton/styles/normal = SubResource("normal")
-OptionButton/styles/hover = SubResource("hover")
-OptionButton/styles/pressed = SubResource("pressed")
-OptionButton/styles/hover_pressed = SubResource("pressed")
-OptionButton/styles/disabled = SubResource("normal")
-OptionButton/colors/font_color = Color(0.8314, 0.7765, 0.6431, 1)
-OptionButton/colors/font_hover_color = Color(0.8314, 0.7765, 0.6431, 1)
-OptionButton/colors/font_pressed_color = Color(1, 0.9647, 0.8, 1)
-OptionButton/colors/font_hover_pressed_color = Color(1, 0.9647, 0.8, 1)
-Label/colors/font_color = Color(0.6471, 0.6039, 0.5804, 1)
-PanelContainer/styles/panel = SubResource("panel")
-VBoxContainer/constants/separation = 4
+Button/colors/font_pressed_color = Color(1, 0.9647, 0.8, 1)
+Button/styles/disabled = SubResource("normal")
+Button/styles/hover = SubResource("hover")
+Button/styles/hover_pressed = SubResource("pressed")
+Button/styles/normal = SubResource("normal")
+Button/styles/pressed = SubResource("pressed")
 HFlowContainer/constants/h_separation = 4
 HFlowContainer/constants/v_separation = 4
+Label/colors/font_color = Color(0.6471, 0.6039, 0.5804, 1)
+OptionButton/colors/font_color = Color(0.8314, 0.7765, 0.6431, 1)
+OptionButton/colors/font_hover_color = Color(0.8314, 0.7765, 0.6431, 1)
+OptionButton/colors/font_hover_pressed_color = Color(1, 0.9647, 0.8, 1)
+OptionButton/colors/font_pressed_color = Color(1, 0.9647, 0.8, 1)
+OptionButton/styles/disabled = SubResource("normal")
+OptionButton/styles/hover = SubResource("hover")
+OptionButton/styles/hover_pressed = SubResource("pressed")
+OptionButton/styles/normal = SubResource("normal")
+OptionButton/styles/pressed = SubResource("pressed")
+PanelContainer/styles/panel = SubResource("panel")
+VBoxContainer/constants/separation = 4

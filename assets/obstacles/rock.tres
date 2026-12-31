@@ -7,13 +7,13 @@
 diffuse_texture = ExtResource("1_7kdq3")
 normal_texture = ExtResource("2_6g8mk")
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_idle"]
-atlas = SubResource("CanvasTexture_qayim")
-region = Rect2(0, 0, 56, 48)
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_cracked"]
 atlas = SubResource("CanvasTexture_qayim")
 region = Rect2(56, 0, 56, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_idle"]
+atlas = SubResource("CanvasTexture_qayim")
+region = Rect2(0, 0, 56, 48)
 
 [resource]
 animations = [{

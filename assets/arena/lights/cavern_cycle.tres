@@ -19,5 +19,4 @@ script = ExtResource("1")
 ambient = SubResource("Ambient")
 rays = SubResource("Rays")
 torch_energy = SubResource("Torches")
-torch_reach = 1.4
 widest_tilt = 0.0

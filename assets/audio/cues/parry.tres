@@ -1,14 +1,14 @@
-[gd_resource type="Resource" script_class="SoundCue" format=3]
+[gd_resource type="Resource" script_class="SoundCue" format=3 uid="uid://ciphv0hc7mknc"]
 
 [ext_resource type="Script" uid="uid://dj0d7ewi6drc3" path="res://scripts/audio/sound_cue.gd" id="1"]
-[ext_resource type="AudioStream" path="res://assets/audio/sfx/parry_1.wav" id="s1"]
-[ext_resource type="AudioStream" path="res://assets/audio/sfx/parry_2.wav" id="s2"]
-[ext_resource type="AudioStream" path="res://assets/audio/sfx/parry_3.wav" id="s3"]
-[ext_resource type="AudioStream" path="res://assets/audio/sfx/parry_4.wav" id="s4"]
-[ext_resource type="AudioStream" path="res://assets/audio/sfx/parry_5.wav" id="s5"]
+[ext_resource type="AudioStream" uid="uid://bi33gnw4lg3c7" path="res://assets/audio/sfx/parry_1.wav" id="s1"]
+[ext_resource type="AudioStream" uid="uid://ccdyehmgrhtr" path="res://assets/audio/sfx/parry_2.wav" id="s2"]
+[ext_resource type="AudioStream" uid="uid://c5oroecod6ks2" path="res://assets/audio/sfx/parry_3.wav" id="s3"]
+[ext_resource type="AudioStream" uid="uid://bfjphsjhedyjk" path="res://assets/audio/sfx/parry_4.wav" id="s4"]
+[ext_resource type="AudioStream" uid="uid://co6dtv6u7ndt6" path="res://assets/audio/sfx/parry_5.wav" id="s5"]
 
 [sub_resource type="AudioStreamRandomizer" id="variants"]
-random_pitch_semitones = 0.3
+random_pitch = 1.0174797
 random_volume_offset_db = 1.0
 streams_count = 5
 stream_0/stream = ExtResource("s1")

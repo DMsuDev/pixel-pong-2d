@@ -1,6 +1,6 @@
-[gd_resource type="Resource" script_class="GameSettings" format=3]
+[gd_resource type="Resource" script_class="GameSettings" format=3 uid="uid://druw0nhve216m"]
 
-[ext_resource type="Script" path="res://scripts/settings/game_settings.gd" id="1"]
+[ext_resource type="Script" uid="uid://dc42ikb4dyb6t" path="res://scripts/settings/game_settings.gd" id="1"]
 
 [resource]
 script = ExtResource("1")

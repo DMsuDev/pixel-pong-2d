@@ -1,13 +1,13 @@
-[gd_resource type="Resource" script_class="SoundCue" format=3]
+[gd_resource type="Resource" script_class="SoundCue" format=3 uid="uid://b5ujxtp6w1yfa"]
 
 [ext_resource type="Script" uid="uid://dj0d7ewi6drc3" path="res://scripts/audio/sound_cue.gd" id="1"]
-[ext_resource type="AudioStream" path="res://assets/audio/sfx/explosion_1.wav" id="s1"]
-[ext_resource type="AudioStream" path="res://assets/audio/sfx/explosion_2.wav" id="s2"]
-[ext_resource type="AudioStream" path="res://assets/audio/sfx/explosion_3.wav" id="s3"]
-[ext_resource type="AudioStream" path="res://assets/audio/sfx/explosion_4.wav" id="s4"]
+[ext_resource type="AudioStream" uid="uid://lbifw0v30aak" path="res://assets/audio/sfx/explosion_1.wav" id="s1"]
+[ext_resource type="AudioStream" uid="uid://d0ft3p6fj8hcd" path="res://assets/audio/sfx/explosion_2.wav" id="s2"]
+[ext_resource type="AudioStream" uid="uid://cpbbhhecdfeyj" path="res://assets/audio/sfx/explosion_3.wav" id="s3"]
+[ext_resource type="AudioStream" uid="uid://bjb5qxaubcc22" path="res://assets/audio/sfx/explosion_4.wav" id="s4"]
 
 [sub_resource type="AudioStreamRandomizer" id="variants"]
-random_pitch_semitones = 1.0
+random_pitch = 1.0594631
 random_volume_offset_db = 1.0
 streams_count = 4
 stream_0/stream = ExtResource("s1")
