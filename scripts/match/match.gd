@@ -9,8 +9,6 @@ enum State { SERVING, PLAYING, OVER }
 @export var ai_levels: Array[AiLevel] = []
 ## In the same order as in the menu.
 @export var map_scenes: Array[PackedScene] = []
-## Moment of the day when a match starts, from 0 (dawn) to 1.
-@export_range(0.0, 1.0, 0.01) var first_hour := 0.05
 
 @export_group("Multiball")
 @export var ball_scene: PackedScene
@@ -127,7 +125,7 @@ func _load_map() -> void:
 	for team: Team in [%RedTeam, %BlueTeam]:
 		team.always_mirror = map.rails == Arena.Rails.TWO
 	_has_mirror_rails = map.rails == Arena.Rails.TWO
-	map.start_clock(first_hour)
+	map.start_clock()
 
 
 func _show_mirror_rails() -> void:

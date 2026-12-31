@@ -53,6 +53,8 @@ func _is_clear_of_mirror_carts(crystal: Crystal) -> bool:
 func _test_clock(map_name: String) -> void:
 	var day_night: DayNight = _map().get_node("%DayNight")
 	var from := day_night.hour
+	_expect(absf(from - _map().first_hour()) < 0.05, true, "%s: it starts at the hour of the map" % map_name)
+	_expect(_map().starts_at, Arena.Start.SUNSET, "%s: it starts before the night" % map_name)
 	for i in 20:
 		await _root.get_tree().process_frame
 	_expect(day_night.hour != from, true, "%s: the time goes by" % map_name)

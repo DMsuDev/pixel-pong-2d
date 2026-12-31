@@ -100,7 +100,7 @@ Cada mapa cabe entero en la pantalla. Se elige uno o se juega al azar.
 | Caverna | 4 cristales* en los que la pelota rebota y sale un 10 % más rápida*. Están colocados igual para los dos jugadores |
 
 - Raíles espejo: cada jugador lleva otra vagoneta en un raíl interior, que se mueve en dirección contraria. Cada mapa tiene en el editor una lista, `Rails`, para elegir una vía (`One`) o dos (`Two`). El power-up añade la segunda durante la partida. Si una de las dos se rompe, la otra sigue jugando*.
-- Día y noche: un ciclo de 60 segundos* que solo cambia la luz. La partida empieza al amanecer. En la caverna siempre es de noche.
+- Día y noche: un ciclo de 60 segundos* que solo cambia la luz. Cada mapa elige en el editor cuándo empieza la partida, con la lista `Starts At`: amanecer, día, atardecer o noche. Todos empiezan al atardecer, unos 10 segundos antes de que sea de noche*. En la caverna siempre es de noche.
 
 ## Modos
 
