@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://c6mjtmxjj3fc5"]
+
+[ext_resource type="Texture2D" uid="uid://fqj8hxev1812" path="res://assets/arena/lights/light_shaft.png" id="1_csdci"]
+[ext_resource type="Script" uid="uid://dxod0pbvh6t3a" path="res://scripts/arena/living_light.gd" id="2_ts0pp"]
+[ext_resource type="Material" path="res://assets/effects/glow.tres" id="3_5duy1"]
+
+[node name="LightShaft" type="PointLight2D" unique_id=1453928510]
+color = Color(1, 0.85, 0.62, 1)
+texture = ExtResource("1_csdci")
+offset = Vector2(0, 150)
+height = 220.0
+script = ExtResource("2_ts0pp")
+depth = 0.18
+pulse_time = 7.0
+
+[node name="Dust" type="CPUParticles2D" parent="." unique_id=28509451]
+material = ExtResource("3_5duy1")
+position = Vector2(0, 140)
+amount = 14
+lifetime = 7.0
+preprocess = 7.0
+emission_shape = 3
+emission_rect_extents = Vector2(45, 120)
+direction = Vector2(0.4, -1)
+gravity = Vector2(0, 0)
+initial_velocity_min = 2.0
+initial_velocity_max = 6.0
+color = Color(0.973, 0.647, 0.227, 1)

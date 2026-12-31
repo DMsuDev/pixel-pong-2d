@@ -2,11 +2,22 @@
 
 [ext_resource type="Texture2D" uid="uid://byxcfcov7xtgc" path="res://assets/arena/props/table.png" id="1_xlwgk"]
 [ext_resource type="Texture2D" uid="uid://ddhudfnkf4lck" path="res://assets/arena/props/table_n.png" id="2_tupxm"]
+[ext_resource type="PackedScene" uid="uid://crqjcv8cy268v" path="res://scenes/arena/props/ground.tscn" id="3_tupxm"]
 
 [sub_resource type="CanvasTexture" id="CanvasTexture_6bcu7"]
 diffuse_texture = ExtResource("1_xlwgk")
 normal_texture = ExtResource("2_tupxm")
 
 [node name="Table" type="Sprite2D" unique_id=1305531122]
+use_parent_material = true
 texture = SubResource("CanvasTexture_6bcu7")
 centered = false
+
+[node name="Shadow" parent="." unique_id=2047722727 instance=ExtResource("3_tupxm")]
+show_behind_parent = true
+position = Vector2(-11, 14)
+size = 2
+
+[node name="Ground" parent="." unique_id=410009219 instance=ExtResource("3_tupxm")]
+position = Vector2(-11, 14)
+size = 2

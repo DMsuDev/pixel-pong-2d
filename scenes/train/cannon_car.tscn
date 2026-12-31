@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://fh53cs7aup6k"]
+
+[ext_resource type="Script" uid="uid://bof0euma848d0" path="res://scripts/train/cannon_car.gd" id="1_8fej8"]
+[ext_resource type="SpriteFrames" uid="uid://tq7stxi1kthe" path="res://assets/train/train_cannon.tres" id="2_0obpo"]
+[ext_resource type="PackedScene" uid="uid://dpexe8xxy1pc0" path="res://scenes/cannon/cannon.tscn" id="3_0jr7q"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2jylk"]
+size = Vector2(50, 102)
+
+[node name="CannonCar" type="AnimatableBody2D" unique_id=896792948]
+collision_layer = 8
+collision_mask = 0
+sync_to_physics = false
+script = ExtResource("1_8fej8")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=1411821338]
+unique_name_in_owner = true
+sprite_frames = ExtResource("2_0obpo")
+animation = &"idle"
+
+[node name="Shape" type="CollisionShape2D" parent="." unique_id=1838231700]
+shape = SubResource("RectangleShape2D_2jylk")
+
+[node name="LeftCannon" parent="." unique_id=905447072 instance=ExtResource("3_0jr7q")]
+unique_name_in_owner = true
+position = Vector2(0, -28)
+rest_angle = 3.14159
+
+[node name="RightCannon" parent="." unique_id=81108935 instance=ExtResource("3_0jr7q")]
+unique_name_in_owner = true
+position = Vector2(0, 9)
+target_side = 1

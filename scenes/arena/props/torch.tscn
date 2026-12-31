@@ -3,7 +3,9 @@
 [ext_resource type="Texture2D" uid="uid://bnt62pimlwjv0" path="res://assets/arena/props/torch.png" id="1_1otuq"]
 [ext_resource type="Texture2D" uid="uid://c8ci6j8s26up4" path="res://assets/arena/props/torch_n.png" id="2_uan6j"]
 [ext_resource type="SpriteFrames" uid="uid://bcdj587fovqfo" path="res://assets/arena/props/torch_flame.tres" id="3_lm5lo"]
-[ext_resource type="Texture2D" uid="uid://cvxeo1pxqvgby" path="res://assets/arena/lights/light_bands.png" id="4_pfqma"]
+[ext_resource type="Texture2D" uid="uid://88j18ex17mta" path="res://assets/arena/lights/torch_bands.png" id="4_pfqma"]
+[ext_resource type="Script" uid="uid://dxod0pbvh6t3a" path="res://scripts/arena/living_light.gd" id="5_uan6j"]
+[ext_resource type="PackedScene" uid="uid://crqjcv8cy268v" path="res://scenes/arena/props/ground.tscn" id="6_lm5lo"]
 
 [sub_resource type="CanvasTexture" id="CanvasTexture_ipds5"]
 diffuse_texture = ExtResource("1_1otuq")
@@ -13,6 +15,7 @@ normal_texture = ExtResource("2_uan6j")
 light_mode = 1
 
 [node name="Torch" type="Sprite2D" unique_id=572845710]
+use_parent_material = true
 texture = SubResource("CanvasTexture_ipds5")
 centered = false
 
@@ -24,9 +27,23 @@ animation = &"warm"
 autoplay = "warm"
 centered = false
 
-[node name="Light" type="PointLight2D" parent="." unique_id=1937071211]
+[node name="Light" type="PointLight2D" parent="." unique_id=1937071211 groups=["torch_lights"]]
 position = Vector2(6, -4)
-color = Color(1, 0.7529412, 0.28235295, 1)
-energy = 2.6
+color = Color(1, 0.72, 0.3, 1)
+energy = 0.75
 texture = ExtResource("4_pfqma")
-height = 34.0
+texture_scale = 2.6
+height = 70.0
+script = ExtResource("5_uan6j")
+depth = 0.14
+pulse_time = 2.4
+tremble = 1.0
+
+[node name="Shadow" parent="." unique_id=2047722727 instance=ExtResource("6_lm5lo")]
+show_behind_parent = true
+position = Vector2(-22, -5)
+size = 0
+
+[node name="Ground" parent="." unique_id=629922793 instance=ExtResource("6_lm5lo")]
+position = Vector2(-22, -5)
+size = 0

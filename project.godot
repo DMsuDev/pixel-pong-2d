@@ -363,8 +363,18 @@ pause={
 
 joypads/ignore_joypad_on_unfocused_application=true
 
+[layer_names]
+
+2d_physics/layer_1="walls"
+2d_physics/layer_2="left_carts"
+2d_physics/layer_3="right_carts"
+2d_physics/layer_4="train"
+2d_physics/layer_5="ball"
+2d_physics/layer_6="obstacles"
+
 [physics]
 
+common/physics_ticks_per_second=120
 3d/physics_engine="Jolt Physics"
 
 [rendering]

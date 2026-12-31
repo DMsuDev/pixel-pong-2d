@@ -2,11 +2,22 @@
 
 [ext_resource type="Texture2D" uid="uid://cbp0k10hcpb4l" path="res://assets/arena/props/stool.png" id="1_pucjp"]
 [ext_resource type="Texture2D" uid="uid://c6ecu5rpobb3l" path="res://assets/arena/props/stool_n.png" id="2_2pbm4"]
+[ext_resource type="PackedScene" uid="uid://crqjcv8cy268v" path="res://scenes/arena/props/ground.tscn" id="3_2pbm4"]
 
 [sub_resource type="CanvasTexture" id="CanvasTexture_nw87w"]
 diffuse_texture = ExtResource("1_pucjp")
 normal_texture = ExtResource("2_2pbm4")
 
 [node name="Stool" type="Sprite2D" unique_id=1338877747]
+use_parent_material = true
 texture = SubResource("CanvasTexture_nw87w")
 centered = false
+
+[node name="Shadow" parent="." unique_id=2047722727 instance=ExtResource("3_2pbm4")]
+show_behind_parent = true
+position = Vector2(-21, -6)
+size = 0
+
+[node name="Ground" parent="." unique_id=1004121378 instance=ExtResource("3_2pbm4")]
+position = Vector2(-21, -6)
+size = 0

@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="DayCycle" format=3 uid="uid://c2m3ogdciqnwf"]
+
+[ext_resource type="Script" uid="uid://bbkp7letlxocm" path="res://scripts/arena/day_cycle.gd" id="1"]
+
+[sub_resource type="Gradient" id="Ambient"]
+offsets = PackedFloat32Array(0)
+colors = PackedColorArray(0.39, 0.34, 0.46, 1)
+
+[sub_resource type="Gradient" id="Rays"]
+offsets = PackedFloat32Array(0)
+colors = PackedColorArray(0.4862745, 0.6901961, 0.9098039, 0.7)
+
+[sub_resource type="Curve" id="Torches"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[resource]
+script = ExtResource("1")
+ambient = SubResource("Ambient")
+rays = SubResource("Rays")
+torch_energy = SubResource("Torches")
+torch_reach = 1.4
+widest_tilt = 0.0

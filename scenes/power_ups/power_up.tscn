@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://bf3pqw8ku5d4f"]
+
+[ext_resource type="Script" uid="uid://o7voyhbgriek" path="res://scripts/power_ups/power_up.gd" id="1_eppwn"]
+[ext_resource type="Material" path="res://assets/effects/glow.tres" id="2_mywft"]
+[ext_resource type="SpriteFrames" path="res://assets/power_ups/power_ups.tres" id="3_g7egq"]
+[ext_resource type="Texture2D" uid="uid://cvxeo1pxqvgby" path="res://assets/arena/lights/light_bands.png" id="4_dwykw"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_nqxy8"]
+radius = 12.0
+
+[node name="PowerUp" type="Area2D" unique_id=1447995268 groups=["power_ups"]]
+z_index = 1
+collision_layer = 0
+collision_mask = 6
+script = ExtResource("1_eppwn")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=1267073175]
+unique_name_in_owner = true
+material = ExtResource("2_mywft")
+sprite_frames = ExtResource("3_g7egq")
+animation = &"boost"
+
+[node name="Light" type="PointLight2D" parent="." unique_id=536447661]
+color = Color(0.9882353, 0.84705883, 0.40784314, 1)
+energy = 0.6
+texture = ExtResource("4_dwykw")
+texture_scale = 0.4
+height = 30.0
+
+[node name="Shape" type="CollisionShape2D" parent="." unique_id=424437101]
+shape = SubResource("CircleShape2D_nqxy8")

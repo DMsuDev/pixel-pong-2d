@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://dpexe8xxy1pc0"]
+
+[ext_resource type="Script" uid="uid://caex66r8ulx65" path="res://scripts/cannon/cannon.gd" id="1_xrbou"]
+[ext_resource type="Resource" path="res://assets/audio/cues/cannon_aim.tres" id="2_styri"]
+[ext_resource type="Resource" path="res://assets/audio/cues/cannon_lock.tres" id="3_txplb"]
+[ext_resource type="Resource" path="res://assets/audio/cues/cannon_shot.tres" id="4_qerhx"]
+[ext_resource type="Texture2D" uid="uid://b2rxevubuceh0" path="res://assets/cannon/gun.png" id="5_pa4kb"]
+[ext_resource type="Texture2D" uid="uid://3cw0knbr6ljb" path="res://assets/cannon/gun_n.png" id="6_fdrfv"]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_2n5ve"]
+diffuse_texture = ExtResource("5_pa4kb")
+normal_texture = ExtResource("6_fdrfv")
+
+[node name="Cannon" type="Node2D" unique_id=905447072]
+script = ExtResource("1_xrbou")
+aim_cue = ExtResource("2_styri")
+lock_cue = ExtResource("3_txplb")
+shot_cue = ExtResource("4_qerhx")
+
+[node name="Gun" type="Sprite2D" parent="." unique_id=1528036152]
+unique_name_in_owner = true
+texture = SubResource("CanvasTexture_2n5ve")
+hframes = 8
+vframes = 8

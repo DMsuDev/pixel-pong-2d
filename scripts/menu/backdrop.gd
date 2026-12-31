@@ -1,7 +1,6 @@
 extends Node2D
-## Scenery: the tavern with two carts that play alone and a train that gets in the way. It is not the real match.
+## Scenery: the chosen map with two carts that play alone and a train that gets in the way. It is not the real match.
 
-const BALL_DIRECTIONS := 32
 const COURT_TOP := 140.0
 const COURT_BOTTOM := 438.0
 const MIDDLE := Vector2(480, 290)
@@ -11,29 +10,29 @@ const MIDDLE := Vector2(480, 290)
 ## Plays no sound for the hits.
 @export var quiet := true
 
+@export_group("Maps")
+## In the same order as in the match.
+@export var map_scenes: Array[PackedScene] = []
+## The map goes dark, changes and lights up again.
+@export_custom(PROPERTY_HINT_NONE, "suffix:s") var darken_time := 0.12
+@export_custom(PROPERTY_HINT_NONE, "suffix:s") var light_time := 0.3
+## With the random map, time that each one stays.
+@export_custom(PROPERTY_HINT_NONE, "suffix:s") var random_wait := 1.6
+
 @export_group("Speeds")
 @export_custom(PROPERTY_HINT_NONE, "suffix:px/s") var ball_speed := 330.0
 @export_custom(PROPERTY_HINT_NONE, "suffix:px/s") var cart_speed := 230.0
-@export_custom(PROPERTY_HINT_NONE, "suffix:px/s") var train_speed := 300.0
 
-@export_group("Train")
-@export_custom(PROPERTY_HINT_NONE, "suffix:s") var first_train := 6.0
-@export_custom(PROPERTY_HINT_NONE, "suffix:s") var train_wait := 13.0
-@export_custom(PROPERTY_HINT_NONE, "suffix:px") var train_length := 532.0
-
-@export_group("Shake")
-@export_custom(PROPERTY_HINT_NONE, "suffix:px/s") var shake_fade := 9.0
-
-var is_train_passing := false
+var is_train_passing: bool:
+	get:
+		return %Train.is_passing
 
 var _ball_velocity := Vector2.ZERO
-var _next_train := 0.0
-var _smoke := 0.0
-var _shake := 0.0
+var _map := 0
+var _map_change: Tween
 
 
 func _ready() -> void:
-	_next_train = first_train
 	_serve(-1.0)
 
 
@@ -41,13 +40,31 @@ func _process(delta: float) -> void:
 	_move_ball(delta)
 	_move_cart(%CartRed, -1.0, delta)
 	_move_cart(%CartBlue, 1.0, delta)
-	_move_train(delta)
-	_shake = move_toward(_shake, 0.0, shake_fade * delta)
-	%Camera.offset = (Vector2(randf_range(-1, 1), randf_range(-1, 1)) * _shake).round()
+
+
+## Shows a map of the list. With RANDOM_MAP they take turns.
+func show_map(map: int) -> void:
+	var next := (_map + 1) % map_scenes.size() if map == MatchSetup.RANDOM_MAP else map
+	if _map_change != null:
+		_map_change.kill()
+	if next == _map and %Map.modulate == Color.WHITE:
+		return
+	_map_change = create_tween()
+	_map_change.tween_property(%Map, "modulate", Color.BLACK, darken_time)
+	_map_change.tween_callback(_put_map.bind(next))
+	_map_change.tween_property(%Map, "modulate", Color.WHITE, light_time)
+	if map == MatchSetup.RANDOM_MAP:
+		_map_change.tween_interval(random_wait)
+		_map_change.tween_callback(show_map.bind(map))
+
+
+## The maps stop taking turns and the one in sight stays.
+func keep_map() -> void:
+	show_map(_map)
 
 
 func shake(pixels: float) -> void:
-	_shake = maxf(_shake, pixels * Settings.current.camera_shake)
+	%Camera.shake(pixels)
 
 
 ## The red cart throws the ball to a place of the screen. Returns when it arrives.
@@ -57,7 +74,7 @@ func throw_ball(to: Vector2, seconds: float) -> void:
 	Audio.play(hit_cue)
 	var from: Vector2 = %CartRed.position + Vector2(30, 0)
 	%Ball.position = from
-	_turn_ball(to - from)
+	%Ball.restart()
 	var tween := create_tween()
 	tween.tween_property(%Ball, "position", to, seconds)
 	await tween.finished
@@ -73,8 +90,15 @@ func add_effect(effect: StringName, at: Vector2) -> void:
 	sprite.start(effect)
 
 
+func _put_map(map: int) -> void:
+	_map = map
+	%Map.get_child(0).free()
+	%Map.add_child(map_scenes[map].instantiate())
+
+
 func _serve(side: float) -> void:
 	%Ball.position = MIDDLE
+	%Ball.restart()
 	_ball_velocity = Vector2(side * ball_speed, randf_range(-120, 120))
 
 
@@ -90,22 +114,15 @@ func _move_ball(delta: float) -> void:
 		cart.play(&"parry")
 		_hit()
 	elif is_train_passing and absf(ball.position.x - MIDDLE.x) < 42 and signf(MIDDLE.x - ball.position.x) == side \
-			and ball.position.y > %Train.position.y and ball.position.y < %Train.position.y + train_length:
+			and ball.position.y > %Train.position.y and ball.position.y < %Train.position.y + %Train.length:
 		_ball_velocity.x *= -1
 		_hit()
-	_turn_ball(_ball_velocity)
 
 
 func _hit() -> void:
 	add_effect(&"impact", %Ball.position)
 	if not quiet:
 		Audio.play(hit_cue)
-
-
-## The ball is drawn in 32 directions, so it is never rotated.
-func _turn_ball(direction: Vector2) -> void:
-	var index := posmod(roundi(direction.angle() / TAU * BALL_DIRECTIONS), BALL_DIRECTIONS)
-	%Ball.play("dir%02d" % index)
 
 
 func _move_cart(cart: AnimatedSprite2D, side: float, delta: float) -> void:
@@ -115,22 +132,3 @@ func _move_cart(cart: AnimatedSprite2D, side: float, delta: float) -> void:
 	cart.position.y += clampf((wanted - cart.position.y) * 7, -cart_speed, cart_speed) * delta
 	if not cart.is_playing():
 		cart.play(&"idle")
-
-
-func _move_train(delta: float) -> void:
-	if not is_train_passing:
-		_next_train -= delta
-		if _next_train > 0:
-			return
-		is_train_passing = true
-		%Train.position.y = -train_length - 20
-	%Train.visible = true
-	%Train.position.y += train_speed * delta
-	_smoke -= delta
-	if _smoke <= 0:
-		_smoke = 0.12
-		add_effect(&"smoke", %Train.position + Vector2(randf_range(-6, 6), train_length - 60))
-	if %Train.position.y > get_viewport_rect().size.y + 20:
-		is_train_passing = false
-		%Train.visible = false
-		_next_train = train_wait

@@ -1,0 +1,81 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://das1k4v6t6ntv"]
+
+[ext_resource type="Texture2D" uid="uid://b4hri7yfmcieg" path="res://assets/effects/fx_explosion.png" id="1_bpf2v"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8u5lf"]
+atlas = ExtResource("1_bpf2v")
+region = Rect2(0, 0, 80, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_506i6"]
+atlas = ExtResource("1_bpf2v")
+region = Rect2(80, 0, 80, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m7bbn"]
+atlas = ExtResource("1_bpf2v")
+region = Rect2(160, 0, 80, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cfq8x"]
+atlas = ExtResource("1_bpf2v")
+region = Rect2(240, 0, 80, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ew0ih"]
+atlas = ExtResource("1_bpf2v")
+region = Rect2(320, 0, 80, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7vq7v"]
+atlas = ExtResource("1_bpf2v")
+region = Rect2(400, 0, 80, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w2sgu"]
+atlas = ExtResource("1_bpf2v")
+region = Rect2(480, 0, 80, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k3mna"]
+atlas = ExtResource("1_bpf2v")
+region = Rect2(560, 0, 80, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b525g"]
+atlas = ExtResource("1_bpf2v")
+region = Rect2(640, 0, 80, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vqvpf"]
+atlas = ExtResource("1_bpf2v")
+region = Rect2(720, 0, 80, 80)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8u5lf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_506i6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m7bbn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cfq8x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ew0ih")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7vq7v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w2sgu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k3mna")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b525g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vqvpf")
+}],
+"loop": 0,
+"name": &"play",
+"speed": 20.0
+}]

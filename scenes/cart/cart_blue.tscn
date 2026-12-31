@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://dm1imgb5b08sn"]
+
+[ext_resource type="Script" uid="uid://b2u8m8md2i001" path="res://scripts/cart/cart.gd" id="1_unkco"]
+[ext_resource type="SpriteFrames" uid="uid://n1gvorkfhns8" path="res://assets/carts/cart_blue.tres" id="2_itsqa"]
+[ext_resource type="Resource" path="res://assets/audio/cues/cart_break.tres" id="2_uagp5"]
+[ext_resource type="Texture2D" uid="uid://cvxeo1pxqvgby" path="res://assets/arena/lights/light_bands.png" id="3_1endu"]
+[ext_resource type="Resource" path="res://assets/audio/cues/cart_back.tres" id="3_j13g3"]
+[ext_resource type="Material" path="res://assets/effects/glow.tres" id="4_itsqa"]
+[ext_resource type="SpriteFrames" uid="uid://rvm7ye02dy1p" path="res://assets/carts/cart_blue_big.tres" id="5_ntmqh"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2w1tk"]
+size = Vector2(54, 58)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c33u2"]
+size = Vector2(73, 78)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s0onp"]
+size = Vector2(54, 58)
+
+[node name="CartBlue" type="AnimatableBody2D" unique_id=1186717089]
+collision_layer = 4
+collision_mask = 0
+sync_to_physics = false
+script = ExtResource("1_unkco")
+side = 1
+break_cue = ExtResource("2_uagp5")
+back_cue = ExtResource("3_j13g3")
+frames = ExtResource("2_itsqa")
+shape = SubResource("RectangleShape2D_2w1tk")
+big_frames = ExtResource("5_ntmqh")
+big_shape = SubResource("RectangleShape2D_c33u2")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=347615553]
+unique_name_in_owner = true
+sprite_frames = ExtResource("2_itsqa")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="Light" type="PointLight2D" parent="." unique_id=2140537255]
+color = Color(1, 0.9019608, 0.7529412, 1)
+energy = 0.4
+texture = ExtResource("3_1endu")
+height = 50.0
+
+[node name="Shape" type="CollisionShape2D" parent="." unique_id=645035679]
+unique_name_in_owner = true
+position = Vector2(-5, 1)
+shape = SubResource("RectangleShape2D_s0onp")
+
+[node name="Sparks" type="CPUParticles2D" parent="." unique_id=1562508132]
+unique_name_in_owner = true
+material = ExtResource("4_itsqa")
+position = Vector2(20, 0)
+emitting = false
+amount = 28
+lifetime = 0.3
+emission_shape = 3
+emission_rect_extents = Vector2(3, 24)
+spread = 28.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 90.0
+initial_velocity_max = 280.0
+scale_amount_min = 2.0
+scale_amount_max = 2.0
+color = Color(0.9882353, 0.84705883, 0.40784314, 1)

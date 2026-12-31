@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://b40al5b7urn1u"]
+
+[ext_resource type="Texture2D" uid="uid://p8pcxmmljn25" path="res://assets/arena/props/skull.png" id="1_840lu"]
+[ext_resource type="Texture2D" uid="uid://37weyh2dxf2v" path="res://assets/arena/props/skull_n.png" id="2_mmgk6"]
+[ext_resource type="PackedScene" uid="uid://crqjcv8cy268v" path="res://scenes/arena/props/ground.tscn" id="3_mmgk6"]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_2ybqg"]
+diffuse_texture = ExtResource("1_840lu")
+normal_texture = ExtResource("2_mmgk6")
+
+[node name="Skull" type="Sprite2D" unique_id=1269128643]
+use_parent_material = true
+texture = SubResource("CanvasTexture_2ybqg")
+centered = false
+
+[node name="Shadow" parent="." unique_id=2047722727 instance=ExtResource("3_mmgk6")]
+show_behind_parent = true
+position = Vector2(-21, -6)
+size = 0
+
+[node name="Ground" parent="." unique_id=1715584214 instance=ExtResource("3_mmgk6")]
+position = Vector2(-21, -6)
+size = 0

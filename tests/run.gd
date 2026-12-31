@@ -3,7 +3,12 @@
 ## Names: tiles (terrains, liquid animation and painted cells), settings (saved values),
 ## input (actions and key changes), audio (sounds and music),
 ## signs (hanging signs), menus (menu, settings and pause),
-## mouse (areas that the mouse can press).
+## mouse (areas that the mouse can press), match (ball, carts, parry and goals),
+## ai (whole matches between two AIs), ai_maps (the same in the other maps), flame (tail of the ball),
+## lights (no light burns the picture), smoke (of the train),
+## train (warning, and the ball against it),
+## cars (what each car does, obstacles and crystals), cannon (aim, shots, parry and broken carts),
+## power_ups (the seven of them), maps (every map and the choice in the menu).
 ## No name runs them all.
 extends SceneTree
 
@@ -15,6 +20,17 @@ const SUITES: Dictionary[String, String] = {
 	"signs": "res://tests/test_signs.gd",
 	"menus": "res://tests/test_menus.gd",
 	"mouse": "res://tests/test_mouse.gd",
+	"match": "res://tests/test_match.gd",
+	"ai": "res://tests/test_ai.gd",
+	"ai_maps": "res://tests/test_ai_maps.gd",
+	"lights": "res://tests/test_lights.gd",
+	"smoke": "res://tests/test_smoke.gd",
+	"flame": "res://tests/test_flame.gd",
+	"train": "res://tests/test_train.gd",
+	"cars": "res://tests/test_cars.gd",
+	"cannon": "res://tests/test_cannon.gd",
+	"power_ups": "res://tests/test_power_ups.gd",
+	"maps": "res://tests/test_maps.gd",
 }
 
 

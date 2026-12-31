@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://6s17n6obtrku"]
+
+[ext_resource type="Texture2D" uid="uid://csy614n2ruelq" path="res://assets/arena/props/cell.png" id="1_840lu"]
+[ext_resource type="Texture2D" uid="uid://dtwo1260siowl" path="res://assets/arena/props/cell_n.png" id="2_mmgk6"]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_2ybqg"]
+diffuse_texture = ExtResource("1_840lu")
+normal_texture = ExtResource("2_mmgk6")
+
+[node name="Cell" type="Sprite2D" unique_id=1749496200]
+use_parent_material = true
+texture = SubResource("CanvasTexture_2ybqg")
+centered = false

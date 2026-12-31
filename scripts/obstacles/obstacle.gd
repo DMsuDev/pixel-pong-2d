@@ -1,0 +1,66 @@
+class_name Obstacle
+extends StaticBody2D
+## Something that the train leaves in the court. It falls, gets in the way and breaks.
+
+@export var hits := 2
+
+@export_group("Fall")
+@export_custom(PROPERTY_HINT_NONE, "suffix:px") var fall_height := 60.0
+@export_custom(PROPERTY_HINT_NONE, "suffix:s") var fall_time := 0.35
+
+@export_group("Effects")
+@export var effect_scene: PackedScene
+@export var break_effect := &"splinters"
+@export var land_cue: SoundCue
+@export var hit_cue: SoundCue
+@export var break_cue: SoundCue
+
+const BALLS := 1 << 4
+
+var _is_on_the_floor := false
+
+
+func _ready() -> void:
+	%Shape.disabled = true
+	%Sprite.position.y = -fall_height
+	var tween := create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
+	tween.tween_property(%Sprite, "position:y", 0.0, fall_time).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
+	tween.tween_callback(_land)
+
+
+func _physics_process(_delta: float) -> void:
+	# It lets a ball that is under it leave before it blocks the way.
+	if _is_on_the_floor and not _is_over_ball():
+		%Shape.disabled = false
+		set_physics_process(false)
+
+
+func take_ball(_ball: Ball) -> void:
+	hits -= 1
+	if hits <= 0:
+		break_apart()
+		return
+	%Sprite.play(&"cracked")
+	Audio.play(hit_cue)
+
+
+func break_apart() -> void:
+	var effect: AnimatedSprite2D = effect_scene.instantiate()
+	add_sibling(effect)
+	effect.global_position = global_position
+	effect.start(break_effect)
+	Audio.play(break_cue)
+	queue_free()
+
+
+func _land() -> void:
+	_is_on_the_floor = true
+	Audio.play(land_cue)
+
+
+func _is_over_ball() -> bool:
+	var query := PhysicsShapeQueryParameters2D.new()
+	query.shape = %Shape.shape
+	query.transform = %Shape.global_transform
+	query.collision_mask = BALLS
+	return not get_world_2d().direct_space_state.intersect_shape(query, 1).is_empty()

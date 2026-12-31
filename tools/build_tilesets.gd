@@ -36,6 +36,8 @@ const NEIGHBOURS: Array[TileSet.CellNeighbor] = [
 const PATTERNS: Array[Array] = [
 	[SOURCE_TILES, Vector2i(0, 16), Vector2i(6, 4)],  # court floor
 	[SOURCE_TILES, Vector2i(6, 16), Vector2i(6, 4)],  # walkway floor
+	[SOURCE_TILES, Vector2i(0, 23), Vector2i(12, 8)],  # large court floor
+	[SOURCE_TILES, Vector2i(0, 31), Vector2i(12, 8)],  # large walkway floor
 	[SOURCE_TILES, Vector2i(0, 20), Vector2i(3, 2)],  # wall face
 	[SOURCE_TILES, Vector2i(9, 20), Vector2i(2, 2)],  # door
 	[SOURCE_RAILS, Vector2i(0, 0), Vector2i(2, 1)],  # vertical rail

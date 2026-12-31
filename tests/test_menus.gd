@@ -14,6 +14,8 @@ func run(root: Node) -> Array[String]:
 	_saved = FileAccess.get_file_as_bytes(SAVE_PATH)
 	Settings.reset()
 	await _test_main_menu()
+	await _test_setup()
+	await _test_map_preview()
 	await _test_settings()
 	await _test_keys()
 	await _test_confirm()
@@ -50,6 +52,81 @@ func _test_main_menu() -> void:
 	await _wait(1.2)
 	_expect(_focus_owner(), "Settings", "main menu: the focus comes back to the settings sign")
 	await _remove(menu)
+
+
+func _test_setup() -> void:
+	for path: String in ["two_players", "vs_ai"]:
+		var menu: SetupMenu = await _add("res://scenes/menu/setup_%s.tscn" % path)
+		menu.open(true)
+		menu.settle()
+		_expect(_focus_owner(), "Play", "%s: ready to play at once" % path)
+		await _press("ui_up")
+		_expect(_focus_owner(), "Goals", "%s: goals above" % path)
+		_expect(menu.get_node("%Goals").value(), "7", "%s: 7 goals at first" % path)
+		await _press("ui_right")
+		_expect(menu.get_node("%Goals").value(), "9", "%s: right changes the goals" % path)
+		await _press("ui_left")
+		await _press("ui_left")
+		_expect(menu.get_node("%Goals").value(), "5", "%s: left goes back" % path)
+		_expect(_focus_owner(), "Goals", "%s: the focus stays on the sign" % path)
+		if menu.versus_ai:
+			await _press("ui_up")
+			_expect(_focus_owner(), "Difficulty", "difficulty above")
+			_expect(menu.get_node("%Difficulty").value(), "Normal", "normal at first")
+			await _press("ui_accept")
+			_expect(menu.get_node("%Difficulty").value(), "Hard", "accept also changes it")
+		await _press("ui_up")
+		_expect(_focus_owner(), "Map", "%s: map above" % path)
+		_expect(menu.get_node("%Map").value(), "Tavern", "%s: the tavern at first" % path)
+		var seen: Array[int] = []
+		menu.map_changed.connect(func(map: int) -> void: seen.append(map))
+		await _press("ui_left")
+		_expect(menu.get_node("%Map").value(), "Random", "%s: random is the last map" % path)
+		_expect(seen, [MatchSetup.RANDOM_MAP] as Array[int], "%s: the menu tells which map to show" % path)
+		var ends: Array[String] = []
+		menu.started.connect(func() -> void: ends.append("started"))
+		menu.cancelled.connect(func() -> void: ends.append("cancelled"))
+		await _press("ui_cancel")
+		await _wait(1.5)
+		_expect(ends, ["cancelled"] as Array[String], "%s: cancel goes back" % path)
+		menu.open(true)
+		menu.settle()
+		await _press("ui_accept")
+		await _wait(2.0)
+		_expect(ends, ["cancelled", "started"] as Array[String], "%s: play starts" % path)
+		_expect([MatchSetup.versus_ai, MatchSetup.goals], [menu.versus_ai, 5], "%s: the match knows the choices" % path)
+		_expect(MatchSetup.map, MatchSetup.RANDOM_MAP, "%s: the match knows the map" % path)
+		await _remove(menu)
+		MatchSetup.goals = 7
+		MatchSetup.map = 0
+	_expect(MatchSetup.difficulty, 2, "the match knows the difficulty")
+	MatchSetup.difficulty = 1
+	MatchSetup.versus_ai = false
+
+
+func _test_map_preview() -> void:
+	var backdrop: Node2D = await _add("res://scenes/menu/backdrop.tscn")
+	var game: Match = (load("res://scenes/match/match.tscn") as PackedScene).instantiate()
+	_expect(backdrop.map_scenes, game.map_scenes, "preview: the same maps as in the match")
+	game.free()
+	var holder: Node2D = backdrop.get_node("%Map")
+	# Faster than the change of light: only the last one counts.
+	for map: int in [1, 3, 2]:
+		backdrop.show_map(map)
+		await _wait(0.05)
+	await _wait(0.6)
+	_expect(holder.get_child_count(), 1, "preview: one map at a time")
+	_expect(holder.get_child(0).name, &"Castle", "preview: the last chosen map")
+	_expect(holder.modulate, Color.WHITE, "preview: the light comes back")
+	backdrop.show_map(MatchSetup.RANDOM_MAP)
+	await _wait(0.6)
+	_expect(holder.get_child(0).name, &"Cavern", "preview: random goes to the next map")
+	await _wait(2.0)
+	_expect(holder.get_child(0).name, &"Tavern", "preview: random keeps changing")
+	backdrop.keep_map()
+	await _wait(2.6)
+	_expect(holder.get_child(0).name, &"Tavern", "preview: it stays when the player goes back")
+	await _remove(backdrop)
 
 
 func _test_settings() -> void:

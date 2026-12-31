@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://cmbb55h8fpksd"]
+
+[ext_resource type="Script" uid="uid://de8lkgh4r3x32" path="res://scripts/train/train.gd" id="1_v58c7"]
+[ext_resource type="Resource" path="res://assets/audio/cues/train_warning.tres" id="3_nmy2o"]
+[ext_resource type="Script" uid="uid://bsfdllwv78ony" path="res://scripts/train/train_car.gd" id="4_dmmtq"]
+[ext_resource type="PackedScene" uid="uid://db4nf5y1b5hu5" path="res://scenes/train/prize_car.tscn" id="6_er3av"]
+[ext_resource type="PackedScene" uid="uid://br21jpww1xvv6" path="res://scenes/train/tnt_car.tscn" id="7_nmy2o"]
+[ext_resource type="PackedScene" uid="uid://bnaqsdv6qc63j" path="res://scenes/train/cargo_car.tscn" id="8_dmmtq"]
+[ext_resource type="PackedScene" uid="uid://fh53cs7aup6k" path="res://scenes/train/cannon_car.tscn" id="9_nm3wd"]
+[ext_resource type="SpriteFrames" uid="uid://chi2pgbw1ib3j" path="res://assets/train/train_engine.tres" id="9_ty2mg"]
+[ext_resource type="PackedScene" uid="uid://chuvehwsn7f4e" path="res://scenes/train/smoke.tscn" id="10_er3av"]
+[ext_resource type="PackedScene" uid="uid://d4g0na1veefhj" path="res://scenes/train/armor_car.tscn" id="10_n5jb8"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8iy32"]
+size = Vector2(54, 128)
+
+[node name="Train" type="Node2D" unique_id=628492452 node_paths=PackedStringArray("cars")]
+script = ExtResource("1_v58c7")
+cars = [NodePath("Prize"), NodePath("Tnt"), NodePath("Armor"), NodePath("Cargo"), NodePath("Cannon")]
+warning_cue = ExtResource("3_nmy2o")
+
+[node name="Engine" type="AnimatableBody2D" parent="." unique_id=189812319]
+position = Vector2(0, 468)
+collision_layer = 8
+collision_mask = 0
+sync_to_physics = false
+script = ExtResource("4_dmmtq")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Engine" unique_id=1437165160]
+sprite_frames = ExtResource("9_ty2mg")
+animation = &"run"
+autoplay = "run"
+
+[node name="Shape" type="CollisionShape2D" parent="Engine" unique_id=253742147]
+shape = SubResource("RectangleShape2D_8iy32")
+
+[node name="Prize" parent="." unique_id=896792948 instance=ExtResource("6_er3av")]
+position = Vector2(0, 50)
+
+[node name="Tnt" parent="." unique_id=1400583877 instance=ExtResource("7_nmy2o")]
+position = Vector2(0, 151)
+
+[node name="Cargo" parent="." unique_id=701483338 instance=ExtResource("8_dmmtq")]
+position = Vector2(0, 252)
+
+[node name="Cannon" parent="." unique_id=2068870227 instance=ExtResource("9_nm3wd")]
+position = Vector2(0, 353)
+
+[node name="Armor" parent="." unique_id=1714771325 instance=ExtResource("10_n5jb8")]
+position = Vector2(0, -51)
+
+[node name="Smoke" parent="." unique_id=4144741 instance=ExtResource("10_er3av")]
+unique_name_in_owner = true
+position = Vector2(0, 472)

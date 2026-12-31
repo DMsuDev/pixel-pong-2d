@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://c2q7ggmfgfyb7"]
+
+[ext_resource type="Script" uid="uid://c0hjmypwuunwn" path="res://scripts/match/score_banner.gd" id="1_sh3ys"]
+[ext_resource type="Texture2D" uid="uid://djgb21qy4wobs" path="res://assets/match/score_blue.png" id="2_rsd6p"]
+[ext_resource type="Theme" uid="uid://g47ogfvo3row" path="res://assets/ui/tavern_theme.tres" id="3_l5h8f"]
+
+[node name="ScoreBannerBlue" type="Node2D" unique_id=293772466]
+script = ExtResource("1_sh3ys")
+
+[node name="Cloth" type="Node2D" parent="." unique_id=659545138]
+unique_name_in_owner = true
+
+[node name="Sprite" type="Sprite2D" parent="Cloth" unique_id=488869365]
+position = Vector2(0, 30)
+texture = ExtResource("2_rsd6p")
+
+[node name="Number" type="Label" parent="Cloth" unique_id=1439553053]
+unique_name_in_owner = true
+offset_left = -20.0
+offset_top = 8.0
+offset_right = 21.0
+offset_bottom = 40.0
+theme = ExtResource("3_l5h8f")
+theme_override_colors/font_color = Color(1, 0.9647059, 0.8, 1)
+theme_override_font_sizes/font_size = 32
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1

@@ -1,0 +1,30 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://becj1t35j7t8r"]
+
+[ext_resource type="Texture2D" uid="uid://cq07ktnsbc0mb" path="res://assets/cannon/shot.png" id="1_kp73x"]
+[ext_resource type="Texture2D" uid="uid://bwhte0sfi751e" path="res://assets/cannon/shot_n.png" id="2_8kqgx"]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_ajbwx"]
+diffuse_texture = ExtResource("1_kp73x")
+normal_texture = ExtResource("2_8kqgx")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5dy0x"]
+atlas = SubResource("CanvasTexture_ajbwx")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6w4cl"]
+atlas = SubResource("CanvasTexture_ajbwx")
+region = Rect2(16, 0, 16, 16)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5dy0x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6w4cl")
+}],
+"loop": 1,
+"name": &"fly",
+"speed": 11.11111111111111
+}]

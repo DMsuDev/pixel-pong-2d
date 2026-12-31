@@ -1,0 +1,17 @@
+[gd_scene format=4 uid="uid://chuvehwsn7f4e"]
+
+[ext_resource type="Shader" uid="uid://ei0p6aeiprn0" path="res://assets/train/smoke.gdshader" id="1_4kfuh"]
+[ext_resource type="Script" uid="uid://crxle0xrrpa1" path="res://scripts/train/smoke.gd" id="2_klkpa"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4xeed"]
+resource_local_to_scene = true
+shader = ExtResource("1_4kfuh")
+shader_parameter/shadow = Color(0.2, 0.173, 0.259, 1)
+shader_parameter/dark = Color(0.341, 0.306, 0.384, 1)
+shader_parameter/middle = Color(0.459, 0.42, 0.471, 1)
+shader_parameter/bright = Color(0.592, 0.549, 0.576, 1)
+
+[node name="Smoke" type="Node2D" unique_id=4144741]
+z_index = 1
+material = SubResource("ShaderMaterial_4xeed")
+script = ExtResource("2_klkpa")

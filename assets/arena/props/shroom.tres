@@ -1,0 +1,44 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://cwmv50iegt2hm"]
+
+[ext_resource type="Texture2D" uid="uid://bh0fd0mgfd3rh" path="res://assets/arena/props/shroom.png" id="1_0yyll"]
+[ext_resource type="Texture2D" uid="uid://dpvw5n00hw534" path="res://assets/arena/props/shroom_n.png" id="2_halba"]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_t158f"]
+diffuse_texture = ExtResource("1_0yyll")
+normal_texture = ExtResource("2_halba")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g8c0h"]
+atlas = SubResource("CanvasTexture_t158f")
+region = Rect2(0, 0, 44, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dhc0h"]
+atlas = SubResource("CanvasTexture_t158f")
+region = Rect2(44, 0, 44, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ljjs8"]
+atlas = SubResource("CanvasTexture_t158f")
+region = Rect2(88, 0, 44, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ni7fe"]
+atlas = SubResource("CanvasTexture_t158f")
+region = Rect2(132, 0, 44, 36)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g8c0h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dhc0h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ljjs8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ni7fe")
+}],
+"loop": 1,
+"name": &"glow",
+"speed": 4.545454545454546
+}]

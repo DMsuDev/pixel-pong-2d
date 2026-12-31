@@ -19,6 +19,8 @@
 [ext_resource type="PackedScene" uid="uid://lru8fm3mh6q4" path="res://scenes/ui/hanging_button.tscn" id="18_dckix"]
 [ext_resource type="PackedScene" uid="uid://bnmeuy1ukde67" path="res://scenes/ui/ember.tscn" id="19_co4ci"]
 [ext_resource type="PackedScene" uid="uid://n0vhv82ey7p1" path="res://scenes/settings/settings_screen.tscn" id="20_d66xx"]
+[ext_resource type="PackedScene" uid="uid://bq7yedy1i4plj" path="res://scenes/menu/setup_two_players.tscn" id="set2"]
+[ext_resource type="PackedScene" uid="uid://dx1ic65s3qtan" path="res://scenes/menu/setup_vs_ai.tscn" id="setai"]
 
 [node name="MainMenu" type="Node2D" unique_id=2048807505]
 script = ExtResource("1_3h20m")
@@ -111,6 +113,12 @@ position = Vector2(480, 376)
 text = "Quit"
 
 [node name="Ember" parent="Interface/Menu" unique_id=1440175533 instance=ExtResource("19_co4ci")]
+unique_name_in_owner = true
+
+[node name="SetupTwoPlayers" parent="Interface" instance=ExtResource("set2")]
+unique_name_in_owner = true
+
+[node name="SetupVsAi" parent="Interface" instance=ExtResource("setai")]
 unique_name_in_owner = true
 
 [node name="SettingsScreen" parent="Interface" unique_id=1926614781 instance=ExtResource("20_d66xx")]

@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://depc1dpx5voqt"]
+
+[ext_resource type="Texture2D" uid="uid://c07r6gprbbf2t" path="res://assets/arena/props/bones.png" id="1_840lu"]
+[ext_resource type="Texture2D" uid="uid://bqe2qmac05udo" path="res://assets/arena/props/bones_n.png" id="2_mmgk6"]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_2ybqg"]
+diffuse_texture = ExtResource("1_840lu")
+normal_texture = ExtResource("2_mmgk6")
+
+[node name="Bones" type="Sprite2D" unique_id=1328925351]
+use_parent_material = true
+texture = SubResource("CanvasTexture_2ybqg")
+centered = false

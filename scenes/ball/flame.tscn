@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://dcjwi4aw5lyik"]
+
+[ext_resource type="Shader" uid="uid://d1ww6yv5al8v4" path="res://assets/ball/flame.gdshader" id="1_kmtea"]
+[ext_resource type="Script" uid="uid://bn2t6rvvkmk63" path="res://scripts/ball/flame.gd" id="2_lyid0"]
+[ext_resource type="Material" path="res://assets/effects/glow.tres" id="3_3gb4j"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2flpn"]
+resource_local_to_scene = true
+shader = ExtResource("1_kmtea")
+shader_parameter/path = PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/drift = Vector2(0, 0)
+shader_parameter/is_ember = false
+shader_parameter/aim = Vector2(0, 0)
+shader_parameter/breath = 0.0
+shader_parameter/head_radius = 12.0
+shader_parameter/core_radius = 6.0
+shader_parameter/tail_radius = 8.0
+shader_parameter/ember_radius = 10.0
+shader_parameter/aim_shift = 3.0
+shader_parameter/flame_size = 7.0
+shader_parameter/raggedness = 1.15
+shader_parameter/sway = 4.0
+shader_parameter/smoulder = Color(0.431, 0.11, 0.204, 1)
+shader_parameter/red = Color(0.706, 0.227, 0.173, 1)
+shader_parameter/orange = Color(0.91, 0.416, 0.157, 1)
+shader_parameter/amber = Color(0.973, 0.647, 0.227, 1)
+shader_parameter/yellow = Color(0.988, 0.847, 0.408, 1)
+shader_parameter/core = Color(1, 0.965, 0.8, 1)
+
+[node name="Flame" type="Node2D" unique_id=366266768]
+material = SubResource("ShaderMaterial_2flpn")
+script = ExtResource("2_lyid0")
+
+[node name="Embers" type="CPUParticles2D" parent="." unique_id=2059030805]
+unique_name_in_owner = true
+material = ExtResource("3_3gb4j")
+lifetime = 0.45
+emission_shape = 1
+emission_sphere_radius = 6.0
+gravity = Vector2(0, -80)
+color = Color(0.972549, 0.64705884, 0.22745098, 1)
+
+[node name="Sparks" type="CPUParticles2D" parent="." unique_id=1704289887]
+unique_name_in_owner = true
+material = ExtResource("3_3gb4j")
+emitting = false
+amount = 18
+lifetime = 0.35
+one_shot = true
+explosiveness = 1.0
+spread = 50.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 60.0
+initial_velocity_max = 200.0
+damping_min = 200.0
+damping_max = 300.0
+scale_amount_min = 2.0
+scale_amount_max = 2.0
+color = Color(0.9882353, 0.84705883, 0.40784314, 1)

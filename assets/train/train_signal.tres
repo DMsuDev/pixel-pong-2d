@@ -1,0 +1,42 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://cii0tk2vrhcfp"]
+
+[ext_resource type="Texture2D" uid="uid://cugv4btorx5ag" path="res://assets/train/train_signal.png" id="1_aoy3c"]
+[ext_resource type="Texture2D" uid="uid://cb8twlroatimp" path="res://assets/train/train_signal_n.png" id="2_4v56b"]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_mxt76"]
+diffuse_texture = ExtResource("1_aoy3c")
+normal_texture = ExtResource("2_4v56b")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ikqnd"]
+atlas = SubResource("CanvasTexture_mxt76")
+region = Rect2(0, 0, 16, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x50ce"]
+atlas = SubResource("CanvasTexture_mxt76")
+region = Rect2(0, 24, 16, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jmjiy"]
+atlas = SubResource("CanvasTexture_mxt76")
+region = Rect2(16, 24, 16, 24)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ikqnd")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 2.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x50ce")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jmjiy")
+}],
+"loop": 1,
+"name": &"warning",
+"speed": 6.25
+}]

@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://708kchju7d2d"]
+
+[ext_resource type="Script" uid="uid://byv3wiy8wruu2" path="res://scripts/obstacles/crystal.gd" id="1_a8mkx"]
+[ext_resource type="Resource" path="res://assets/audio/cues/crystal.tres" id="2_7yip5"]
+[ext_resource type="Material" path="res://assets/effects/glow.tres" id="3_3j2db"]
+[ext_resource type="SpriteFrames" path="res://assets/arena/props/crystal_ice.tres" id="3_4unfd"]
+[ext_resource type="Texture2D" uid="uid://cvxeo1pxqvgby" path="res://assets/arena/lights/light_bands.png" id="4_3j2db"]
+[ext_resource type="SpriteFrames" path="res://assets/arena/props/crystal_ice_b.tres" id="4_cfk5q"]
+[ext_resource type="Script" uid="uid://dxod0pbvh6t3a" path="res://scripts/arena/living_light.gd" id="5_7yip5"]
+[ext_resource type="Texture2D" uid="uid://cs3jag06ypkwh" path="res://assets/arena/props/crystal_bed_ice.png" id="5_y8qg2"]
+[ext_resource type="Texture2D" uid="uid://igfqbdglxihx" path="res://assets/arena/props/crystal_bed_ice_n.png" id="6_t6nqj"]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_a3r06"]
+diffuse_texture = ExtResource("5_y8qg2")
+normal_texture = ExtResource("6_t6nqj")
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_j2nb1"]
+diffuse_texture = ExtResource("5_y8qg2")
+normal_texture = ExtResource("6_t6nqj")
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_4unfd"]
+radius = 17.0
+
+[node name="CrystalIce" type="StaticBody2D" unique_id=1472622800 groups=["crystals"]]
+collision_layer = 32
+collision_mask = 0
+script = ExtResource("1_a8mkx")
+hit_cue = ExtResource("2_7yip5")
+looks = Array[SpriteFrames]([ExtResource("3_4unfd"), ExtResource("4_cfk5q")])
+
+[node name="Bed" type="Sprite2D" parent="." unique_id=2129814514]
+unique_name_in_owner = true
+position = Vector2(-42, -36)
+texture = SubResource("CanvasTexture_a3r06")
+centered = false
+hframes = 2
+vframes = 2
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=698211373]
+unique_name_in_owner = true
+material = ExtResource("3_3j2db")
+position = Vector2(0, -6)
+sprite_frames = ExtResource("3_4unfd")
+animation = &"shine"
+autoplay = "shine"
+
+[node name="Rubble" type="Sprite2D" parent="." unique_id=1502822406]
+unique_name_in_owner = true
+position = Vector2(-42, -36)
+texture = SubResource("CanvasTexture_j2nb1")
+centered = false
+hframes = 2
+vframes = 2
+frame = 2
+
+[node name="Light" type="PointLight2D" parent="." unique_id=1246554064]
+unique_name_in_owner = true
+color = Color(0.45, 0.78, 0.94, 1)
+texture = ExtResource("4_3j2db")
+texture_scale = 0.8
+height = 50.0
+script = ExtResource("5_7yip5")
+depth = 0.35
+pulse_time = 3.1
+
+[node name="Shape" type="CollisionShape2D" parent="." unique_id=484311670]
+shape = SubResource("CircleShape2D_4unfd")

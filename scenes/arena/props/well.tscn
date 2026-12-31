@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://bexaqo8ycc1ic"]
+
+[ext_resource type="Texture2D" uid="uid://c3vpv2vi6dy31" path="res://assets/arena/props/well.png" id="1_iph1y"]
+[ext_resource type="Texture2D" uid="uid://bjib1vftemt22" path="res://assets/arena/props/well_n.png" id="2_pi0av"]
+[ext_resource type="PackedScene" uid="uid://crqjcv8cy268v" path="res://scenes/arena/props/ground.tscn" id="3_pi0av"]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_pg4uj"]
+diffuse_texture = ExtResource("1_iph1y")
+normal_texture = ExtResource("2_pi0av")
+
+[node name="Well" type="Sprite2D" unique_id=1736559465]
+use_parent_material = true
+texture = SubResource("CanvasTexture_pg4uj")
+centered = false
+
+[node name="Shadow" parent="." unique_id=2047722727 instance=ExtResource("3_pi0av")]
+show_behind_parent = true
+position = Vector2(-14, 5)
+
+[node name="Ground" parent="." unique_id=1724396501 instance=ExtResource("3_pi0av")]
+position = Vector2(-14, 5)

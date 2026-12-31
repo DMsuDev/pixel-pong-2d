@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://crqjcv8cy268v"]
+
+[ext_resource type="Script" uid="uid://c7lkytmw51mhd" path="res://scripts/arena/prop_ground.gd" id="1_m2q6x"]
+
+[node name="Ground" type="Sprite2D" unique_id=2047722727]
+centered = false
+hframes = 9
+vframes = 2
+script = ExtResource("1_m2q6x")

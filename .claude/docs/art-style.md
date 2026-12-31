@@ -31,6 +31,8 @@ Los sprites se dibujan solo con estos colores, de la sombra a la luz. La ilumina
 - Cada material se sombrea con su propia familia. Una sombra de madera nunca usa grises de piedra.
 - La luz viene de arriba a la izquierda.
 - Todo lo que se mueve o se puede golpear lleva un contorno de 1 px en `#1f1a2b`. Los suelos no lo llevan.
+- Los objetos del decorado llevan ese contorno en el tono de las juntas de su suelo: `#332c42` en la taberna y el calabozo, `#3c3a4c` en el castillo y `#2a2530` en la caverna. Lo cambia el material `outline_*` de los nodos `Props`, `Torches` y `Towers` de cada mapa. Los cristales y las setas no llevan contorno.
+- Los objetos apoyados en el suelo llevan al pie una sombra de contacto y restos de ese suelo: astillas, piedras y musgo en la taberna, musgo y piedras en el calabozo, hierba y piedras en el castillo y trozos de roca en la caverna. Hay tres variantes por tamaño, en `ground_*`.
 - El blanco cálido `#fff6cc` se reserva para lo importante: el núcleo de la pelota, el parry, los golpes y los iconos.
 - La trama de puntos solo une dos bandas de color. No se rellena un área entera con ella, salvo al reaparecer.
 - Rojo y azul identifican a los jugadores. El decorado no los usa en piezas grandes cerca de la cancha.
@@ -47,21 +49,30 @@ Los sprites se dibujan solo con estos colores, de la sombra a la luz. La ilumina
 - Nada de ruido ni manchas al azar: cada píxel suelto tiene que ser algo reconocible, como un clavo, una veta o musgo.
 - Barriles, cajas y antorchas comparten luz, sombra y contorno con la sala. No pueden parecer pegados encima.
 - Un detalle que no se distingue a tamaño real se quita.
-- El humo es claro y se deshace en trozos. No puede tapar la pelota ni el tren.
+- El humo es una columna de bolas con volumen, en bandas planas y opacas. Se queda atrás, crece y se deshace en trozos. No puede tapar la pelota ni el tren.
 
 ## Luz
 
 - Los sprites con volumen llevan un mapa de normales, para que la pelota, las antorchas y las explosiones los iluminen.
 - El fuego, el humo y los destellos no lo llevan, porque la luz no los sombrea.
+- Ninguna luz pasa de energía 1.0 y ningún color pasa de 1.0. Las zonas quemadas borran el dibujo.
+- Los efectos grandes, como los rayos de las ventanas, se mezclan con el fondo. No se suman a él.
+- El `WorldEnvironment` no usa ACES ni ningún otro filtro de color, para que la paleta se vea como está dibujada.
+- De noche el fondo es azul oscuro y cada antorcha llega a energía 1.0, con un charco de luz dorada bien marcado a su alrededor. Su luz usa `torch_bands`, que tiene el centro ancho y cae rápido. Si falta luz, se aumenta el alcance (`torch_reach`) o se añaden antorchas.
+- Las antorchas azules (`torch_cold`) son del calabozo y van junto a las ventanas y las celdas.
+- Si algún día hay resplandor (glow), su intensidad queda por debajo de 0.3 y su umbral en 1.1 o más.
 - La luz cae en bandas de color planas, sin degradados suaves.
 - Los objetos altos proyectan sombra desde cada antorcha y desde la pelota.
-- Cada vagoneta lleva su propia luz, para que se distinga también de noche.
+- Las luces fijas nunca están quietas: la antorcha tiembla, la lava respira despacio y cada cristal late a su ritmo. Solo bajan desde su energía, nunca la superan, y no hay destellos bruscos.
+- Un bloque de tiles recibe 16 luces como mucho. Si un mapa tiene más, se baja el `Rendering Quadrant Size` de sus capas para que ninguna se pierda.
+- Cada vagoneta lleva una luz suave, de energía 0.4, para que se distinga también de noche.
 
 ## Día y noche
 
 - La partida pasa por amanecer, día, atardecer y noche, y vuelve a empezar. La duración del ciclo es ajustable.
-- El sol y la luna entran por las mismas ventanas con rejas. Los rayos giran con la hora y llevan polvo.
+- El sol y la luna entran por las mismas ventanas con rejas. Los rayos giran con la hora y llevan polvo. El castillo está al aire libre: sus rayos son anchos, de borde suave y sin rejas.
 - De día la luz es cálida y las antorchas alumbran poco. De noche todo se enfría y mandan las antorchas y la luna.
+- La caverna es la excepción: siempre es de noche. La alumbran la lava, los cristales, las setas, las antorchas y dos haces de luz que caen por huecos del techo. Los haces son anchos, de borde suave y sin rejas. La referencia de su aspecto es `.claude/previews/25_cavern_day.png`.
 - El cambio es gradual. La pelota, las vagonetas y los marcadores se leen igual de bien a cualquier hora.
 
 ## Tiles y hojas de sprites
@@ -70,13 +81,18 @@ Los mapas se pintan en el editor con tiles. Ningún mapa es una imagen fija.
 
 - Cada tile mide 20x20. Las tablas y los ladrillos encajan en esa medida.
 - Muro, bordillo, suelo roto y líquido tienen los 47 casos de bordes y esquinas, también las piezas de un solo tile.
-- Los suelos traen un bloque de 6x4 variantes que se repite sin costuras.
+- Los suelos traen un bloque de 6x4 variantes que se repite sin costuras, y otro de 12x8 para piedras grandes e irregulares.
 - Los cuatro temas usan la misma posición para cada tile, así que un mapa cambia de tema al cambiar la textura.
 - La vía tiene tramos rectos, gastados, curvas, cruce y topes. La cadena y los engranajes del raíl espejo van en piezas aparte.
 - Los barriles, las antorchas, los estandartes y demás objetos son sprites sueltos, con fondo transparente.
 - Cada objeto tiene una hoja: una fila por animación y todos los fotogramas del mismo tamaño.
+- En la caverna, los tiles de muro, bordillo y líquido solo marcan dónde hay algo. Su mapa de normales guarda la distancia al borde, y un shader dibuja encima una orilla irregular que cruza los tiles. El material va en cada capa: `cave_wall`, `cave_face`, `cave_ledge`, `lava` y `pool`.
+- El muro del castillo es un adarve de losas con almenas claras en cada lado abierto, y llega hasta el borde de la pantalla.
+- El musgo sale de las juntas del suelo: mucho en el castillo, menos en el calabozo y solo en el pasillo de la taberna.
+- El muro de la caverna son rocas sueltas que se pierden en la oscuridad. No tiene contorno recto. Su cara es roca vertical en columnas, más oscura que el suelo y con sombra al pie. Nunca repite la forma de las losas del suelo.
 - El agua y la lava tienen 6 fotogramas. El bloque de 47 casos se repite de lado, una vez por fotograma.
-- La pelota está dibujada en 32 direcciones, con 4 fotogramas cada una, para no rotarla en el motor.
+- La pelota no tiene hoja: un shader dibuja su fuego en píxeles enteros y con los colores de Fuego. La cola sigue el camino real de la pelota, se dobla en los rebotes y crece con la velocidad. Antes del saque la pelota es una brasa sin cola, más caliente por el lado hacia el que va a salir. Al salir suelta chispas hacia atrás y la cola crece.
+- Las chispas de las ruedas son píxeles sueltos de 2x2 en `#fcd868`, cortas y lejos de la pelota.
 - Cada hoja lleva al lado su mapa de normales, con la misma distribución. El fuego, el humo y los destellos no lo necesitan.
 
 ## Tamaños
@@ -85,9 +101,13 @@ La pantalla mide 960x540 y nada se escala ni se rota fuera de la rejilla de píx
 
 - Tile: 20x20. Un mapa que llena la pantalla mide 48x27 tiles.
 - Vagoneta: 96x84, con sitio para el parry y los restos.
-- Locomotora: 58x128. Vagones: 56x100. Vagón cañón: 112x100.
-- Pelota: 80x80, con la estela incluida. Bala de cañón: 16x16.
+- Vagoneta grande: 128x112. Vagoneta del raíl espejo: 80x70.
+- Locomotora: 58x128. Vagones: 56x100, también el del cañón. Señal del tren: 16x24.
+- Pelota: cabeza de unos 24 px, con un núcleo claro de 12 px. La cola llega a unos 90 px a velocidad máxima. Bala de cañón: 16x16.
 - Power-ups: 24x28, con su sombra. Barriles y cajas: unos 20x22.
 - Explosión y parry: 80x80. Impacto: 56x56. Fogonazo y recogida: 48x48. Diana: 40x36.
-- Humo: 32x40. Llama de antorcha: 16x24.
-- Torre con cañón: 60x64. Cristal: 34x34.
+- Humo del tren: lo dibuja un shader, con bolas de 14 a 35 px de ancho. Llama de antorcha: 16x24. Celda del calabozo: 84x40. Huesos: 26x16.
+- Torre: 60x60. Cañón: 64x64, con 64 direcciones ya dibujadas.
+- Cristal en el que rebota la pelota: 50x44, con facetas de un solo tono. Cristal de adorno: 36x30. Losa rota de cada uno: 84x60 y 64x46. Setas: 44x36.
+- Los cristales de la caverna salen de una losa rota: grieta oscura detrás, trozos de piedra delante del pie y vetas en las grietas. El borde de esas piedras usa los tonos de las juntas del suelo, nunca negro. El pie del cristal es más oscuro que la punta. No hay dos iguales juntos.
+- Las setas, las estalagmitas y las piedras de la caverna llevan su sombra de contacto en el sprite. Las setas llevan además una mancha de musgo.

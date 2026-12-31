@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="DayCycle" format=3 uid="uid://rdbn7w7ym2jq"]
+
+[ext_resource type="Script" uid="uid://bbkp7letlxocm" path="res://scripts/arena/day_cycle.gd" id="1_sb1dn"]
+
+[sub_resource type="Gradient" id="Gradient_qjsxd"]
+offsets = PackedFloat32Array(0, 0.1, 0.38, 0.5, 0.6, 0.92, 1)
+colors = PackedColorArray(0.66, 0.56, 0.68, 1, 0.95, 0.9, 0.86, 1, 0.95, 0.9, 0.86, 1, 0.74, 0.52, 0.52, 1, 0.31, 0.35, 0.68, 1, 0.31, 0.35, 0.68, 1, 0.66, 0.56, 0.68, 1)
+
+[sub_resource type="Gradient" id="Gradient_r3vij"]
+offsets = PackedFloat32Array(0, 0.06, 0.25, 0.42, 0.5, 0.505, 0.6, 0.75, 0.92, 1)
+colors = PackedColorArray(1, 0.6039216, 0.3529412, 0, 1, 0.72156864, 0.47058824, 0.627451, 0.9882353, 0.84705883, 0.6039216, 0.78431374, 1, 0.6039216, 0.3529412, 0.7058824, 1, 0.5411765, 0.30588236, 0, 0.34509805, 0.65882355, 0.84705883, 0, 0.4862745, 0.6901961, 0.9098039, 0.627451, 0.6039216, 0.76862746, 0.9411765, 0.8156863, 0.4862745, 0.6901961, 0.9098039, 0.627451, 0.34509805, 0.65882355, 0.84705883, 0)
+
+[sub_resource type="Curve" id="Curve_gxyjy"]
+_data = [Vector2(0, 0.5), 0.0, -3.5, 1, 1, Vector2(0.1, 0.15), -3.5, 0.0, 1, 1, Vector2(0.38, 0.15), 0.0, 2.9167, 1, 1, Vector2(0.5, 0.5), 2.9167, 5.0, 1, 1, Vector2(0.6, 1), 5.0, 0.0, 1, 1, Vector2(0.92, 1), 0.0, -6.25, 1, 1, Vector2(1, 0.5), -6.25, 0.0, 1, 1]
+point_count = 7
+
+[resource]
+script = ExtResource("1_sb1dn")
+ambient = SubResource("Gradient_qjsxd")
+rays = SubResource("Gradient_r3vij")
+torch_energy = SubResource("Curve_gxyjy")
