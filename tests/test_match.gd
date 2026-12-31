@@ -209,6 +209,8 @@ func _test_goals() -> void:
 	_expect(_game.score, [0, 3] as Array[int], "end: nobody scores any more")
 	_expect(_game.get_node("%ResultMenu/%Winner").text, "Blue wins", "end: names the winner")
 	_expect(_game.get_node("%ResultMenu/%FinalScore").text, "0 - 3", "end: shows the score")
+	# The sign waits in frames, and a slow frame holds up to 400 ticks.
+	await _until(func() -> bool: return _root.gui_get_focus_owner() != null, 4000)
 	_expect(_root.gui_get_focus_owner() != null, true, "end: the sign answers to the keyboard")
 	await _stop()
 
