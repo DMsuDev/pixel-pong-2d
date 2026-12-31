@@ -51,6 +51,12 @@ static func fitting_scale(wanted: int, usable: Vector2i) -> int:
 	return maxi(1, mini(wanted, mini(fits.x, fits.y)))
 
 
+## Largest window size that fits on the screen where the game is.
+func largest_scale() -> int:
+	var screen := get_tree().root.current_screen
+	return fitting_scale(GameSettings.MAX_WINDOW_SCALE, DisplayServer.screen_get_usable_rect(screen).size)
+
+
 static func _viewport_size() -> Vector2i:
 	return Vector2i(
 		ProjectSettings.get_setting("display/window/size/viewport_width"),

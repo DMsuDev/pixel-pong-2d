@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://dy5vedlw0ynvj"]
+
+[ext_resource type="Script" uid="uid://bgxcwffjnrm8s" path="res://scripts/ui/confirm_sign.gd" id="1_5vo4h"]
+[ext_resource type="Resource" path="res://assets/audio/cues/ui_move.tres" id="2_m24of"]
+[ext_resource type="Resource" path="res://assets/audio/cues/ui_confirm.tres" id="3_dhrnw"]
+[ext_resource type="Resource" path="res://assets/ui/hanging_motion.tres" id="4_8l6ao"]
+[ext_resource type="Texture2D" uid="uid://bip70l4wnh6lm" path="res://assets/ui/chain_link.png" id="5_r5q1n"]
+[ext_resource type="Resource" path="res://assets/audio/cues/sign_drop.tres" id="6_pff1x"]
+[ext_resource type="Resource" path="res://assets/audio/cues/sign_land.tres" id="7_gry4s"]
+[ext_resource type="Resource" path="res://assets/audio/cues/sign_hoist.tres" id="8_wk8il"]
+[ext_resource type="Script" uid="uid://s3n4iu7xcqhd" path="res://scripts/ui/hanging_sign.gd" id="9_d3rcm"]
+[ext_resource type="Texture2D" uid="uid://ck4dmw26jxqeo" path="res://assets/ui/board_confirm.png" id="10_qy1uy"]
+[ext_resource type="Theme" uid="uid://g47ogfvo3row" path="res://assets/ui/tavern_theme.tres" id="11_3otsd"]
+[ext_resource type="PackedScene" uid="uid://lru8fm3mh6q4" path="res://scenes/ui/hanging_button.tscn" id="12_e1qdb"]
+[ext_resource type="PackedScene" uid="uid://bnmeuy1ukde67" path="res://scenes/ui/ember.tscn" id="13_it2r1"]
+
+[node name="ConfirmSign" type="Node2D" unique_id=1696704045]
+z_index = 10
+script = ExtResource("1_5vo4h")
+move_cue = ExtResource("2_m24of")
+confirm_cue = ExtResource("3_dhrnw")
+motion = ExtResource("4_8l6ao")
+chain_link = ExtResource("5_r5q1n")
+haste = 2.0
+drop_cue = ExtResource("6_pff1x")
+land_cue = ExtResource("7_gry4s")
+hoist_cue = ExtResource("8_wk8il")
+
+[node name="Question" type="Node2D" parent="." unique_id=1714879921]
+position = Vector2(480, 150)
+script = ExtResource("9_d3rcm")
+size = Vector2(460, 96)
+chain_spread = 180.0
+
+[node name="Board" type="Sprite2D" parent="Question" unique_id=1202922151]
+position = Vector2(0, 48)
+texture = ExtResource("10_qy1uy")
+
+[node name="Message" type="Label" parent="Question" unique_id=1296490718]
+unique_name_in_owner = true
+offset_left = -210.0
+offset_top = 20.0
+offset_right = 210.0
+offset_bottom = 76.0
+theme = ExtResource("11_3otsd")
+text = "Keep these settings? 10"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Yes" parent="." unique_id=1338291378 instance=ExtResource("12_e1qdb")]
+unique_name_in_owner = true
+position = Vector2(480, 276)
+text = "Yes"
+
+[node name="No" parent="." unique_id=1938051015 instance=ExtResource("12_e1qdb")]
+unique_name_in_owner = true
+position = Vector2(480, 338)
+text = "No"
+
+[node name="Ember" parent="." unique_id=1440175533 instance=ExtResource("13_it2r1")]
+unique_name_in_owner = true

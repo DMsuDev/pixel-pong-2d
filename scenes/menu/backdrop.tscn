@@ -1,0 +1,100 @@
+[gd_scene format=3 uid="uid://p2ux3dlo77sp"]
+
+[ext_resource type="Script" uid="uid://c5ga53eden7ms" path="res://scripts/menu/backdrop.gd" id="1_384i2"]
+[ext_resource type="PackedScene" uid="uid://tmwbjiqbyipe" path="res://scenes/menu/one_shot_effect.tscn" id="2_ob231"]
+[ext_resource type="Resource" path="res://assets/audio/cues/ball_hit.tres" id="3_hyhqs"]
+[ext_resource type="PackedScene" uid="uid://0lrhxyaduqcq" path="res://scenes/arena/tavern.tscn" id="4_xrboi"]
+[ext_resource type="SpriteFrames" uid="uid://m4u6uya2e77g" path="res://assets/train/train_prize.tres" id="5_4w7f4"]
+[ext_resource type="SpriteFrames" uid="uid://blfmh38tqox61" path="res://assets/train/train_tnt.tres" id="6_gctjs"]
+[ext_resource type="SpriteFrames" uid="uid://br5nqjka02a5y" path="res://assets/train/train_armor.tres" id="7_pqlxy"]
+[ext_resource type="SpriteFrames" uid="uid://v1xu3du4p3db" path="res://assets/train/train_cargo.tres" id="8_8t27k"]
+[ext_resource type="SpriteFrames" uid="uid://chi2pgbw1ib3j" path="res://assets/train/train_engine.tres" id="9_x2lf2"]
+[ext_resource type="SpriteFrames" uid="uid://ds75ui2f5q4ad" path="res://assets/carts/cart_red.tres" id="10_5qw7s"]
+[ext_resource type="Texture2D" uid="uid://cvxeo1pxqvgby" path="res://assets/arena/lights/light_bands.png" id="11_ob231"]
+[ext_resource type="SpriteFrames" uid="uid://n1gvorkfhns8" path="res://assets/carts/cart_blue.tres" id="11_vd8qv"]
+[ext_resource type="Material" path="res://assets/effects/glow.tres" id="12_uqdbr"]
+[ext_resource type="SpriteFrames" uid="uid://bo43bg80c4gaf" path="res://assets/ball/ball.tres" id="13_axnan"]
+
+[node name="Backdrop" type="Node2D" unique_id=255603808]
+script = ExtResource("1_384i2")
+effect_scene = ExtResource("2_ob231")
+hit_cue = ExtResource("3_hyhqs")
+
+[node name="Tavern" parent="." unique_id=557582546 instance=ExtResource("4_xrboi")]
+
+[node name="Train" type="Node2D" parent="." unique_id=326254530]
+unique_name_in_owner = true
+position = Vector2(480, -560)
+
+[node name="Prize" type="AnimatedSprite2D" parent="Train" unique_id=181651259]
+position = Vector2(0, 50)
+sprite_frames = ExtResource("5_4w7f4")
+animation = &"full"
+autoplay = "full"
+
+[node name="Tnt" type="AnimatedSprite2D" parent="Train" unique_id=1523641366]
+position = Vector2(0, 151)
+sprite_frames = ExtResource("6_gctjs")
+animation = &"lit"
+autoplay = "lit"
+
+[node name="Armor" type="AnimatedSprite2D" parent="Train" unique_id=949300882]
+position = Vector2(0, 252)
+sprite_frames = ExtResource("7_pqlxy")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="Cargo" type="AnimatedSprite2D" parent="Train" unique_id=1269790354]
+position = Vector2(0, 353)
+sprite_frames = ExtResource("8_8t27k")
+animation = &"full"
+autoplay = "full"
+
+[node name="Engine" type="AnimatedSprite2D" parent="Train" unique_id=490485649]
+position = Vector2(0, 468)
+sprite_frames = ExtResource("9_x2lf2")
+animation = &"run"
+autoplay = "run"
+
+[node name="CartRed" type="AnimatedSprite2D" parent="." unique_id=1349661238]
+unique_name_in_owner = true
+position = Vector2(120, 290)
+sprite_frames = ExtResource("10_5qw7s")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="Light" type="PointLight2D" parent="CartRed" unique_id=591036917]
+color = Color(1, 0.9019608, 0.7529412, 1)
+energy = 1.4
+texture = ExtResource("11_ob231")
+height = 50.0
+
+[node name="CartBlue" type="AnimatedSprite2D" parent="." unique_id=1067821864]
+unique_name_in_owner = true
+position = Vector2(840, 290)
+sprite_frames = ExtResource("11_vd8qv")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="Light" type="PointLight2D" parent="CartBlue" unique_id=2015277685]
+color = Color(1, 0.9019608, 0.7529412, 1)
+energy = 1.4
+texture = ExtResource("11_ob231")
+height = 50.0
+
+[node name="Ball" type="AnimatedSprite2D" parent="." unique_id=1450285924]
+unique_name_in_owner = true
+material = ExtResource("12_uqdbr")
+position = Vector2(480, 290)
+sprite_frames = ExtResource("13_axnan")
+animation = &"dir00"
+
+[node name="Light" type="PointLight2D" parent="Ball" unique_id=641365902]
+color = Color(0.972549, 0.64705884, 0.22745098, 1)
+energy = 1.4
+texture = ExtResource("11_ob231")
+height = 30.0
+
+[node name="Camera" type="Camera2D" parent="." unique_id=1142334328]
+unique_name_in_owner = true
+position = Vector2(480, 270)

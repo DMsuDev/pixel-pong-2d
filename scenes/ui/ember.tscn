@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://bnmeuy1ukde67"]
+
+[ext_resource type="Script" uid="uid://beufb08rujakr" path="res://scripts/ui/ember.gd" id="1_u7jwl"]
+[ext_resource type="Texture2D" uid="uid://bnr8blrwpct30" path="res://assets/ui/ember.png" id="2_8vc5c"]
+
+[node name="Ember" type="Node2D" unique_id=1440175533]
+z_index = 9
+script = ExtResource("1_u7jwl")
+
+[node name="Ball" type="Sprite2D" parent="." unique_id=1241752920]
+texture = ExtResource("2_8vc5c")
+
+[node name="Sparks" type="CPUParticles2D" parent="." unique_id=1767093159]
+amount = 5
+lifetime = 0.6
+emission_shape = 1
+emission_sphere_radius = 5.0
+gravity = Vector2(0, -60)
+scale_amount_min = 2.0
+scale_amount_max = 2.0
+color = Color(0.972549, 0.64705884, 0.22745098, 1)

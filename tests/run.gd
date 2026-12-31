@@ -1,7 +1,8 @@
 ## Runs the headless test suites.
 ## Usage: godot --headless --path . --script tests/run.gd -- <name>
 ## Names: tiles (terrains, liquid animation and painted cells), settings (saved values),
-## input (actions and key changes), audio (sounds and music).
+## input (actions and key changes), audio (sounds and music),
+## signs (hanging signs), menus (menu, settings and pause).
 ## No name runs them all.
 extends SceneTree
 
@@ -10,6 +11,8 @@ const SUITES: Dictionary[String, String] = {
 	"settings": "res://tests/test_settings.gd",
 	"input": "res://tests/test_input.gd",
 	"audio": "res://tests/test_audio.gd",
+	"signs": "res://tests/test_signs.gd",
+	"menus": "res://tests/test_menus.gd",
 }
 
 

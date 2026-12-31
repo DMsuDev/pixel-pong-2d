@@ -1,0 +1,223 @@
+[gd_scene format=3 uid="uid://n0vhv82ey7p1"]
+
+[ext_resource type="Script" uid="uid://dy6dexfwplj2" path="res://scripts/settings/settings_screen.gd" id="1_7v31g"]
+[ext_resource type="Script" uid="uid://s3n4iu7xcqhd" path="res://scripts/ui/hanging_sign.gd" id="2_htr5u"]
+[ext_resource type="Resource" path="res://assets/audio/cues/ui_move.tres" id="2_wgrcl"]
+[ext_resource type="Resource" path="res://assets/audio/cues/ui_back.tres" id="3_2wom7"]
+[ext_resource type="Texture2D" uid="uid://r8pl5ujwbjfy" path="res://assets/ui/board_settings.png" id="3_10pun"]
+[ext_resource type="Theme" uid="uid://g47ogfvo3row" path="res://assets/ui/tavern_theme.tres" id="4_0vnie"]
+[ext_resource type="Resource" path="res://assets/ui/hanging_motion.tres" id="4_gou5k"]
+[ext_resource type="ButtonGroup" path="res://assets/ui/settings_tabs.tres" id="5_0sqcc"]
+[ext_resource type="Texture2D" uid="uid://bip70l4wnh6lm" path="res://assets/ui/chain_link.png" id="5_gm5wn"]
+[ext_resource type="PackedScene" uid="uid://bvwn30fvnof0j" path="res://scenes/settings/option_row.tscn" id="6_48r4j"]
+[ext_resource type="Resource" path="res://assets/audio/cues/sign_drop.tres" id="6_d13qt"]
+[ext_resource type="PackedScene" uid="uid://gdl63oow5v8" path="res://scenes/settings/slider_row.tscn" id="7_2yf12"]
+[ext_resource type="Resource" path="res://assets/audio/cues/sign_land.tres" id="7_fopq6"]
+[ext_resource type="PackedScene" uid="uid://de3kruehmsry1" path="res://scenes/settings/key_row.tscn" id="8_wgrcl"]
+[ext_resource type="Resource" path="res://assets/audio/cues/sign_hoist.tres" id="8_wnq4x"]
+[ext_resource type="PackedScene" uid="uid://dy5vedlw0ynvj" path="res://scenes/ui/confirm_sign.tscn" id="9_2wom7"]
+
+[node name="SettingsScreen" type="Node2D" unique_id=1926614781]
+script = ExtResource("1_7v31g")
+move_cue = ExtResource("2_wgrcl")
+back_cue = ExtResource("3_2wom7")
+motion = ExtResource("4_gou5k")
+chain_link = ExtResource("5_gm5wn")
+drop_cue = ExtResource("6_d13qt")
+land_cue = ExtResource("7_fopq6")
+hoist_cue = ExtResource("8_wnq4x")
+
+[node name="Board" type="Node2D" parent="." unique_id=972803073]
+position = Vector2(480, 16)
+script = ExtResource("2_htr5u")
+size = Vector2(680, 440)
+chain_spread = 240.0
+
+[node name="Wood" type="Sprite2D" parent="Board" unique_id=609007037]
+position = Vector2(0, 220)
+texture = ExtResource("3_10pun")
+
+[node name="Content" type="Control" parent="Board" unique_id=645227107]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 0
+offset_left = -340.0
+offset_right = 340.0
+offset_bottom = 440.0
+theme = ExtResource("4_0vnie")
+
+[node name="Tabs" type="HBoxContainer" parent="Board/Content" unique_id=1133460496]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 39.0
+offset_top = 66.0
+offset_right = 641.0
+offset_bottom = 100.0
+theme_override_constants/separation = 16
+
+[node name="DisplayTab" type="Button" parent="Board/Content/Tabs" unique_id=1051339528]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"TabButton"
+toggle_mode = true
+button_group = ExtResource("5_0sqcc")
+text = "Display"
+
+[node name="AudioTab" type="Button" parent="Board/Content/Tabs" unique_id=2101472988]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"TabButton"
+toggle_mode = true
+button_group = ExtResource("5_0sqcc")
+text = "Audio"
+
+[node name="ControlsTab" type="Button" parent="Board/Content/Tabs" unique_id=1851644380]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"TabButton"
+toggle_mode = true
+button_group = ExtResource("5_0sqcc")
+text = "Controls"
+
+[node name="Pages" type="Control" parent="Board/Content" unique_id=1103894004]
+unique_name_in_owner = true
+anchors_preset = 0
+offset_left = 28.0
+offset_top = 118.0
+offset_right = 652.0
+offset_bottom = 366.0
+
+[node name="Display" type="VBoxContainer" parent="Board/Content/Pages" unique_id=1400069339]
+layout_mode = 0
+
+[node name="WindowMode" parent="Board/Content/Pages/Display" unique_id=1887559334 instance=ExtResource("6_48r4j")]
+layout_mode = 2
+names = PackedStringArray("Windowed", "Borderless", "Fullscreen")
+values = [0, 1, 2]
+property = &"window_mode"
+title = "Window mode"
+
+[node name="WindowSize" parent="Board/Content/Pages/Display" unique_id=1292358832 instance=ExtResource("6_48r4j")]
+unique_name_in_owner = true
+layout_mode = 2
+property = &"window_scale"
+title = "Window size"
+
+[node name="Scaling" parent="Board/Content/Pages/Display" unique_id=1336920220 instance=ExtResource("6_48r4j")]
+layout_mode = 2
+names = PackedStringArray("Pixel perfect", "Fill screen")
+values = [0, 1]
+property = &"scaling"
+title = "Scaling"
+
+[node name="Vsync" parent="Board/Content/Pages/Display" unique_id=1426489988 instance=ExtResource("6_48r4j")]
+layout_mode = 2
+names = PackedStringArray("Off", "On")
+values = [false, true]
+property = &"vsync"
+title = "Vsync"
+
+[node name="FpsLimit" parent="Board/Content/Pages/Display" unique_id=1680458678 instance=ExtResource("6_48r4j")]
+layout_mode = 2
+names = PackedStringArray("No limit", "60", "120", "144", "240")
+values = [0, 60, 120, 144, 240]
+property = &"max_fps"
+title = "FPS limit"
+
+[node name="CameraShake" parent="Board/Content/Pages/Display" unique_id=705856913 instance=ExtResource("7_2yf12")]
+layout_mode = 2
+property = &"camera_shake"
+title = "Camera shake"
+
+[node name="Audio" type="VBoxContainer" parent="Board/Content/Pages" unique_id=1407291131]
+layout_mode = 0
+
+[node name="Master" parent="Board/Content/Pages/Audio" unique_id=744976074 instance=ExtResource("7_2yf12")]
+layout_mode = 2
+property = &"master_volume"
+title = "Master"
+
+[node name="Music" parent="Board/Content/Pages/Audio" unique_id=1318267975 instance=ExtResource("7_2yf12")]
+layout_mode = 2
+property = &"music_volume"
+title = "Music"
+
+[node name="Effects" parent="Board/Content/Pages/Audio" unique_id=512306681 instance=ExtResource("7_2yf12")]
+layout_mode = 2
+property = &"sfx_volume"
+title = "Effects"
+
+[node name="Interface" parent="Board/Content/Pages/Audio" unique_id=806109839 instance=ExtResource("7_2yf12")]
+layout_mode = 2
+property = &"ui_volume"
+title = "Interface"
+
+[node name="Controls" type="VBoxContainer" parent="Board/Content/Pages" unique_id=1485089453]
+layout_mode = 0
+
+[node name="Players" type="HBoxContainer" parent="Board/Content/Pages/Controls" unique_id=1378158682]
+layout_mode = 2
+
+[node name="Gap" type="Control" parent="Board/Content/Pages/Controls/Players" unique_id=1937174016]
+custom_minimum_size = Vector2(268, 0)
+layout_mode = 2
+
+[node name="Player1" type="Label" parent="Board/Content/Pages/Controls/Players" unique_id=1929885548]
+modulate = Color(0.9764706, 0.627451, 0.42352942, 1)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Player 1"
+horizontal_alignment = 1
+
+[node name="Player2" type="Label" parent="Board/Content/Pages/Controls/Players" unique_id=155190387]
+modulate = Color(0.34509805, 0.65882355, 0.84705883, 1)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Player 2"
+horizontal_alignment = 1
+
+[node name="MoveUp" parent="Board/Content/Pages/Controls" unique_id=151563167 instance=ExtResource("8_wgrcl")]
+layout_mode = 2
+title = "Move up"
+first_action = &"p1_up"
+second_action = &"p2_up"
+
+[node name="MoveDown" parent="Board/Content/Pages/Controls" unique_id=649142828 instance=ExtResource("8_wgrcl")]
+layout_mode = 2
+title = "Move down"
+first_action = &"p1_down"
+second_action = &"p2_down"
+
+[node name="Parry" parent="Board/Content/Pages/Controls" unique_id=755172018 instance=ExtResource("8_wgrcl")]
+layout_mode = 2
+title = "Parry"
+first_action = &"p1_parry"
+second_action = &"p2_parry"
+
+[node name="Pause" parent="Board/Content/Pages/Controls" unique_id=37477475 instance=ExtResource("8_wgrcl")]
+layout_mode = 2
+title = "Pause"
+first_action = &"pause"
+
+[node name="Reset" type="Button" parent="Board/Content" unique_id=1950866158]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 130.0
+offset_top = 388.0
+offset_right = 320.0
+offset_bottom = 422.0
+theme_type_variation = &"SmallButton"
+text = "Reset"
+
+[node name="Back" type="Button" parent="Board/Content" unique_id=292381283]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 360.0
+offset_top = 388.0
+offset_right = 550.0
+offset_bottom = 422.0
+theme_type_variation = &"SmallButton"
+text = "Back"
+
+[node name="Confirm" parent="." unique_id=1696704045 instance=ExtResource("9_2wom7")]
+unique_name_in_owner = true

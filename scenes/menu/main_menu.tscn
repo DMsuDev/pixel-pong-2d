@@ -1,0 +1,127 @@
+[gd_scene format=3 uid="uid://dfol6lbst3rqk"]
+
+[ext_resource type="Script" uid="uid://74nlqr6corqe" path="res://scripts/menu/main_menu.gd" id="1_3h20m"]
+[ext_resource type="AudioStream" uid="uid://drxvy3a86vnl0" path="res://assets/audio/music/menu.wav" id="2_uaj4g"]
+[ext_resource type="Resource" path="res://assets/audio/cues/goal.tres" id="3_si58d"]
+[ext_resource type="PackedScene" uid="uid://p2ux3dlo77sp" path="res://scenes/menu/backdrop.tscn" id="4_anexq"]
+[ext_resource type="Texture2D" uid="uid://y73m40sk00h3" path="res://assets/ui/vignette.png" id="5_qvxhw"]
+[ext_resource type="Theme" uid="uid://g47ogfvo3row" path="res://assets/ui/tavern_theme.tres" id="6_do53f"]
+[ext_resource type="Script" uid="uid://dv3g0jh7gbtj1" path="res://scripts/ui/hanging_menu.gd" id="7_1bw8o"]
+[ext_resource type="Resource" path="res://assets/audio/cues/ui_move.tres" id="8_q78k2"]
+[ext_resource type="Resource" path="res://assets/audio/cues/ui_confirm.tres" id="9_neoyv"]
+[ext_resource type="Resource" path="res://assets/ui/hanging_motion.tres" id="10_wof4p"]
+[ext_resource type="Texture2D" uid="uid://bip70l4wnh6lm" path="res://assets/ui/chain_link.png" id="11_fgrcj"]
+[ext_resource type="Resource" path="res://assets/audio/cues/sign_drop.tres" id="12_ofc3y"]
+[ext_resource type="Resource" path="res://assets/audio/cues/sign_land.tres" id="13_fau4l"]
+[ext_resource type="Resource" path="res://assets/audio/cues/sign_hoist.tres" id="14_42qp1"]
+[ext_resource type="Script" uid="uid://s3n4iu7xcqhd" path="res://scripts/ui/hanging_sign.gd" id="15_12yd3"]
+[ext_resource type="Texture2D" uid="uid://bm53eoquagjk2" path="res://assets/ui/title_board.png" id="16_26v5e"]
+[ext_resource type="Texture2D" uid="uid://h4ygyr6vqour" path="res://assets/ui/title_ball.png" id="17_rp6ip"]
+[ext_resource type="PackedScene" uid="uid://lru8fm3mh6q4" path="res://scenes/ui/hanging_button.tscn" id="18_dckix"]
+[ext_resource type="PackedScene" uid="uid://bnmeuy1ukde67" path="res://scenes/ui/ember.tscn" id="19_co4ci"]
+[ext_resource type="PackedScene" uid="uid://n0vhv82ey7p1" path="res://scenes/settings/settings_screen.tscn" id="20_d66xx"]
+
+[node name="MainMenu" type="Node2D" unique_id=2048807505]
+script = ExtResource("1_3h20m")
+match_scene = "res://scenes/match/match.tscn"
+music = ExtResource("2_uaj4g")
+title_cue = ExtResource("3_si58d")
+
+[node name="Backdrop" parent="." unique_id=255603808 instance=ExtResource("4_anexq")]
+unique_name_in_owner = true
+
+[node name="Interface" type="CanvasLayer" parent="." unique_id=501236709]
+
+[node name="Vignette" type="Sprite2D" parent="Interface" unique_id=1670170291]
+position = Vector2(480, 270)
+texture = ExtResource("5_qvxhw")
+
+[node name="Hint" type="PanelContainer" parent="Interface" unique_id=1328599622]
+offset_left = 480.0
+offset_top = 501.0
+offset_right = 508.0
+offset_bottom = 513.0
+grow_horizontal = 2
+theme = ExtResource("6_do53f")
+theme_type_variation = &"Hint"
+
+[node name="Text" type="Label" parent="Interface/Hint" unique_id=206476449]
+layout_mode = 2
+text = "Arrows move   Enter select"
+
+[node name="Menu" type="Node2D" parent="Interface" unique_id=562423062]
+unique_name_in_owner = true
+script = ExtResource("7_1bw8o")
+move_cue = ExtResource("8_q78k2")
+confirm_cue = ExtResource("9_neoyv")
+motion = ExtResource("10_wof4p")
+chain_link = ExtResource("11_fgrcj")
+drop_cue = ExtResource("12_ofc3y")
+land_cue = ExtResource("13_fau4l")
+hoist_cue = ExtResource("14_42qp1")
+
+[node name="Title" type="Node2D" parent="Interface/Menu" unique_id=1017279224]
+unique_name_in_owner = true
+position = Vector2(480, 40)
+script = ExtResource("15_12yd3")
+size = Vector2(576, 116)
+chain_spread = 180.0
+
+[node name="Wood" type="Sprite2D" parent="Interface/Menu/Title" unique_id=1929694961]
+position = Vector2(0, 58)
+texture = ExtResource("16_26v5e")
+
+[node name="TitleBall" type="Sprite2D" parent="Interface/Menu/Title" unique_id=1898786118]
+unique_name_in_owner = true
+position = Vector2(104, 58)
+texture = ExtResource("17_rp6ip")
+
+[node name="TitleSparks" type="CPUParticles2D" parent="Interface/Menu/Title" unique_id=537063601]
+unique_name_in_owner = true
+position = Vector2(104, 58)
+emitting = false
+amount = 40
+lifetime = 0.7
+one_shot = true
+explosiveness = 1.0
+spread = 180.0
+gravity = Vector2(0, 500)
+initial_velocity_min = 80.0
+initial_velocity_max = 260.0
+scale_amount_min = 2.0
+scale_amount_max = 3.0
+color = Color(0.9882353, 0.84705883, 0.40784314, 1)
+
+[node name="TwoPlayers" parent="Interface/Menu" unique_id=1338291378 instance=ExtResource("18_dckix")]
+unique_name_in_owner = true
+position = Vector2(480, 190)
+text = "2 Players"
+
+[node name="VsAi" parent="Interface/Menu" unique_id=1273415187 instance=ExtResource("18_dckix")]
+unique_name_in_owner = true
+position = Vector2(480, 252)
+text = "Vs AI"
+
+[node name="Settings" parent="Interface/Menu" unique_id=291642330 instance=ExtResource("18_dckix")]
+unique_name_in_owner = true
+position = Vector2(480, 314)
+text = "Settings"
+
+[node name="Quit" parent="Interface/Menu" unique_id=639522798 instance=ExtResource("18_dckix")]
+unique_name_in_owner = true
+position = Vector2(480, 376)
+text = "Quit"
+
+[node name="Ember" parent="Interface/Menu" unique_id=1440175533 instance=ExtResource("19_co4ci")]
+unique_name_in_owner = true
+
+[node name="SettingsScreen" parent="Interface" unique_id=1926614781 instance=ExtResource("20_d66xx")]
+unique_name_in_owner = true
+
+[node name="Darkness" type="ColorRect" parent="Interface" unique_id=503686753]
+unique_name_in_owner = true
+z_index = 100
+offset_right = 960.0
+offset_bottom = 540.0
+mouse_filter = 2
+color = Color(0.043137256, 0.03529412, 0.06666667, 1)

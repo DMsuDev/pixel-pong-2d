@@ -1,0 +1,65 @@
+extends Node2D
+## The title falls without its O, the red cart throws the ball and completes the name.
+
+@export_file("*.tscn") var match_scene: String
+@export var music: AudioStream
+@export var title_cue: SoundCue
+
+@export_group("Intro")
+@export_custom(PROPERTY_HINT_NONE, "suffix:s") var wait_before_fall := 0.35
+@export_custom(PROPERTY_HINT_NONE, "suffix:s") var wait_before_ball := 1.4
+@export_custom(PROPERTY_HINT_NONE, "suffix:s") var ball_flight := 0.42
+## Shake of the screen when the title lands or the ball hits it.
+@export_custom(PROPERTY_HINT_NONE, "suffix:px") var shake := 3.0
+
+
+func _ready() -> void:
+	Audio.play_music(music)
+	%TitleBall.hide()
+	%Menu.landed.connect(_on_landed)
+	%TwoPlayers.pressed.connect(_play)
+	%VsAi.pressed.connect(_play)
+	%Settings.pressed.connect(_open_settings)
+	%Quit.pressed.connect(_quit)
+	create_tween().tween_property(%Darkness, "color:a", 0.0, 0.6)
+	await get_tree().create_timer(wait_before_fall).timeout
+	%Menu.open(true)
+	await get_tree().create_timer(wait_before_ball).timeout
+	await %Backdrop.throw_ball(%TitleBall.global_position, ball_flight)
+	%TitleBall.show()
+	%TitleSparks.restart()
+	%Menu.nudge(%Title, 3.0)
+	%Backdrop.shake(shake)
+	Audio.play(title_cue)
+
+
+func _process(delta: float) -> void:
+	if %Backdrop.is_train_passing:
+		%Menu.tremble(delta)
+
+
+func _on_landed(hanging: HangingSign, force: float) -> void:
+	if hanging == %Title:
+		%Backdrop.shake(shake * force)
+
+
+# Choosing the map and the difficulty comes with the first playable match.
+func _play() -> void:
+	%Menu.close_with_a_crash()
+	await %Menu.hoisted
+	get_tree().change_scene_to_file(match_scene)
+
+
+func _open_settings() -> void:
+	%Menu.close()
+	await %Menu.hoisted
+	%SettingsScreen.open()
+	await %SettingsScreen.closed
+	%Menu.open(false)
+
+
+func _quit() -> void:
+	%Menu.close_with_a_crash()
+	Audio.stop_music(0.6)
+	await create_tween().tween_property(%Darkness, "color:a", 1.0, 0.7).finished
+	get_tree().quit()
