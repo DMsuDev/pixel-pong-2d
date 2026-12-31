@@ -112,6 +112,7 @@ Los mapas se pintan en el editor con tiles. Ningún mapa es una imagen fija.
 - Los power-ups son medallas con aro en relieve y un brillo que da la vuelta. El icono no lleva sombra, porque lo descentra a la vista.
 - La O del título es un aro de hierro con ocho remaches de latón, como el del portón. Dentro arde una bola de fuego con el núcleo redondo y las llamas hacia arriba. Son dos sprites, `title_ring` y `title_ball`: el aro cae con el cartel y la bola llega cuando la lanza la vagoneta. El núcleo de la bola va en el centro de su lienzo.
 - La bola que marca la opción de los menús es un cometa pequeño, sin contorno.
+- Las teclas que enseñan los controles son de hierro, con el hueco oscuro y la letra en `#fff6cc`. Al pulsarlas pasan a los colores de Fuego. Del mando se dibujan el stick y los cuatro botones, con el de abajo encendido, sin letras de ninguna marca. Van en la capa del marcador, para que la noche no las oscurezca.
 - El marcador de cada jugador es una bandera de su color, con ribete y borlas de latón, colgada de una barra de madera con topes de hierro. El número va en el centro de la tela, y nada más la adorna.
 - La pelota no tiene hoja: un shader dibuja su fuego en píxeles enteros y con los colores de Fuego. La cola sigue el camino real de la pelota, se dobla en los rebotes y crece con la velocidad. Antes del saque la pelota es una brasa sin cola, más caliente por el lado hacia el que va a salir. Al salir suelta chispas hacia atrás y la cola crece.
 - Las chispas de las ruedas son píxeles sueltos de 2x2 en `#fcd868`, cortas y lejos de la pelota.
@@ -132,6 +133,7 @@ La pantalla mide 960x540 y nada se escala ni se rota fuera de la rejilla de píx
 - Pelota: cabeza de unos 24 px, con un núcleo claro de 12 px. La cola llega a unos 90 px a velocidad máxima. Bala de cañón: 16x16. Bomba: 20x20. Virote: 44x14.
 - Power-ups: 24x28, con su sombra. La medalla mide 23 px de ancho, para tener un píxel central, y su icono mide un número impar de píxeles y se centra en él. Cada escudo de la fila: 34x42, uno cada 40 px. Barriles y cajas: unos 20x22.
 - Marcador: 61x82, con un ancho impar para que el número tenga una columna central. El número mide 35 px de alto con una cifra y 28 con dos. Aro del título: 53 px de diámetro, la altura de las letras, a 8 px de la P y de la N, en un lienzo de 96x96.
+- Teclas de los controles: 24x26, y más anchas si el nombre es largo. Chispa del parry: 17x17.
 - Obstáculos: 56x48. Su sombra: 48x20. Polvo al aterrizar: 72x36.
 - Explosión y parry: 80x80. Impacto: 56x56. Fogonazo y recogida: 48x48. Diana: 40x36.
 - Humo del tren: lo dibuja un shader, con bolas de 14 a 35 px de ancho. Antorchas: 28x44. Llama: 16x24, con una versión pequeña para los faroles. Celda del calabozo: 84x40. Huesos: 26x16.

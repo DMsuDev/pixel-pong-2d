@@ -146,6 +146,14 @@ Se pueden cambiar en los ajustes*.
 
 También se puede jugar con mando*.
 
+La primera vez que alguien juega, sus teclas aparecen alrededor de su vagoneta: subir encima, bajar debajo y el parry delante.
+
+- Cada tecla se enciende al pulsarla. Desaparecen cuando se han probado las tres, o a los 6 segundos*.
+- El primer saque espera a que se vayan. El tiempo no cuenta con el portón cerrado ni en pausa.
+- Contra la IA solo las ve el jugador. El jugador 2 las ve la primera vez que juega una segunda persona.
+- Enseñan la tecla elegida en los ajustes, o el stick y el botón inferior si se usa un mando.
+- En los ajustes se puede pedir que salgan en todas las partidas.
+
 ## Menú y ajustes
 
 - El menú principal lleva a 2 jugadores, contra la IA, ajustes y salir. Antes de jugar se eligen el mapa y, contra la IA, la dificultad.
