@@ -1,0 +1,110 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://blfmh38tqox61"]
+
+[ext_resource type="Texture2D" uid="uid://dvcq5rgi74qos" path="res://assets/train/train_tnt.png" id="1_t1d4y"]
+[ext_resource type="Texture2D" uid="uid://cw8buhpabxwp5" path="res://assets/train/train_tnt_n.png" id="2_keef3"]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_tv7vq"]
+diffuse_texture = ExtResource("1_t1d4y")
+normal_texture = ExtResource("2_keef3")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w1x7t"]
+atlas = SubResource("CanvasTexture_tv7vq")
+region = Rect2(0, 200, 56, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pov50"]
+atlas = SubResource("CanvasTexture_tv7vq")
+region = Rect2(56, 200, 56, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vtwuc"]
+atlas = SubResource("CanvasTexture_tv7vq")
+region = Rect2(112, 200, 56, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s164f"]
+atlas = SubResource("CanvasTexture_tv7vq")
+region = Rect2(168, 200, 56, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s3f78"]
+atlas = SubResource("CanvasTexture_tv7vq")
+region = Rect2(0, 0, 56, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cqqea"]
+atlas = SubResource("CanvasTexture_tv7vq")
+region = Rect2(56, 0, 56, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aenqv"]
+atlas = SubResource("CanvasTexture_tv7vq")
+region = Rect2(112, 0, 56, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gj5yd"]
+atlas = SubResource("CanvasTexture_tv7vq")
+region = Rect2(168, 0, 56, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7scy8"]
+atlas = SubResource("CanvasTexture_tv7vq")
+region = Rect2(0, 100, 56, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nn1nf"]
+atlas = SubResource("CanvasTexture_tv7vq")
+region = Rect2(56, 100, 56, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k7aga"]
+atlas = SubResource("CanvasTexture_tv7vq")
+region = Rect2(112, 100, 56, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yxom2"]
+atlas = SubResource("CanvasTexture_tv7vq")
+region = Rect2(168, 100, 56, 100)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w1x7t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pov50")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vtwuc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s164f")
+}],
+"loop": 1,
+"name": &"burnt",
+"speed": 14.285714285714286
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s3f78")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cqqea")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_aenqv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gj5yd")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 14.285714285714286
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7scy8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nn1nf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k7aga")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yxom2")
+}],
+"loop": 1,
+"name": &"lit",
+"speed": 14.285714285714286
+}]
