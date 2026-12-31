@@ -3,6 +3,8 @@ extends RefCounted
 
 const MANAGER := "res://scenes/audio/audio_manager.tscn"
 const MIX_RATE := 22050
+const CUES := "res://assets/audio/cues/"
+const MENU_THEME := "res://assets/audio/music/menu.wav"
 
 var _errors: Array[String] = []
 
@@ -15,6 +17,7 @@ func run(root: Node) -> Array[String]:
 	_test_empty_cues(audio)
 	await _test_music(audio, root.get_tree())
 	audio.free()
+	_test_files()
 	return _errors
 
 
@@ -112,3 +115,14 @@ func _stream() -> AudioStreamWAV:
 func _expect(actual: Variant, expected: Variant, label: String) -> void:
 	if actual != expected:
 		_errors.append("%s: expected %s, got %s" % [label, expected, actual])
+
+
+func _test_files() -> void:
+	var names := ResourceLoader.list_directory(CUES)
+	_expect(names.size() >= 10, true, "there are at least 10 cues")
+	for file_name in names:
+		var cue := load(CUES + file_name) as SoundCue
+		_expect(cue != null and cue.stream != null, true, file_name + " has a sound")
+		_expect(cue != null and AudioServer.get_bus_index(cue.bus) >= 0, true, file_name + " has a bus")
+	var theme := load(MENU_THEME) as AudioStreamWAV if ResourceLoader.exists(MENU_THEME) else null
+	_expect(theme != null and theme.loop_mode != AudioStreamWAV.LOOP_DISABLED, true, "menu theme loops")

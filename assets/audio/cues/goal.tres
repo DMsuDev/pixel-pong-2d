@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="SoundCue" format=3]
+
+[ext_resource type="Script" uid="uid://dj0d7ewi6drc3" path="res://scripts/audio/sound_cue.gd" id="1"]
+[ext_resource type="AudioStream" uid="uid://deb2qsxuggbep" path="res://assets/audio/sfx/goal.wav" id="2"]
+
+[resource]
+script = ExtResource("1")
+stream = ExtResource("2")
+max_instances = 1
