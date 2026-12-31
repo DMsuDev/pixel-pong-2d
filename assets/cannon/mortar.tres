@@ -1,0 +1,64 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://dh3n4obk5eg6g"]
+
+[ext_resource type="Texture2D" uid="uid://cjoj8xysq6nd7" path="res://assets/cannon/mortar.png" id="1"]
+[ext_resource type="Texture2D" uid="uid://083u8p75s1rn" path="res://assets/cannon/mortar_n.png" id="2"]
+
+[sub_resource type="CanvasTexture" id="Sheet"]
+diffuse_texture = ExtResource("1")
+normal_texture = ExtResource("2")
+
+[sub_resource type="AtlasTexture" id="Frame_3"]
+atlas = SubResource("Sheet")
+region = Rect2(108, 0, 36, 36)
+
+[sub_resource type="AtlasTexture" id="Frame_4"]
+atlas = SubResource("Sheet")
+region = Rect2(144, 0, 36, 36)
+
+[sub_resource type="AtlasTexture" id="Frame_2"]
+atlas = SubResource("Sheet")
+region = Rect2(72, 0, 36, 36)
+
+[sub_resource type="AtlasTexture" id="Frame_0"]
+atlas = SubResource("Sheet")
+region = Rect2(0, 0, 36, 36)
+
+[sub_resource type="AtlasTexture" id="Frame_1"]
+atlas = SubResource("Sheet")
+region = Rect2(36, 0, 36, 36)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Frame_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame_2")
+}],
+"loop": 0,
+"name": &"fire",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Frame_0")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Frame_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame_2")
+}],
+"loop": 1,
+"name": &"load",
+"speed": 8.0
+}]
