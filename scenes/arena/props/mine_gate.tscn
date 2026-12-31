@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://b3ehl3ay2lg0i"]
+
+[ext_resource type="Texture2D" uid="uid://lsgg81wujfur" path="res://assets/arena/props/mine_gate.png" id="1_ubuw1"]
+[ext_resource type="Texture2D" uid="uid://dcnurfshbhwvm" path="res://assets/arena/props/mine_gate_n.png" id="2_64dqi"]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_xp78d"]
+diffuse_texture = ExtResource("1_ubuw1")
+normal_texture = ExtResource("2_64dqi")
+
+[node name="MineGate" type="Sprite2D" unique_id=873112862]
+z_index = 1
+use_parent_material = true
+texture = SubResource("CanvasTexture_xp78d")
+centered = false

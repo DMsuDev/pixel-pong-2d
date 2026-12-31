@@ -1,12 +1,21 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://bdv8daqwpx5fm"]
 
-[ext_resource type="Texture2D" path="res://assets/arena/props/stalagmite.png" id="1_3iuse"]
-[ext_resource type="Texture2D" path="res://assets/arena/props/stalagmite_n.png" id="2_4qbj7"]
+[ext_resource type="Texture2D" uid="uid://dxqtc36dr0u3c" path="res://assets/arena/props/stalagmite.png" id="1_3iuse"]
+[ext_resource type="Texture2D" uid="uid://dxvid506swmt7" path="res://assets/arena/props/stalagmite_n.png" id="2_4qbj7"]
+[ext_resource type="PackedScene" uid="uid://crqjcv8cy268v" path="res://scenes/arena/props/ground.tscn" id="3_4qbj7"]
 
 [sub_resource type="CanvasTexture" id="CanvasTexture_bmg65"]
 diffuse_texture = ExtResource("1_3iuse")
 normal_texture = ExtResource("2_4qbj7")
 
 [node name="Stalagmite" type="Sprite2D" unique_id=1638213725]
+use_parent_material = true
 texture = SubResource("CanvasTexture_bmg65")
 centered = false
+
+[node name="Shadow" parent="." unique_id=2047722727 instance=ExtResource("3_4qbj7")]
+show_behind_parent = true
+position = Vector2(-14, 21)
+
+[node name="Ground" parent="." unique_id=1697647850 instance=ExtResource("3_4qbj7")]
+position = Vector2(-14, 21)

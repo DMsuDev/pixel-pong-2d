@@ -38,7 +38,16 @@ func _test_map(map_name: String) -> void:
 	# Nobody has an advantage: turned half around, the crystals are the same.
 	for crystal: Crystal in _map().find_children("*", "Crystal"):
 		var twin := Vector2(960, 580) - crystal.position
+		_expect(_is_clear_of_mirror_carts(crystal), true, "crystals: the second cart passes beside them")
 		_expect(_map().find_children("*", "Crystal").any(func(other: Crystal) -> bool: return other.position == twin), true, "crystals: fair for both")
+
+
+## The biggest second cart and a ball fit between its rails and the crystal.
+func _is_clear_of_mirror_carts(crystal: Crystal) -> bool:
+	for team: Team in [_game.get_node("%RedTeam"), _game.get_node("%BlueTeam")]:
+		if absf(crystal.position.x - team.mirror_cart.global_position.x) < 37.0 + 17.0 + 24.0:
+			return false
+	return true
 
 
 func _test_clock(map_name: String) -> void:
@@ -53,9 +62,12 @@ func _test_clock(map_name: String) -> void:
 	for hour: float in [0.25, 0.75]:
 		day_night.hour = hour
 		brightness.append(day_night.color.get_luminance())
-		torches.append(_root.get_tree().get_first_node_in_group(&"torch_lights").energy)
-	_expect(brightness[0] > brightness[1], true, "%s: the day is brighter" % map_name)
-	_expect(torches[0] < torches[1], true, "%s: the torches light more at night" % map_name)
+		torches.append(_root.get_tree().get_first_node_in_group(&"torch_lights").steady_energy)
+	if map_name == "Cavern":
+		_expect([brightness[0], torches[0]], [brightness[1], torches[1]], "Cavern: the sun never comes in")
+	else:
+		_expect(brightness[0] > brightness[1], true, "%s: the day is brighter" % map_name)
+		_expect(torches[0] < torches[1], true, "%s: the torches light more at night" % map_name)
 	# The day never jumps, not even from the end to the start.
 	day_night.hour = 1.0
 	var last := day_night.color

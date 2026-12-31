@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://cxd4w3jn1shj3"]
+
+[ext_resource type="Texture2D" uid="uid://bdguy4lh0ag4l" path="res://assets/arena/props/shard_violet.png" id="1_4ct4v"]
+[ext_resource type="Material" path="res://assets/effects/glow.tres" id="1_eynyj"]
+[ext_resource type="Texture2D" uid="uid://c0ukcrbjhuset" path="res://assets/arena/props/shard_violet_n.png" id="2_eynyj"]
+[ext_resource type="Texture2D" uid="uid://cvxeo1pxqvgby" path="res://assets/arena/lights/light_bands.png" id="3_3ckl5"]
+[ext_resource type="Script" uid="uid://dxod0pbvh6t3a" path="res://scripts/arena/living_light.gd" id="4_0lhk5"]
+[ext_resource type="Script" uid="uid://kp8d45v3s7pv" path="res://scripts/arena/crystal_shard.gd" id="4_4ja7t"]
+[ext_resource type="Texture2D" uid="uid://delompqau7nds" path="res://assets/arena/props/shard_bed_violet.png" id="7_m45dg"]
+[ext_resource type="Texture2D" uid="uid://ca1ivtngd20q1" path="res://assets/arena/props/shard_bed_violet_n.png" id="8_calbl"]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_4ja7t"]
+diffuse_texture = ExtResource("1_4ct4v")
+normal_texture = ExtResource("2_eynyj")
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_rdidq"]
+diffuse_texture = ExtResource("7_m45dg")
+normal_texture = ExtResource("8_calbl")
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_ydbj2"]
+diffuse_texture = ExtResource("7_m45dg")
+normal_texture = ExtResource("8_calbl")
+
+[node name="ShardViolet" type="Sprite2D" unique_id=320360724]
+material = ExtResource("1_eynyj")
+texture = SubResource("CanvasTexture_4ja7t")
+centered = false
+offset = Vector2(-2, 0)
+hframes = 3
+script = ExtResource("4_4ja7t")
+
+[node name="Light" type="PointLight2D" parent="." unique_id=1273888601]
+position = Vector2(16, 14)
+color = Color(0.7, 0.46, 0.94, 1)
+energy = 0.95
+texture = ExtResource("3_3ckl5")
+texture_scale = 0.6
+height = 50.0
+script = ExtResource("4_0lhk5")
+depth = 0.4
+pulse_time = 4.1
+
+[node name="Bed" type="Sprite2D" parent="." unique_id=378350975]
+unique_name_in_owner = true
+show_behind_parent = true
+position = Vector2(-16, -8)
+texture = SubResource("CanvasTexture_rdidq")
+centered = false
+hframes = 3
+vframes = 2
+
+[node name="Rubble" type="Sprite2D" parent="." unique_id=1007923420]
+unique_name_in_owner = true
+position = Vector2(-16, -8)
+texture = SubResource("CanvasTexture_ydbj2")
+centered = false
+hframes = 3
+vframes = 2
+frame = 3

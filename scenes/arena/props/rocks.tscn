@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://2b36og1xde0x"]
+
+[ext_resource type="Texture2D" uid="uid://p1wu443fs15w" path="res://assets/arena/props/rocks.png" id="1_onk8o"]
+[ext_resource type="Texture2D" uid="uid://cudbkv7vcyqgj" path="res://assets/arena/props/rocks_n.png" id="2_koqwh"]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_x4aw7"]
+diffuse_texture = ExtResource("1_onk8o")
+normal_texture = ExtResource("2_koqwh")
+
+[node name="Rocks" type="Sprite2D" unique_id=1063504405]
+use_parent_material = true
+texture = SubResource("CanvasTexture_x4aw7")
+centered = false

@@ -1,4 +1,4 @@
-[gd_resource type="SpriteFrames" format=3 uid="uid://c3pjml36ytkug"]
+[gd_resource type="SpriteFrames" format=3 uid="uid://cv3177uc3i4os"]
 
 [ext_resource type="Texture2D" uid="uid://cukeb6yqes873" path="res://assets/arena/props/crystal_violet.png" id="1_n7mp8"]
 [ext_resource type="Texture2D" uid="uid://6cyywfqhajmo" path="res://assets/arena/props/crystal_violet_n.png" id="2_ynu1v"]
@@ -9,47 +9,47 @@ normal_texture = ExtResource("2_ynu1v")
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1701g"]
 atlas = SubResource("CanvasTexture_fux2c")
-region = Rect2(0, 34, 34, 34)
+region = Rect2(0, 44, 50, 44)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_8u7oh"]
 atlas = SubResource("CanvasTexture_fux2c")
-region = Rect2(34, 34, 34, 34)
+region = Rect2(50, 44, 50, 44)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ef8is"]
 atlas = SubResource("CanvasTexture_fux2c")
-region = Rect2(68, 34, 34, 34)
+region = Rect2(100, 44, 50, 44)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_imodh"]
 atlas = SubResource("CanvasTexture_fux2c")
-region = Rect2(0, 0, 34, 34)
+region = Rect2(0, 0, 50, 44)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ayelk"]
 atlas = SubResource("CanvasTexture_fux2c")
-region = Rect2(34, 0, 34, 34)
+region = Rect2(50, 0, 50, 44)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_jkqld"]
 atlas = SubResource("CanvasTexture_fux2c")
-region = Rect2(68, 0, 34, 34)
+region = Rect2(100, 0, 50, 44)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_gihma"]
 atlas = SubResource("CanvasTexture_fux2c")
-region = Rect2(102, 0, 34, 34)
+region = Rect2(150, 0, 50, 44)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_teulh"]
 atlas = SubResource("CanvasTexture_fux2c")
-region = Rect2(136, 0, 34, 34)
+region = Rect2(200, 0, 50, 44)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_2fv68"]
 atlas = SubResource("CanvasTexture_fux2c")
-region = Rect2(170, 0, 34, 34)
+region = Rect2(250, 0, 50, 44)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_74wjd"]
 atlas = SubResource("CanvasTexture_fux2c")
-region = Rect2(204, 0, 34, 34)
+region = Rect2(300, 0, 50, 44)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_atga4"]
 atlas = SubResource("CanvasTexture_fux2c")
-region = Rect2(238, 0, 34, 34)
+region = Rect2(350, 0, 50, 44)
 
 [resource]
 animations = [{

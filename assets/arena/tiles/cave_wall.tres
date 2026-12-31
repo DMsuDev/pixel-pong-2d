@@ -1,0 +1,15 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/arena/tiles/cave_rock.gdshader" id="1"]
+
+[resource]
+shader = ExtResource("1")
+shader_parameter/ramp = PackedVector3Array(0.0902, 0.0784, 0.1216, 0.1647, 0.1451, 0.1882, 0.2588, 0.2275, 0.2588, 0.3686, 0.3255, 0.3216, 0.4902, 0.4353, 0.4000, 0.6392, 0.5804, 0.5137)
+shader_parameter/stone_size = Vector2(17, 14)
+shader_parameter/light = 0.95
+shader_parameter/tone = 0.45
+shader_parameter/inset = 5.0
+shader_parameter/rough = 7.0
+shader_parameter/notch = 3.5
+shader_parameter/fade = 9.0
+shader_parameter/shadow = 0.6
