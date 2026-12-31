@@ -36,6 +36,7 @@
 [ext_resource type="Resource" path="res://assets/audio/cues/ball_hit.tres" id="hit"]
 [ext_resource type="PackedScene" path="res://scenes/effects/hit_blast.tscn" id="hit_blast"]
 [ext_resource type="Script" uid="uid://bpslklcf2wp78" path="res://scripts/match/match.gd" id="match"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/victory.ogg" id="victory"]
 [ext_resource type="PackedScene" path="res://scenes/effects/miss_blast.tscn" id="miss_blast"]
 [ext_resource type="Resource" path="res://assets/match/ai_normal.tres" id="normal"]
 [ext_resource type="Resource" path="res://assets/audio/cues/parry.tres" id="parry"]
@@ -82,6 +83,7 @@ wall_cue = ExtResource("wall")
 goal_cue = ExtResource("goal")
 shield_cue = ExtResource("13_tdk84")
 power_end_cue = ExtResource("17_ik8nd")
+victory_music = ExtResource("victory")
 
 [node name="Map" type="Node2D" parent="." unique_id=1510764403]
 unique_name_in_owner = true

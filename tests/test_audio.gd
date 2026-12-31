@@ -4,7 +4,8 @@ extends RefCounted
 const MANAGER := "res://scenes/audio/audio_manager.tscn"
 const MIX_RATE := 22050
 const CUES := "res://assets/audio/cues/"
-const MENU_THEME := "res://assets/audio/music/menu.wav"
+const MUSIC := "res://assets/audio/music/"
+const MAPS := "res://assets/match/maps.tres"
 
 var _errors: Array[String] = []
 
@@ -16,6 +17,7 @@ func run(root: Node) -> Array[String]:
 	_test_all_voices_busy(audio)
 	_test_empty_cues(audio)
 	await _test_music(audio, root.get_tree())
+	await _test_dip(audio, root.get_tree())
 	audio.free()
 	_test_files()
 	return _errors
@@ -79,6 +81,23 @@ func _test_music(audio: Node, tree: SceneTree) -> void:
 	_expect(_music(audio), [], "stopped music")
 
 
+func _test_dip(audio: Node, tree: SceneTree) -> void:
+	var bus := AudioServer.get_bus_index(&"Music")
+	var gain: AudioEffectAmplify = AudioServer.get_bus_effect(bus, 0)
+	var volume := AudioServer.get_bus_volume_db(bus)
+	audio.play(_cue(4))
+	await tree.create_timer(0.15).timeout
+	_expect(gain.volume_db, 0.0, "a normal sound leaves the music alone")
+	var loud := _cue(4)
+	loud.music_dip = 6.0
+	audio.play(loud)
+	await tree.create_timer(0.15).timeout
+	_expect(gain.volume_db < -5.0, true, "the music goes down under a loud sound")
+	_expect(AudioServer.get_bus_volume_db(bus), volume, "the volume that the player chose stays")
+	await tree.create_timer(1.3).timeout
+	_expect(gain.volume_db, 0.0, "the music comes back")
+
+
 func _music_position(audio: Node) -> float:
 	var position := 0.0
 	for player: AudioStreamPlayer in audio.get_node("%Music").get_children():
@@ -124,5 +143,15 @@ func _test_files() -> void:
 		var cue := load(CUES + file_name) as SoundCue
 		_expect(cue != null and cue.stream != null, true, file_name + " has a sound")
 		_expect(cue != null and AudioServer.get_bus_index(cue.bus) >= 0, true, file_name + " has a bus")
-	var theme := load(MENU_THEME) as AudioStreamWAV if ResourceLoader.exists(MENU_THEME) else null
-	_expect(theme != null and theme.loop_mode != AudioStreamWAV.LOOP_DISABLED, true, "menu theme loops")
+	for file_name: String in ["parry.tres", "explosion.tres"]:
+		var takes := (load(CUES + file_name) as SoundCue).stream as AudioStreamRandomizer
+		_expect(takes != null and takes.streams_count > 3, true, file_name + " has several takes")
+		for i in takes.streams_count if takes != null else 0:
+			_expect(takes.get_stream(i) != null, true, "%s has take %d" % [file_name, i + 1])
+	for theme: String in ["menu", "tavern", "battle", "victory"]:
+		var stream := load(MUSIC + theme + ".ogg") as AudioStreamOggVorbis
+		_expect(stream != null and stream.loop, theme != "victory", theme + ": only the victory plays once")
+	var maps: MapList = load(MAPS)
+	for map in maps.scenes.size():
+		_expect(maps.music_of(map) != null, true, "map %d has music" % map)
+	_expect(maps.music_of(MatchSetup.RANDOM_MAP), null, "no music before the map is chosen")

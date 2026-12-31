@@ -37,6 +37,11 @@ enum State { SERVING, PLAYING, OVER }
 ## Pitch of the hits with the ball at its maximum speed.
 @export_range(1.0, 2.0, 0.05) var fast_pitch := 1.5
 
+@export_group("Music")
+## Plays once when somebody wins.
+@export var victory_music: AudioStream
+@export_custom(PROPERTY_HINT_NONE, "suffix:s") var victory_fade := 0.4
+
 var state := State.SERVING
 ## Goals of the left player and of the right player.
 var score: Array[int] = [0, 0]
@@ -141,6 +146,7 @@ func _load_map() -> void:
 	_has_mirror_rails = map.rails == Arena.Rails.TWO
 	%Signals.join(map.get_node("%Props"))
 	map.start_clock()
+	_play_music(maps.music_of(index))
 
 
 func _show_mirror_rails() -> void:
@@ -195,6 +201,14 @@ func _finish(winner: int) -> void:
 		ball.leave()
 	%PauseMenu.set_process_unhandled_input(false)
 	%ResultMenu.announce(winner, score)
+	_play_music(victory_music, victory_fade)
+
+
+func _play_music(stream: AudioStream, fade: float = 1.0) -> void:
+	if stream == null:
+		Audio.stop_music(fade)
+	else:
+		Audio.play_music(stream, fade)
 
 
 func _show_score() -> void:

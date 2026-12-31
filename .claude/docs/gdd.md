@@ -165,6 +165,8 @@ También se puede jugar con mando*.
 
 ## Audio
 
-- Efectos propios, con volumen separado para música, efectos e interfaz. De momento no hay música.
+- Efectos propios, salvo el parry y la explosión, que usan grabaciones libres (CC0) y tienen varias tomas. El volumen de la música, los efectos y la interfaz se ajusta por separado.
+- La música está compuesta para el juego y tocada con grabaciones libres de instrumentos reales. El menú tiene un vals tranquilo, la taberna un baile y los demás mapas un tema de combate. Al ganar suena un final corto.
+- La música baja un momento con los goles y con la explosión del vagón*.
 - La pelota suena más aguda cuanto más rápido va*.
 - El aviso del tren y el de los cañones se oyen antes de que ocurran.

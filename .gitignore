@@ -31,3 +31,6 @@ mono_crash.*.json
 .agents/
 skills-lock.json
 addons/
+
+# Recordings that tools/build_music.py downloads
+tools/.instruments/

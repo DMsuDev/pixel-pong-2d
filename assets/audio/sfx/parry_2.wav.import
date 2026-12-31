@@ -2,13 +2,13 @@
 
 importer="wav"
 type="AudioStreamWAV"
-uid="uid://b46wk6ay7lpfk"
-path="res://.godot/imported/parry.wav-bd17b32003f1fc044c326ad83f386707.sample"
+uid="uid://ccdyehmgrhtr"
+path="res://.godot/imported/parry_2.wav-1afbe10e80b5737c9e08efd6451f02b4.sample"
 
 [deps]
 
-source_file="res://assets/audio/sfx/parry.wav"
-dest_files=["res://.godot/imported/parry.wav-bd17b32003f1fc044c326ad83f386707.sample"]
+source_file="res://assets/audio/sfx/parry_2.wav"
+dest_files=["res://.godot/imported/parry_2.wav-1afbe10e80b5737c9e08efd6451f02b4.sample"]
 
 [params]
 
