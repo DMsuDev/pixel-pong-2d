@@ -20,6 +20,9 @@ Work as a developer would in the editor, so the user can open any scene and chan
   scene per thing (ball, paddle, scoreboard). Do not create in code a node that can live in a scene.
 - Make every value someone would tune (speed, size, bounce, colors, timings) an `@export` variable, grouped with
   `@export_group`. Use a custom `Resource` when several scenes share the values. No magic numbers.
+- Paint maps in the editor with `TileMapLayer` nodes and a shared `TileSet` with terrains, through Godot AI, so the user
+  can repaint them by hand. Never use a map as one picture, and never build it from code when the game runs.
+- Mirror rails are optional: an `@export` switch on the map turns them on, and a power-up can also do it.
 - Reference nodes with `@export` or unique names (`%Name`), not long paths. Communicate upward with signals.
 - Define controls as named actions in the Input Map.
 - One folder per feature, mirrored in `scenes/`, `scripts/` and `assets/`. Files in snake_case, classes and nodes in

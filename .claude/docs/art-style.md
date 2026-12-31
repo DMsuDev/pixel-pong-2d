@@ -57,6 +57,19 @@ Los sprites se dibujan solo con estos colores, de la sombra a la luz. La ilumina
 - De día la luz es cálida y las antorchas alumbran poco. De noche todo se enfría y mandan las antorchas y la luna.
 - El cambio es gradual. La pelota, las vagonetas y los marcadores se leen igual de bien a cualquier hora.
 
+## Tiles y hojas de sprites
+
+Los mapas se pintan en el editor con tiles. Ningún mapa es una imagen fija.
+
+- Cada tile mide 20x20. Las tablas y los ladrillos encajan en esa medida.
+- Muro, bordillo, suelo roto y líquido tienen los 47 casos de bordes y esquinas, también las piezas de un solo tile.
+- Los suelos traen un bloque de 6x4 variantes que se repite sin costuras.
+- Los cuatro temas usan la misma posición para cada tile, así que un mapa cambia de tema al cambiar la textura.
+- La vía tiene tramos rectos, gastados, curvas, cruce y topes. La cadena y los engranajes del raíl espejo van en piezas aparte.
+- Los barriles, las antorchas, los estandartes y demás objetos son sprites sueltos, con fondo transparente.
+- Cada animación va en una hoja con todos los fotogramas del mismo tamaño.
+- Cada hoja lleva al lado su mapa de normales, con la misma distribución. El fuego, el humo y los destellos no lo necesitan.
+
 ## Tamaños
 
 La pantalla mide 640x360 y nada se escala ni se rota fuera de la rejilla de píxeles. Son tamaños de lienzo.
