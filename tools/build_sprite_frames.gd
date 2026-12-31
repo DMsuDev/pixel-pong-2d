@@ -38,7 +38,6 @@ var _sheets := {
 	"effects/fx_impact": [Vector2i(56, 56), {"play": [40, 40, 40, 40, 40, 40]}],
 	"effects/fx_parry": [Vector2i(80, 80), {"play": PARRY}],
 	"effects/fx_explosion": [Vector2i(80, 80), {"play": EXPLOSION}],
-	"effects/fx_smoke": [Vector2i(32, 40), {"play": [90, 90, 90, 90, 90, 90, 90, 90]}],
 	"effects/fx_pickup": [Vector2i(48, 48), {"play": BURST}],
 	"effects/fx_muzzle": [Vector2i(48, 48), {"play": BURST}],
 	"effects/fx_splinters": [Vector2i(56, 56), {"play": CHIPS}],

@@ -39,6 +39,10 @@ func _test_times() -> void:
 
 
 func _test_sides() -> void:
+	# What the cargo car left would also turn the ball.
+	for obstacle in _root.get_tree().get_nodes_in_group(&"obstacles"):
+		obstacle.free()
+	_train.load_cars(_train.cars.filter(func(car: TrainCar) -> bool: return not car is CargoCar))
 	for side: float in [-1.0, 1.0]:
 		for speed: float in [380.0, 800.0]:
 			for degrees: float in [-55.0, 0.0, 55.0]:

@@ -23,10 +23,8 @@ signal left
 @export var places: Array[float] = [50.0, 151.0, 252.0, 353.0]
 
 @export_group("Effects")
-@export var effect_scene: PackedScene
 ## Leave it empty for a train that makes no sound.
 @export var warning_cue: SoundCue
-@export_custom(PROPERTY_HINT_NONE, "suffix:s") var smoke_wait := 0.12
 
 ## Without calls, the train that is passing leaves and no other one comes.
 var has_calls := true
@@ -35,7 +33,6 @@ var is_passing := false
 var time_left := 0.0
 
 var _has_warned := false
-var _smoke_left := 0.0
 
 
 func _ready() -> void:
@@ -72,13 +69,7 @@ func load_cars(chosen: Array[TrainCar]) -> void:
 
 func _advance(delta: float) -> void:
 	position.y += speed * delta
-	_smoke_left -= delta
-	if _smoke_left <= 0.0:
-		_smoke_left = smoke_wait
-		var smoke: AnimatedSprite2D = effect_scene.instantiate()
-		add_sibling(smoke)
-		smoke.position = position + %Chimney.position
-		smoke.start(&"smoke")
+	%Smoke.is_smoking = true
 	if position.y > way_out:
 		left.emit()
 		_wait()
@@ -86,6 +77,7 @@ func _advance(delta: float) -> void:
 
 func _wait() -> void:
 	is_passing = false
+	%Smoke.is_smoking = false
 	_has_warned = false
 	time_left = randf_range(min_wait, max_wait)
 	position.y = -length
