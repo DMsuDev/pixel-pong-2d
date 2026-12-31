@@ -33,7 +33,8 @@ func _initialize() -> void:
 	var folder := "res://assets/audio" if OS.get_cmdline_user_args().is_empty() else OS.get_cmdline_user_args()[0]
 	var failed := false
 	for sound: String in ["ui_move", "ui_confirm", "ui_back", "ball_hit", "wall_hit", "goal",
-			"train_warning", "cannon_aim", "cannon_lock", "cannon_shot"]:
+			"train_warning", "cannon_aim", "cannon_lock", "cannon_shot",
+			"sign_drop", "sign_land", "sign_hoist"]:
 		_random.seed = SEED
 		failed = not _save(call("_" + sound), folder.path_join("sfx/%s.wav" % sound), 0.8) or failed
 	_random.seed = SEED
@@ -137,6 +138,36 @@ func _cannon_shot() -> PackedFloat32Array:
 		sound[i] = tanh(2.2 * sin(phase)) * exp(-t * 5.5)
 	_mix(sound, _noise(0.9, 0.08, 0.2), 0.0, 1.4)
 	_mix(sound, _noise(0.05, 0.8, 0.01), 0.0, 0.7)
+	return sound
+
+
+## A chain running through a ring, link by link and faster while the sign falls.
+func _sign_drop() -> PackedFloat32Array:
+	var sound := _silence(0.5)
+	var time := 0.0
+	while time < 0.38:
+		_mix(sound, _strike(_random.randf_range(1500.0, 2300.0), IRON, 0.07), time, 0.25 + time)
+		time += lerpf(0.05, 0.018, time / 0.38)
+	return sound
+
+
+## The chain pulls tight and the wood answers.
+func _sign_land() -> PackedFloat32Array:
+	var sound := _silence(0.6)
+	_mix(sound, _strike(120.0, WOOD, 0.3), 0.0, 1.0)
+	_mix(sound, _strike(310.0, WOOD, 0.15), 0.0, 0.5)
+	_mix(sound, _strike(980.0, IRON, 0.4), 0.0, 0.22)
+	_mix(sound, _strike(1310.0, IRON, 0.3), 0.07, 0.12)
+	_mix(sound, _noise(0.1, 0.2, 0.02), 0.0, 0.5)
+	return sound
+
+
+## The ratchet of a winch.
+func _sign_hoist() -> PackedFloat32Array:
+	var sound := _silence(0.5)
+	for i in 9:
+		_mix(sound, _strike(700.0 + 45.0 * i, WOOD, 0.05), 0.045 * i, 0.8)
+		_mix(sound, _strike(1700.0 + 60.0 * i, IRON, 0.05), 0.045 * i, 0.3)
 	return sound
 
 
