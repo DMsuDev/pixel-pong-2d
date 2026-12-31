@@ -96,7 +96,7 @@ Cada mapa cabe entero en la pantalla. Se elige uno o se juega al azar.
 |---|---|
 | Taberna | Solo el tren. Es el mapa para aprender |
 | Calabozo | Raíles espejo siempre activos |
-| Castillo | Dos torres con cañón, además del tren. Cada una dispara al jugador del otro lado, cada 9 a 16 segundos* |
+| Castillo | Cuatro torres con cañón, dos arriba y dos abajo, además del tren. Cada una dispara al jugador del otro lado, cada 18 a 32 segundos* |
 | Caverna | 4 cristales* en los que la pelota rebota y sale un 10 % más rápida*. Están colocados igual para los dos jugadores |
 
 - Raíles espejo: cada jugador lleva otra vagoneta en un raíl interior, que se mueve en dirección contraria. Cada mapa tiene en el editor una lista, `Rails`, para elegir una vía (`One`) o dos (`Two`). El power-up añade la segunda durante la partida. Si una de las dos se rompe, la otra sigue jugando*. Una cadena une las dos: avanza y gira sus engranajes cuando se mueven.

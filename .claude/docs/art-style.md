@@ -58,11 +58,11 @@ Los sprites se dibujan solo con estos colores, de la sombra a la luz. La ilumina
 - Ninguna luz pasa de energía 1.0 y ningún color pasa de 1.0. Las zonas quemadas borran el dibujo.
 - Los efectos grandes, como los rayos de las ventanas, se mezclan con el fondo. No se suman a él.
 - El `WorldEnvironment` no usa ACES ni ningún otro filtro de color, para que la paleta se vea como está dibujada.
-- De noche el fondo es azul oscuro y cada antorcha llega a energía 1.0, con un charco de luz dorada bien marcado a su alrededor. Su luz usa `torch_bands`, que tiene el centro ancho y cae rápido. Si falta luz, se aumenta el alcance (`torch_reach`) o se añaden antorchas.
+- De noche el fondo es azul oscuro y cada antorcha llega a energía 1.0, con un charco de luz crema bien marcado a su alrededor. La referencia es `.claude/previews/24_castle_night.png`. Su luz usa `torch_bands`, que tiene el centro ancho y cae rápido. Si falta luz, se aumenta el alcance (`torch_reach`) o se añaden antorchas.
 - Las antorchas azules (`torch_cold`) son del calabozo y van junto a las ventanas y las celdas.
 - Si algún día hay resplandor (glow), su intensidad queda por debajo de 0.3 y su umbral en 1.1 o más.
-- La luz cae en bandas de color planas, sin degradados suaves.
-- Los objetos altos proyectan sombra desde cada antorcha y desde la pelota. La sombra empieza detrás del objeto, que sigue iluminado, y quita el 60 % de esa luz. Su silueta está en los recursos `blocker_*`. Las setas, los taburetes, las calaveras, los pinchos y las vagonetas rotas son bajos y no dan sombra.
+- La luz cae en bandas de color planas, sin degradados suaves. Las hace el material `lit`, que llevan los tiles y todos los sprites que se iluminan. La caverna usa `lit_cavern`, con colores más suaves. Los shaders propios incluyen `pixel_light.gdshaderinc`. Lo que brilla por sí mismo no lo lleva.
+- Los objetos altos proyectan sombra desde cada antorcha y desde la pelota. La sombra empieza detrás del objeto, que sigue iluminado, y quita el 60 % de esa luz. Su silueta está en los recursos `blocker_*`. Las setas, los taburetes, las calaveras, los pinchos y las vagonetas rotas son bajos y no dan sombra. Las torres tampoco, porque son parte del muro.
 - Las luces fijas nunca están quietas: la antorcha tiembla, la lava respira despacio y cada cristal late a su ritmo. Solo bajan desde su energía, nunca la superan, y no hay destellos bruscos.
 - Un bloque de tiles recibe 16 luces como mucho. Si un mapa tiene más, se baja el `Rendering Quadrant Size` de sus capas para que ninguna se pierda.
 - Cada vagoneta lleva una luz suave, de energía 0.4, para que se distinga también de noche.
@@ -87,7 +87,7 @@ Los mapas se pintan en el editor con tiles. Ningún mapa es una imagen fija.
 - Los barriles, las antorchas, los estandartes y demás objetos son sprites sueltos, con fondo transparente.
 - Cada objeto tiene una hoja: una fila por animación y todos los fotogramas del mismo tamaño.
 - En la caverna, los tiles de muro, bordillo y líquido solo marcan dónde hay algo. Su mapa de normales guarda la distancia al borde, y un shader dibuja encima una orilla irregular que cruza los tiles. El material va en cada capa: `cave_wall`, `cave_face`, `cave_ledge`, `lava` y `pool`.
-- El muro del castillo es un adarve de losas con almenas claras en cada lado abierto, y llega hasta el borde de la pantalla.
+- El muro del castillo es un adarve ancho de losas con almenas claras en cada lado abierto, y llega hasta el borde de la pantalla. Las cuatro torres son rectangulares y forman parte del muro, dos arriba y dos abajo. Tienen las mismas losas y almenas, y una plataforma de tablones con marco de hierro para el cañón. Las de arriba enseñan su frente, con esquinas de piedra y una saetera, y tienen una antorcha a cada lado. Las de abajo se ven por detrás, así que solo enseñan la plataforma. Un contrafuerte cierra el muro junto a la vía del tren.
 - El musgo sale de las juntas del suelo: mucho en el castillo, menos en el calabozo y solo en el pasillo de la taberna.
 - El muro de la caverna son rocas sueltas que se pierden en la oscuridad. No tiene contorno recto. Su cara es roca vertical en columnas, más oscura que el suelo y con sombra al pie. Nunca repite la forma de las losas del suelo.
 - El agua y la lava tienen 6 fotogramas. El bloque de 47 casos se repite de lado, una vez por fotograma.
@@ -107,7 +107,7 @@ La pantalla mide 960x540 y nada se escala ni se rota fuera de la rejilla de píx
 - Power-ups: 24x28, con su sombra. Barriles y cajas: unos 20x22.
 - Explosión y parry: 80x80. Impacto: 56x56. Fogonazo y recogida: 48x48. Diana: 40x36.
 - Humo del tren: lo dibuja un shader, con bolas de 14 a 35 px de ancho. Llama de antorcha: 16x24. Celda del calabozo: 84x40. Huesos: 26x16.
-- Torre: 60x60. Cañón: 64x64, con 64 direcciones ya dibujadas.
+- Torre: plataforma de 92x78, con el cañón en el centro, y frente de 92x46. Cañón: 80x80, con 64 direcciones ya dibujadas. Contrafuerte del castillo: 28x104.
 - Cristal en el que rebota la pelota: 50x44, con facetas de un solo tono. Cristal de adorno: 36x30. Losa rota de cada uno: 84x60 y 64x46. Setas: 44x36.
 - Los cristales de la caverna salen de una losa rota: grieta oscura detrás, trozos de piedra delante del pie y vetas en las grietas. El borde de esas piedras usa los tonos de las juntas del suelo, nunca negro. El pie del cristal es más oscuro que la punta. No hay dos iguales juntos.
 - Las setas, las estalagmitas y las piedras de la caverna llevan su sombra de contacto en el sprite. Las setas llevan además una mancha de musgo.
