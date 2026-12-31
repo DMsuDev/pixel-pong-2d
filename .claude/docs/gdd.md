@@ -1,0 +1,129 @@
+# PixelPong2D: documento de diseño
+
+Ping pong 2D frenético entre dos vagonetas que se mueven por raíles. Un tren cruza la cancha por el centro, estorba a la pelota y reparte tanto ayudas como ataques. Se juega entre 2 personas en la misma pantalla o contra la IA.
+
+Los valores con asterisco (*) son puntos de partida que hay que ajustar jugando. El aspecto visual está en [art-style.md](art-style.md).
+
+## Qué tiene que sentir el jugador
+
+- Velocidad: la pelota acelera durante el punto y la espera entre puntos es mínima.
+- Control: el jugador apunta la pelota según dónde la golpea.
+- Tensión: el tren cambia cada punto, pero siempre avisa antes de pasar.
+- Claridad: la pelota y los ataques se distinguen en todo momento.
+
+## Partida
+
+- Gana el primero que llega a 7 goles. La cantidad se puede cambiar antes de empezar*.
+- Es gol cuando la pelota sale por el lado de la cancha que defiende el rival. Arriba y abajo rebota.
+- Tras un gol, la pelota sale del centro hacia quien lo recibió, en menos de 1 segundo*.
+- No hay empate ni límite de tiempo*.
+
+## Pelota
+
+- Sale a 380 px/s*, gana un 5 % en cada golpe de vagoneta* y llega como máximo a 800 px/s*.
+- El ángulo depende del punto de la vagoneta que toca: el centro la devuelve recta y los extremos la abren hasta 55 grados*.
+- Con cada gol vuelve a la velocidad inicial.
+
+## Vagoneta
+
+- Sube y baja por su raíl a 420 px/s*, con arranque y frenada muy cortos.
+- Tiene dos estados: entera y rota. Cuando se rompe, la portería queda expuesta hasta que reaparece, a los 3 segundos*.
+- Al reaparecer, ningún ataque la puede romper durante 1 segundo*.
+
+## Parry
+
+- Un botón hace que la vagoneta contraataque. La roja usa el escudo y la azul los pinchos, con el mismo efecto.
+- La ventana de acierto dura 0,15 segundos*. Si se falla, hay que esperar 0,6 segundos* para volver a intentarlo.
+- Contra un ataque: si se acierta, el ataque vuelve hacia el rival. Si se falla, la vagoneta se rompe.
+- Contra la pelota: si se acierta, sale un 25 % más rápida*, sin pasar del máximo. Si se falla, rebota como siempre.
+
+## Tren
+
+Pasa por la vía central en todos los mapas*, cada 12 a 20 segundos*. Una señal avisa 2 segundos antes*. La pelota rebota en la locomotora y en los vagones.
+
+| Vagón | Qué hace |
+|---|---|
+| Premio | Al recibir un golpe de la pelota, esparce power-ups por la cancha |
+| Explosivo | Al recibir un golpe, enciende la mecha y explota. La explosión empuja la pelota y rompe los obstáculos cercanos* |
+| Carga | Deja cajas, rocas y pinchos en la cancha al pasar |
+| Blindado | Devuelve la pelota un 10 % más rápida* |
+| Cañón | Apunta y dispara a las vagonetas |
+
+Los obstáculos que deja el tren aguantan 2 golpes*. Nunca caen sobre los raíles de los jugadores*.
+
+### Balas de cañón
+
+Todo disparo, del tren o de una torre, avisa de dónde va a caer con tiempo para reaccionar:
+
+1. **Apuntado, 1 segundo*:** el cañón gira hacia su objetivo y suena una mecha. Una línea de puntos enseña la trayectoria y una diana marca el punto de impacto. Los dos siguen a la vagoneta.
+2. **Fijado, 0,4 segundos*:** la línea y la diana se quedan quietas y parpadean, con otro sonido. La dirección ya no cambia.
+3. **Disparo:** fogonazo, humo, retroceso del cañón y una vibración corta de cámara. La bala deja una estela y tarda al menos 0,7 segundos* en llegar.
+4. **Impacto:** la diana se cierra a medida que llega la bala, para marcar el momento del parry. El acierto, la rotura y el fallo se ven y suenan distintos.
+
+- El aviso usa el color del jugador amenazado, además de la forma y el sonido, y no tapa la pelota.
+- Una bala devuelta con parry enseña al momento su nueva línea y su diana, y también tarda al menos 0,7 segundos* en llegar.
+- Nunca hay dos disparos fijados a la vez contra el mismo jugador*.
+- El jugador puede apartarse de la línea o hacer parry*.
+- Si la bala alcanza la vagoneta, la rompe, salvo que el jugador acierte el parry. En ese caso, la bala vuelve hacia el rival, que también puede hacer parry.
+- Si una bala toca la pelota, la desvía.
+
+## Power-ups
+
+Salen del vagón de premio. Los recoge la vagoneta al tocarlos, y se deslizan hacia el lado del último jugador que golpeó la pelota*. Duran 6 segundos*, salvo que se indique otra cosa.
+
+| Power-up | Efecto |
+|---|---|
+| Velocidad | La vagoneta se mueve más rápido |
+| Imán | Atrae la pelota hacia la vagoneta cuando está cerca |
+| Multibola | Añade 2 pelotas* hasta el siguiente gol |
+| Vagoneta grande | Cubre más portería |
+| Escudo | Para 1 gol o 1 ataque* |
+| Congelar | El rival se mueve más despacio* |
+| Raíles espejo | Añade una segunda vagoneta que se mueve al revés |
+
+Con varias pelotas en juego, cada una que entra suma un gol. El punto termina cuando sale la última*.
+
+## Mapas
+
+Cada mapa cabe entero en la pantalla. Se elige uno o se juega al azar.
+
+| Mapa | Particularidad |
+|---|---|
+| Taberna | Solo el tren. Es el mapa para aprender |
+| Calabozo | Raíles espejo siempre activos |
+| Castillo | Dos torres con cañón, además del tren |
+| Caverna | Cristales en los que la pelota rebota y sale un 10 % más rápida* |
+
+- Raíles espejo: cada jugador lleva otra vagoneta en un raíl interior, que se mueve en dirección contraria. Se activan en cada mapa desde el editor o con el power-up. Si una de las dos se rompe, la otra sigue jugando*.
+- Día y noche: un ciclo de 60 segundos que solo cambia la luz.
+
+## Modos
+
+- 2 jugadores en el mismo equipo.
+- 1 jugador contra la IA, en fácil, normal o difícil. Cambian el tiempo de reacción, el error al calcular la pelota y el acierto en el parry. La IA cumple las mismas reglas que el jugador.
+- Un modo estilo Arkanoid llegará mucho más adelante y no forma parte de esta versión.
+
+## Controles
+
+Se pueden cambiar en los ajustes*.
+
+| Acción | Jugador 1 | Jugador 2 |
+|---|---|---|
+| Subir y bajar | W y S* | Flechas arriba y abajo* |
+| Parry | D* | Flecha izquierda* |
+| Pausa | Esc* | Esc* |
+
+También se puede jugar con mando*.
+
+## Menú y ajustes
+
+- El menú principal lleva a 2 jugadores, contra la IA, ajustes y salir. Antes de jugar se eligen el mapa y, contra la IA, la dificultad.
+- Los ajustes se guardan solos: modo y tamaño de ventana, V-Sync, límite de FPS, volúmenes, vibración de cámara y controles.
+- Si la pantalla no es múltiplo de 960x540, se puede elegir entre píxeles exactos con bordes negros o llenar la pantalla*.
+- Todo el texto del juego está en inglés.
+
+## Audio
+
+- Música y efectos propios, con volumen separado para música, efectos e interfaz.
+- La pelota suena más aguda cuanto más rápido va*.
+- El aviso del tren y el de los cañones se oyen antes de que ocurran.
