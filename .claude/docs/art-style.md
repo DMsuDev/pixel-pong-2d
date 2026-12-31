@@ -106,7 +106,7 @@ Los mapas se pintan en el editor con tiles. Ningún mapa es una imagen fija.
 - Cada pelota nueva se forma con chispas que giran hacia dentro, se juntan y brillan un instante antes de quedar en brasa.
 - El escudo es una fila de ocho escudos altos del color del jugador. Salen del suelo uno tras otro, desde el centro, y se rompen desde el punto del golpe.
 - El portón tiene dos dibujos, `tavern_*` y `castle_*`, con una hoja roja y otra azul cada uno. El de la taberna es de tablones con marco de hierro, vigas cruzadas y faroles. El del castillo es un muro de bloques con musgo, y los del centro encajan como dientes al cerrar. En los dos, un estandarte lleva el escudo en la hoja roja y tres lanzas en la azul, y la bola de fuego va en el centro de un aro partido en dos. Llevan la luz ya pintada, así que son la excepción a los colores de la paleta, y no llevan mapa de normales. Si cambia el de la taberna, se vuelve a sacar la imagen de arranque con `tools/draw_boot.gd`.
-- El icono es la bola de fuego entre el escudo rojo y las púas azules, en un marco de hierro. Los tamaños de 16, 24, 32 y 64 px se dibujan por separado. Los de 48, 128 y 256 son múltiplos exactos, y `tools/build_icon.gd` los junta en `icon.ico`.
+- El icono es la bola de fuego que choca en diagonal contra el escudo rojo, con dos lanzas azules enfrente. El fondo es de tela, mitad roja y mitad azul, y el marco es de hierro con filete y esquinas de latón. Los tamaños de 16, 24, 32, 48, 64 y 128 px se dibujan por separado, con menos detalle cuanto más pequeños. El de 256 es el de 128 al doble, y `tools/build_icon.gd` los junta en `icon.ico`.
 - Cada hoja lleva al lado su mapa de normales, con la misma distribución. El fuego, el humo y los destellos no lo necesitan.
 
 ## Tamaños
