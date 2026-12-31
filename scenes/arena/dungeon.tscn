@@ -16,7 +16,7 @@
 [ext_resource type="PackedScene" uid="uid://depc1dpx5voqt" path="res://scenes/arena/props/bones.tscn" id="8_2xoqu"]
 [ext_resource type="Resource" uid="uid://rdbn7w7ym2jq" path="res://assets/arena/lights/day_cycle.tres" id="8_exo2u"]
 [ext_resource type="PackedScene" path="res://scenes/arena/light_ray.tscn" id="9_x3inw"]
-[ext_resource type="PackedScene" uid="uid://bjqvwo3wqpgo3" path="res://scenes/arena/props/torch.tscn" id="10_vnpqc"]
+[ext_resource type="PackedScene" path="res://scenes/arena/props/torch_dungeon.tscn" id="10_vnpqc"]
 [ext_resource type="PackedScene" uid="uid://mtw08mhtkp3d" path="res://scenes/arena/props/torch_cold.tscn" id="13_420wx"]
 
 [node name="Dungeon" type="Node2D" unique_id=557582546]
@@ -180,10 +180,10 @@ position = Vector2(914, 492)
 position = Vector2(890, 496)
 
 [node name="Barrel15" parent="Props" unique_id=138660912 instance=ExtResource("4_o1w8e")]
-position = Vector2(420, 78)
+position = Vector2(398, 78)
 
 [node name="Barrel16" parent="Props" unique_id=379619951 instance=ExtResource("4_o1w8e")]
-position = Vector2(520, 80)
+position = Vector2(540, 80)
 
 [node name="Anvil1" parent="Props" unique_id=1307099805 instance=ExtResource("5_2xoqu")]
 position = Vector2(340, 84)
@@ -195,10 +195,10 @@ position = Vector2(700, 488)
 position = Vector2(225, 488)
 
 [node name="Skull1" parent="Props" unique_id=1269128643 instance=ExtResource("6_420wx")]
-position = Vector2(110, 96)
+position = Vector2(58, 108)
 
 [node name="Skull2" parent="Props" unique_id=1750239171 instance=ExtResource("6_420wx")]
-position = Vector2(560, 98)
+position = Vector2(574, 100)
 
 [node name="Skull3" parent="Props" unique_id=1251909927 instance=ExtResource("6_420wx")]
 position = Vector2(40, 240)
@@ -262,21 +262,27 @@ position = Vector2(860, 57)
 
 [node name="T7" parent="Torches" unique_id=2016879255 instance=ExtResource("10_vnpqc")]
 position = Vector2(22, 193)
+frame = 1
 
 [node name="T8" parent="Torches" unique_id=456805297 instance=ExtResource("10_vnpqc")]
 position = Vector2(926, 211)
+frame = 1
 
 [node name="T9" parent="Torches" unique_id=427467572 instance=ExtResource("10_vnpqc")]
 position = Vector2(22, 453)
+frame = 1
 
 [node name="T10" parent="Torches" unique_id=469090688 instance=ExtResource("10_vnpqc")]
 position = Vector2(926, 397)
+frame = 1
 
 [node name="T11" parent="Torches" unique_id=458662061 instance=ExtResource("10_vnpqc")]
 position = Vector2(324, 509)
+frame = 1
 
 [node name="T12" parent="Torches" unique_id=646514858 instance=ExtResource("10_vnpqc")]
 position = Vector2(624, 509)
+frame = 1
 
 [node name="ColdTorch1" parent="Torches" unique_id=1009438644 instance=ExtResource("13_420wx")]
 position = Vector2(244, 57)

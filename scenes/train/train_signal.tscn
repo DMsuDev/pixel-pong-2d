@@ -9,12 +9,14 @@
 material = ExtResource("1_1ctfv")
 sprite_frames = ExtResource("1_g1ugf")
 animation = &"idle"
+offset = Vector2(0, -7)
 script = ExtResource("2_1ctfv")
 
 [node name="Light" type="PointLight2D" parent="." unique_id=73529350]
 unique_name_in_owner = true
 visible = false
-position = Vector2(0, -2)
+position = Vector2(0, -4)
 color = Color(0.972549, 0.64705884, 0.22745098, 1)
+energy = 0.6
 texture = ExtResource("3_fb21m")
 height = 30.0

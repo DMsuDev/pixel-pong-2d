@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c8ci6j8s26up4"
-path="res://.godot/imported/torch_n.png-d4ba3a44b20b3a97151ebffa4162dcce.ctex"
+uid="uid://bfvbmxrj6pui7"
+path="res://.godot/imported/torch_tavern_n.png-e8c86cedc4db7fc1c9c83b49876feab6.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/arena/props/torch_n.png"
-dest_files=["res://.godot/imported/torch_n.png-d4ba3a44b20b3a97151ebffa4162dcce.ctex"]
+source_file="res://assets/arena/props/torch_tavern_n.png"
+dest_files=["res://.godot/imported/torch_tavern_n.png-e8c86cedc4db7fc1c9c83b49876feab6.ctex"]
 
 [params]
 

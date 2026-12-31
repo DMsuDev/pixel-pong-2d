@@ -25,7 +25,7 @@
 [ext_resource type="PackedScene" uid="uid://dqfqonrfv65t7" path="res://scenes/arena/props/shard_ice.tscn" id="12_1nmuh"]
 [ext_resource type="PackedScene" uid="uid://cxd4w3jn1shj3" path="res://scenes/arena/props/shard_violet.tscn" id="13_cgfar"]
 [ext_resource type="PackedScene" uid="uid://2b36og1xde0x" path="res://scenes/arena/props/rocks.tscn" id="14_8m4h7"]
-[ext_resource type="PackedScene" uid="uid://bjqvwo3wqpgo3" path="res://scenes/arena/props/torch.tscn" id="14_eyixf"]
+[ext_resource type="PackedScene" path="res://scenes/arena/props/torch_cavern.tscn" id="14_eyixf"]
 [ext_resource type="Texture2D" uid="uid://cvxeo1pxqvgby" path="res://assets/arena/lights/light_bands.png" id="16_kql4j"]
 [ext_resource type="Resource" uid="uid://c2m3ogdciqnwf" path="res://assets/arena/lights/cavern_cycle.tres" id="18_78p6k"]
 [ext_resource type="Script" uid="uid://dxod0pbvh6t3a" path="res://scripts/arena/living_light.gd" id="22_eyixf"]

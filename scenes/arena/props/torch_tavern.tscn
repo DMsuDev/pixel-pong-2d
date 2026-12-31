@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" uid="uid://bjqvwo3wqpgo3" path="res://scenes/arena/props/torch.tscn" id="1"]
+[ext_resource type="Texture2D" path="res://assets/arena/props/torch_tavern.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/arena/props/torch_tavern_n.png" id="3"]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_tavern"]
+diffuse_texture = ExtResource("2")
+normal_texture = ExtResource("3")
+
+[node name="Torch" unique_id=572845710 instance=ExtResource("1")]
+texture = SubResource("CanvasTexture_tavern")
+
+[node name="Flame" parent="." index="0" unique_id=108732785]
+animation = &"lamp"
+autoplay = "lamp"

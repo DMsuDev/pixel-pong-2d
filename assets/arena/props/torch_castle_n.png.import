@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bnt62pimlwjv0"
-path="res://.godot/imported/torch.png-2be03f85f09216e7bc752e229ec9f7f5.ctex"
+uid="uid://bhiytnd453pr8"
+path="res://.godot/imported/torch_castle_n.png-d89cf768ddbb20e258e16b3714da2666.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/arena/props/torch.png"
-dest_files=["res://.godot/imported/torch.png-2be03f85f09216e7bc752e229ec9f7f5.ctex"]
+source_file="res://assets/arena/props/torch_castle_n.png"
+dest_files=["res://.godot/imported/torch_castle_n.png-d89cf768ddbb20e258e16b3714da2666.ctex"]
 
 [params]
 

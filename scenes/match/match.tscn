@@ -142,19 +142,21 @@ position = Vector2(480, -532)
 unique_name_in_owner = true
 
 [node name="TopLeft" parent="Signals" unique_id=2130609007 node_paths=PackedStringArray("train") instance=ExtResource("13_8xhb3")]
-position = Vector2(434, 112)
+position = Vector2(434, 118)
 train = NodePath("../../Train")
 
 [node name="TopRight" parent="Signals" unique_id=1825186495 node_paths=PackedStringArray("train") instance=ExtResource("13_8xhb3")]
-position = Vector2(526, 112)
+position = Vector2(526, 118)
+flip_h = true
 train = NodePath("../../Train")
 
 [node name="BottomLeft" parent="Signals" unique_id=1498136655 node_paths=PackedStringArray("train") instance=ExtResource("13_8xhb3")]
-position = Vector2(434, 472)
+position = Vector2(434, 466)
 train = NodePath("../../Train")
 
 [node name="BottomRight" parent="Signals" unique_id=1381663735 node_paths=PackedStringArray("train") instance=ExtResource("13_8xhb3")]
-position = Vector2(526, 472)
+position = Vector2(526, 466)
+flip_h = true
 train = NodePath("../../Train")
 
 [node name="PlayerOne" type="Node" parent="." unique_id=76079579 node_paths=PackedStringArray("team")]

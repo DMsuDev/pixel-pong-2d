@@ -255,18 +255,24 @@ position = Vector2(776, 77)
 
 [node name="Torch5" parent="Torches" unique_id=735521810 instance=ExtResource("14_0efxb")]
 position = Vector2(40, 190)
+frame = 1
 
 [node name="Torch6" parent="Torches" unique_id=1409735756 instance=ExtResource("14_0efxb")]
 position = Vector2(908, 180)
+frame = 1
 
 [node name="Torch7" parent="Torches" unique_id=1881180462 instance=ExtResource("14_0efxb")]
 position = Vector2(36, 296)
+frame = 1
 
 [node name="Torch8" parent="Torches" unique_id=1906391617 instance=ExtResource("14_0efxb")]
 position = Vector2(912, 358)
+frame = 1
 
 [node name="Torch9" parent="Torches" unique_id=435269300 instance=ExtResource("14_0efxb")]
 position = Vector2(364, 476)
+frame = 1
 
 [node name="Torch10" parent="Torches" unique_id=1190646745 instance=ExtResource("14_0efxb")]
 position = Vector2(584, 476)
+frame = 1

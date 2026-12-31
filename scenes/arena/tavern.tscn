@@ -15,7 +15,7 @@
 [ext_resource type="PackedScene" uid="uid://fiy6qydbppba" path="res://scenes/arena/props/keg.tscn" id="8_vaup3"]
 [ext_resource type="PackedScene" uid="uid://cgb0vdfbmetop" path="res://scenes/arena/props/banner_red.tscn" id="9_ccu53"]
 [ext_resource type="PackedScene" uid="uid://b6s33c6kiwqe7" path="res://scenes/arena/props/banner_blue.tscn" id="10_ivhxa"]
-[ext_resource type="PackedScene" uid="uid://bjqvwo3wqpgo3" path="res://scenes/arena/props/torch.tscn" id="11_3tb7c"]
+[ext_resource type="PackedScene" path="res://scenes/arena/props/torch_tavern.tscn" id="11_3tb7c"]
 [ext_resource type="Script" uid="uid://bqb1s4jywsm6" path="res://scripts/arena/day_night.gd" id="11_7tqwu"]
 [ext_resource type="Resource" uid="uid://rdbn7w7ym2jq" path="res://assets/arena/lights/day_cycle.tres" id="12_r5lgg"]
 [ext_resource type="PackedScene" path="res://scenes/arena/light_ray.tscn" id="13_vaup3"]
@@ -187,10 +187,10 @@ position = Vector2(914, 492)
 position = Vector2(890, 496)
 
 [node name="Barrel15" parent="Props" unique_id=138660912 instance=ExtResource("4_wpfnl")]
-position = Vector2(420, 78)
+position = Vector2(398, 78)
 
 [node name="Barrel16" parent="Props" unique_id=379619951 instance=ExtResource("4_wpfnl")]
-position = Vector2(520, 80)
+position = Vector2(544, 80)
 
 [node name="Table1" parent="Props" unique_id=1305531122 instance=ExtResource("5_epalw")]
 position = Vector2(26, 236)
@@ -296,18 +296,24 @@ position = Vector2(860, 57)
 
 [node name="T7" parent="Torches" unique_id=2016879255 instance=ExtResource("11_3tb7c")]
 position = Vector2(22, 193)
+frame = 1
 
 [node name="T8" parent="Torches" unique_id=456805297 instance=ExtResource("11_3tb7c")]
 position = Vector2(926, 211)
+frame = 1
 
 [node name="T9" parent="Torches" unique_id=427467572 instance=ExtResource("11_3tb7c")]
 position = Vector2(22, 453)
+frame = 1
 
 [node name="T10" parent="Torches" unique_id=469090688 instance=ExtResource("11_3tb7c")]
 position = Vector2(926, 397)
+frame = 1
 
 [node name="T11" parent="Torches" unique_id=458662061 instance=ExtResource("11_3tb7c")]
 position = Vector2(324, 509)
+frame = 1
 
 [node name="T12" parent="Torches" unique_id=646514858 instance=ExtResource("11_3tb7c")]
 position = Vector2(624, 509)
+frame = 1

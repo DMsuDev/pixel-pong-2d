@@ -25,15 +25,21 @@ func _test_times() -> void:
 	_train.has_calls = true
 	_train.time_left = 2.1
 	await _until(func() -> bool: return warnings[0] > 0, 60)
-	_expect(lamp.animation, &"warning", "times: the lamp blinks")
+	_expect(lamp.animation, &"fall", "times: the arm of the signal falls")
 	var wait := await _until(func() -> bool: return _train.is_passing, 400)
+	# The test hurries the physics, and the arm moves with the drawn frames.
+	await _root.get_tree().process_frame
+	await _root.get_tree().process_frame
+	_expect(lamp.animation, &"warning", "times: the lamp blinks")
 	_expect(absi(wait - 240) <= 3, true, "times: warns 2 s before, got %d ticks" % wait)
 	_train.has_calls = false
 	var pass_ticks := await _until(func() -> bool: return not _train.is_passing, 800)
 	_expect(pass_ticks < 800, true, "times: the train leaves")
-	_expect(lamp.animation, &"idle", "times: the lamp rests")
 	_expect(warnings[0], 1, "times: one warning for each train")
 	await _ticks(300)
+	await _root.get_tree().process_frame
+	await _root.get_tree().process_frame
+	_expect(lamp.animation, &"idle", "times: the arm rises again")
 	_expect(_train.is_passing, false, "times: without calls no other train comes")
 	_game.set_physics_process(true)
 
