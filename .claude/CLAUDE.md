@@ -1,13 +1,13 @@
 # PixelPong2D
 
-2D pixel art ping pong game in Godot 4.8 (GL Compatibility, 640x360).
+2D pixel art ping pong game in Godot 4.8 (GL Compatibility, 960x540).
 There is no GDD yet: ask the user before assuming rules, modes or platforms.
 Godot is not on `PATH`: `D:\INSTALLERS\GAME_ENGINES\Godot\Godot_v4.8-stable_win64.exe`.
 
 ## Project layout
 
 - `scenes/`, `scripts/`, `assets/`, `tests/`, `tools/`: created when they get their first file.
-- Pixel art settings: 640x360 viewport, `viewport` stretch mode, integer scaling, nearest texture filter.
+- Pixel art settings: 960x540 viewport, `viewport` stretch mode, integer scaling, nearest texture filter.
 - `addons/`, `.agents/`, `skills-lock.json` and `.claude/skills/` are local tooling and are not versioned.
 - The lines of `project.godot` that enable `godot_ai` (`[editor_plugins]` and the `_mcp_game_helper` autoload)
   stay uncommitted: without the plugin a clone would fail.

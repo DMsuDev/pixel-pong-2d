@@ -1,7 +1,7 @@
 # Estilo de arte
 
 Pixel art medieval de taberna desgastada, visto desde arriba. La piedra es fría, y la madera y el fuego son cálidos.
-Las imágenes de referencia son `.claude/previews/21_F_day.png` y `.claude/previews/21_F_night.png`.
+Las imágenes de referencia son `.claude/previews/32_big_tavern_day.png` y `.claude/previews/32_big_tavern_night.png`.
 
 ## Paleta
 
@@ -17,6 +17,13 @@ Los sprites se dibujan solo con estos colores, de la sombra a la luz. La ilumina
 - Azul, jugador 2: `#1e2058` `#2b438c` `#3b74bc` `#58a8d8` `#a0dce4`
 - Fuego: `#6e1c34` `#b43a2c` `#e86a28` `#f8a53a` `#fcd868` `#fff6cc`
 - Verde: `#1c4040` `#2f7048` `#64a84c` `#b4d868` `#ecf6b0`
+- Cristal violeta: `#2a1648` `#4e2a86` `#8048c0` `#b884e8` `#ecd0ff`
+- Roca de caverna: `#17141f` `#2a2530` `#423a42` `#5e5352` `#7d6f66` `#a39483`
+- Piedra de castillo: `#221f2e` `#3c3a4c` `#5d5b6a` `#82807f` `#a8a494` `#ccc6ac`
+- Hueso: `#3a2f3a` `#6c5c58` `#a3927c` `#d4c6a4` `#f2ead0`
+- Agua: `#0f1a2c` `#16304a` `#22536b` `#3f8a96` `#9ad8d0`
+- Humo: `#332c42` `#574e62` `#756b78` `#978c93`
+- Sombra del interior de los muros: `#0b0911` `#100d18` `#171322` `#201b2d`
 - Tonos intermedios para suelos y ladrillos: `#574e62` `#7f4c3e` `#a2684a` `#ab704a` `#c3884f`
 
 ## Reglas
@@ -67,14 +74,20 @@ Los mapas se pintan en el editor con tiles. Ningún mapa es una imagen fija.
 - Los cuatro temas usan la misma posición para cada tile, así que un mapa cambia de tema al cambiar la textura.
 - La vía tiene tramos rectos, gastados, curvas, cruce y topes. La cadena y los engranajes del raíl espejo van en piezas aparte.
 - Los barriles, las antorchas, los estandartes y demás objetos son sprites sueltos, con fondo transparente.
-- Cada animación va en una hoja con todos los fotogramas del mismo tamaño.
+- Cada objeto tiene una hoja: una fila por animación y todos los fotogramas del mismo tamaño.
+- El agua y la lava tienen 6 fotogramas. El bloque de 47 casos se repite de lado, una vez por fotograma.
+- La pelota está dibujada en 32 direcciones, con 4 fotogramas cada una, para no rotarla en el motor.
 - Cada hoja lleva al lado su mapa de normales, con la misma distribución. El fuego, el humo y los destellos no lo necesitan.
 
 ## Tamaños
 
-La pantalla mide 640x360 y nada se escala ni se rota fuera de la rejilla de píxeles. Son tamaños de lienzo.
+La pantalla mide 960x540 y nada se escala ni se rota fuera de la rejilla de píxeles. Son tamaños de lienzo.
 
-- Vagoneta: 76x66, con sitio para el parry y los restos.
-- Locomotora: 56x126. Vagones: 56x100. Vagón cañón: 112x100.
-- Power-ups: 24x24. Barriles y cajas: unos 20x22.
-- Explosión y parry: 80x80. Humo: 64x64. Impacto: 56x56. Estela: 36x72.
+- Tile: 20x20. Un mapa que llena la pantalla mide 48x27 tiles.
+- Vagoneta: 96x84, con sitio para el parry y los restos.
+- Locomotora: 58x128. Vagones: 56x100. Vagón cañón: 112x100.
+- Pelota: 80x80, con la estela incluida. Bala de cañón: 16x16.
+- Power-ups: 24x28, con su sombra. Barriles y cajas: unos 20x22.
+- Explosión y parry: 80x80. Impacto: 56x56. Fogonazo y recogida: 48x48. Diana: 40x36.
+- Humo: 32x40. Llama de antorcha: 16x24.
+- Torre con cañón: 60x64. Cristal: 34x34.
