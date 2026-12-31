@@ -9,11 +9,15 @@ extends Node2D
 @export_custom(PROPERTY_HINT_NONE, "suffix:s") var lock_time := 0.4
 
 @export_group("Barrel")
-@export_custom(PROPERTY_HINT_NONE, "suffix:px") var barrel := 26.0
+@export_custom(PROPERTY_HINT_NONE, "suffix:px") var barrel := 34.0
 @export_custom(PROPERTY_HINT_NONE, "suffix:px") var recoil := 6.0
 @export_custom(PROPERTY_HINT_NONE, "suffix:s") var recoil_time := 0.3
 ## Direction while it rests.
-@export_range(-180.0, 180.0, 1.0, "radians_as_degrees") var rest_angle := 0.0
+@export_range(-180.0, 180.0, 1.0, "radians_as_degrees") var rest_angle := 0.0:
+	set(value):
+		rest_angle = value
+		if is_node_ready():
+			_point_to(value)
 
 @export_group("Sounds")
 @export var aim_cue: SoundCue

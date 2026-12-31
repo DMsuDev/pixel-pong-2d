@@ -35,7 +35,7 @@ func _test_map(map_name: String) -> void:
 	_expect(_map().rails == Arena.Rails.TWO, has_mirror, "%s: mirror rails" % map_name)
 	for team: Team in [_game.get_node("%RedTeam"), _game.get_node("%BlueTeam")]:
 		_expect(team.mirror_cart.is_working(), has_mirror, "%s: mirror cart" % map_name)
-	_expect(_map().find_children("*", "Tower").size(), 2 if map_name == "Castle" else 0, "%s: towers" % map_name)
+	_expect(_map().find_children("*", "Tower").size(), 4 if map_name == "Castle" else 0, "%s: towers" % map_name)
 	_expect(_map().find_children("*", "Crystal").size(), 4 if map_name == "Cavern" else 0, "%s: crystals" % map_name)
 	# Nobody has an advantage: turned half around, the crystals are the same.
 	for crystal: Crystal in _map().find_children("*", "Crystal"):
@@ -97,14 +97,20 @@ func _test_chain() -> void:
 	_expect(is_equal_approx(team.chain_travel - from, 50.0), true, "chain: it follows the second cart")
 
 
-## Both towers shoot for the whole match, each one at the player of the other side.
+## Every tower shoots at the player of the other side and gets ready for the next time.
 func _test_towers() -> void:
 	var sides: Array[int] = []
 	_game.get_node("%Shots").child_entered_tree.connect(func(node: Node) -> void:
 		if node is Shot:
 			sides.append(node.cart.side))
-	await _ticks(120 * 17)
-	_expect(sides.has(-1) and sides.has(1), true, "towers: they shoot at both players")
+	var towers := _map().find_children("*", "Tower")
+	for tower: Tower in towers:
+		tower.time_left = 0.1
+	await _ticks(120)
+	_expect(sides.count(-1), 2, "towers: two shoot at the left player")
+	_expect(sides.count(1), 2, "towers: two shoot at the right player")
+	for tower: Tower in towers:
+		_expect(tower.time_left >= tower.min_wait - 1.5, true, "towers: they load again")
 
 
 func _map() -> Arena:

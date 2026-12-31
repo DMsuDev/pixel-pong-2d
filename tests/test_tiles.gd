@@ -9,6 +9,8 @@ const MAPS: Array[String] = [
 const TERRAIN_CASES := 47
 const LIQUID_SOURCE := 1
 const LIQUID_FRAMES := 6
+## Layers left empty on purpose: the wide castle wall takes the place of its water.
+const EMPTY_LAYERS: Array[String] = ["res://scenes/arena/castle.tscn: Liquid"]
 
 var _errors: Array[String] = []
 
@@ -63,7 +65,8 @@ func _check_map(root: Node, path: String) -> void:
 	var map := (load(path) as PackedScene).instantiate()
 	root.add_child(map)
 	for layer: TileMapLayer in map.find_children("*", "TileMapLayer"):
-		_expect(not layer.get_used_cells().is_empty(), "%s: %s is empty" % [path, layer.name])
+		var id := "%s: %s" % [path, layer.name]
+		_expect(not layer.get_used_cells().is_empty() or id in EMPTY_LAYERS, "%s is empty" % id)
 		for cell in layer.get_used_cells():
 			_expect(layer.get_cell_tile_data(cell) != null, "%s: %s has no tile at %s" % [path, layer.name, cell])
 	for enabled: bool in [true, false]:
