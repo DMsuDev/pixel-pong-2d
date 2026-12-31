@@ -198,6 +198,11 @@ func _test_goals() -> void:
 	_expect(_game.score, [0, 1] as Array[int], "goal: the right player scores on the left")
 	_expect(ball.position, Vector2(480, 290), "goal: the ball goes back to the middle")
 	_expect(_game.get_node("%BlueScore/%Number").text, "1", "goal: the banner shows it")
+	var number: Label = _game.get_node("%BlueScore/%Number")
+	for goals in [7, 11, 10]:
+		_game.get_node("%BlueScore").show_score(goals)
+		_expect(number.get_minimum_size().x <= 50.0, true, "goal: %d fits in the banner" % goals)
+	_game.get_node("%BlueScore").show_score(1)
 	var waited := [0]
 	await _until(func() -> bool:
 		waited[0] += 1

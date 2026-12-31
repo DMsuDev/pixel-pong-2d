@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dfol6lbst3rqk"]
 
 [ext_resource type="Script" uid="uid://74nlqr6corqe" path="res://scripts/menu/main_menu.gd" id="1_3h20m"]
-[ext_resource type="AudioStream" path="res://assets/audio/music/menu.ogg" id="2_music"]
+[ext_resource type="AudioStream" uid="uid://dfln0onv6mi1j" path="res://assets/audio/music/menu.ogg" id="2_music"]
 [ext_resource type="Resource" path="res://assets/audio/cues/goal.tres" id="3_si58d"]
 [ext_resource type="PackedScene" uid="uid://p2ux3dlo77sp" path="res://scenes/menu/backdrop.tscn" id="4_anexq"]
 [ext_resource type="Texture2D" uid="uid://y73m40sk00h3" path="res://assets/ui/vignette.png" id="5_qvxhw"]
@@ -19,6 +19,7 @@
 [ext_resource type="Texture2D" uid="uid://bm53eoquagjk2" path="res://assets/ui/title_board.png" id="16_26v5e"]
 [ext_resource type="Texture2D" uid="uid://h4ygyr6vqour" path="res://assets/ui/title_ball.png" id="17_rp6ip"]
 [ext_resource type="PackedScene" uid="uid://lru8fm3mh6q4" path="res://scenes/ui/hanging_button.tscn" id="18_dckix"]
+[ext_resource type="Texture2D" uid="uid://ln3fxoohe8ec" path="res://assets/ui/title_ring.png" id="18_qvxhw"]
 [ext_resource type="PackedScene" uid="uid://bnmeuy1ukde67" path="res://scenes/ui/ember.tscn" id="19_co4ci"]
 [ext_resource type="PackedScene" uid="uid://n0vhv82ey7p1" path="res://scenes/settings/settings_screen.tscn" id="20_d66xx"]
 [ext_resource type="PackedScene" uid="uid://bq7yedy1i4plj" path="res://scenes/menu/setup_two_players.tscn" id="set2"]
@@ -75,14 +76,18 @@ chain_spread = 180.0
 position = Vector2(0, 58)
 texture = ExtResource("16_26v5e")
 
+[node name="TitleRing" type="Sprite2D" parent="Interface/Menu/Title" unique_id=889493298]
+position = Vector2(103, 57)
+texture = ExtResource("18_qvxhw")
+
 [node name="TitleBall" type="Sprite2D" parent="Interface/Menu/Title" unique_id=1898786118]
 unique_name_in_owner = true
-position = Vector2(104, 58)
+position = Vector2(103, 62)
 texture = ExtResource("17_rp6ip")
 
 [node name="TitleSparks" type="CPUParticles2D" parent="Interface/Menu/Title" unique_id=537063601]
 unique_name_in_owner = true
-position = Vector2(104, 58)
+position = Vector2(103, 62)
 emitting = false
 amount = 40
 lifetime = 0.7

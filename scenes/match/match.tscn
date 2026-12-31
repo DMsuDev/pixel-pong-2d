@@ -36,7 +36,6 @@
 [ext_resource type="Resource" path="res://assets/audio/cues/ball_hit.tres" id="hit"]
 [ext_resource type="PackedScene" path="res://scenes/effects/hit_blast.tscn" id="hit_blast"]
 [ext_resource type="Script" uid="uid://bpslklcf2wp78" path="res://scripts/match/match.gd" id="match"]
-[ext_resource type="AudioStream" path="res://assets/audio/music/victory.ogg" id="victory"]
 [ext_resource type="PackedScene" path="res://scenes/effects/miss_blast.tscn" id="miss_blast"]
 [ext_resource type="Resource" path="res://assets/match/ai_normal.tres" id="normal"]
 [ext_resource type="Resource" path="res://assets/audio/cues/parry.tres" id="parry"]
@@ -48,6 +47,7 @@
 [ext_resource type="PackedScene" uid="uid://c2q7ggmfgfyb7" path="res://scenes/match/score_banner_blue.tscn" id="sblue"]
 [ext_resource type="PackedScene" uid="uid://do463p05m833w" path="res://scenes/match/score_banner_red.tscn" id="sred"]
 [ext_resource type="PackedScene" uid="uid://0lrhxyaduqcq" path="res://scenes/arena/tavern.tscn" id="tavern"]
+[ext_resource type="AudioStream" uid="uid://d04tsgkb2h4vo" path="res://assets/audio/music/victory.ogg" id="victory"]
 [ext_resource type="Resource" path="res://assets/audio/cues/wall_hit.tres" id="wall"]
 [ext_resource type="PackedScene" path="res://scenes/match/shield_wall_blue.tscn" id="wall_blue"]
 [ext_resource type="PackedScene" path="res://scenes/match/shield_wall_red.tscn" id="wall_red"]
@@ -209,11 +209,11 @@ script = ExtResource("cam")
 
 [node name="RedScore" parent="Hud" unique_id=128098209 instance=ExtResource("sred")]
 unique_name_in_owner = true
-position = Vector2(28, 4)
+position = Vector2(32, 2)
 
 [node name="BlueScore" parent="Hud" unique_id=61803850 instance=ExtResource("sblue")]
 unique_name_in_owner = true
-position = Vector2(932, 4)
+position = Vector2(927, 2)
 
 [node name="RedPowers" parent="Hud" unique_id=2061028107 node_paths=PackedStringArray("team") instance=ExtResource("30_mp6mj")]
 position = Vector2(200, 24)
