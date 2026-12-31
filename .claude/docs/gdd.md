@@ -42,7 +42,7 @@ Los valores con asterisco (*) son puntos de partida que hay que ajustar jugando.
 
 ## Tren
 
-Pasa por la vía central en todos los mapas*, cada 12 a 20 segundos*. Una señal avisa 2 segundos antes*. La pelota rebota en los lados de la locomotora y de los vagones. Si la locomotora la pilla en la vía, la aparta hacia un lado.
+Pasa por la vía central en todos los mapas*, cada 12 a 20 segundos*. Una señal junto a la vía avisa 2 segundos antes*: baja el brazo y su luz verde pasa a parpadear en naranja. Cuando el tren sale, vuelve a levantarlo. La pelota rebota en los lados de la locomotora y de los vagones. Si la locomotora la pilla en la vía, la aparta hacia un lado.
 
 Cada viaje lleva 4 vagones distintos de los 5*, en un orden al azar.
 

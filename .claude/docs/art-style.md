@@ -49,6 +49,7 @@ Los sprites se dibujan solo con estos colores, de la sombra a la luz. La ilumina
 - Nada de ruido ni manchas al azar: cada píxel suelto tiene que ser algo reconocible, como un clavo, una veta o musgo.
 - Barriles, cajas y antorchas comparten luz, sombra y contorno con la sala. No pueden parecer pegados encima.
 - Un detalle que no se distingue a tamaño real se quita.
+- La señal del tren es un semáforo de hierro negro y latón, con el brazo a rayas. En reposo tiene el brazo levantado y la luz verde. Con el aviso, el brazo baja hacia la vía y la luz parpadea en naranja.
 - El humo es una columna de bolas con volumen, en bandas planas y opacas. Se queda atrás, crece y se deshace en trozos. No puede tapar la pelota ni el tren.
 
 ## Luz
@@ -59,6 +60,8 @@ Los sprites se dibujan solo con estos colores, de la sombra a la luz. La ilumina
 - Los efectos grandes, como los rayos de las ventanas, se mezclan con el fondo. No se suman a él.
 - El `WorldEnvironment` no usa ACES ni ningún otro filtro de color, para que la paleta se vea como está dibujada.
 - De noche el fondo es azul oscuro y cada antorcha llega a energía 1.0, con un charco de luz crema bien marcado a su alrededor. La referencia es `.claude/previews/24_castle_night.png`. Su luz usa `torch_bands`, que tiene el centro ancho y cae rápido. Si falta luz, se aumenta el alcance (`torch_reach`) o se añaden antorchas.
+- Cada mapa tiene su propia luz: farol de hierro y cristal en la taberna, cesta de hierro con brasas en el castillo, cuenco colgado de cadenas en el calabozo y lámpara de minero de latón en la caverna. Cada una tiene dos fotogramas: el 0 cuelga de la pared y el 1 se apoya en el suelo.
+- Los faroles de la caverna se quedan en energía 0.65, porque los del marco de la mina están muy juntos y su luz se suma. La de la señal del tren es de 0.6.
 - Las antorchas azules (`torch_cold`) son del calabozo y van junto a las ventanas y las celdas.
 - Si algún día hay resplandor (glow), su intensidad queda por debajo de 0.3 y su umbral en 1.1 o más.
 - La luz cae en bandas de color planas, sin degradados suaves. Las hace el material `lit`, que llevan los tiles y todos los sprites que se iluminan. La caverna usa `lit_cavern`, con colores más suaves. Los shaders propios incluyen `pixel_light.gdshaderinc`. Lo que brilla por sí mismo no lo lleva.
@@ -102,11 +105,11 @@ La pantalla mide 960x540 y nada se escala ni se rota fuera de la rejilla de píx
 - Tile: 20x20. Un mapa que llena la pantalla mide 48x27 tiles.
 - Vagoneta: 96x84, con sitio para el parry y los restos.
 - Vagoneta grande: 128x112. Vagoneta del raíl espejo: 80x70.
-- Locomotora: 58x128. Vagones: 56x100, también el del cañón. Señal del tren: 16x24.
+- Locomotora: 58x128. Vagones: 56x100, también el del cañón. Señal del tren: 44x56.
 - Pelota: cabeza de unos 24 px, con un núcleo claro de 12 px. La cola llega a unos 90 px a velocidad máxima. Bala de cañón: 16x16.
 - Power-ups: 24x28, con su sombra. Barriles y cajas: unos 20x22.
 - Explosión y parry: 80x80. Impacto: 56x56. Fogonazo y recogida: 48x48. Diana: 40x36.
-- Humo del tren: lo dibuja un shader, con bolas de 14 a 35 px de ancho. Llama de antorcha: 16x24. Celda del calabozo: 84x40. Huesos: 26x16.
+- Humo del tren: lo dibuja un shader, con bolas de 14 a 35 px de ancho. Antorchas: 28x44. Llama: 16x24, con una versión pequeña para los faroles. Celda del calabozo: 84x40. Huesos: 26x16.
 - Torre: plataforma de 92x78, con el cañón en el centro, y frente de 92x46. Cañón: 80x80, con 64 direcciones ya dibujadas. Contrafuerte del castillo: 28x104.
 - Cristal en el que rebota la pelota: 50x44, con facetas de un solo tono. Cristal de adorno: 36x30. Losa rota de cada uno: 84x60 y 64x46. Setas: 44x36.
 - Los cristales de la caverna salen de una losa rota: grieta oscura detrás, trozos de piedra delante del pie y vetas en las grietas. El borde de esas piedras usa los tonos de las juntas del suelo, nunca negro. El pie del cristal es más oscuro que la punta. No hay dos iguales juntos.
