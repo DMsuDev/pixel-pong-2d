@@ -15,6 +15,9 @@ func _play() -> void:
 		if NAMES[i] == "Dungeon":
 			await _test_chain()
 		if NAMES[i] == "Castle":
+			# On a busy computer the towers could already be shooting, so the match starts again.
+			await _stop()
+			await _start(false)
 			await _test_towers()
 		await _stop()
 	MatchSetup.map = MatchSetup.RANDOM_MAP

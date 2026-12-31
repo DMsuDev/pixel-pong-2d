@@ -9,6 +9,7 @@ func _play() -> void:
 	await _start(false)
 	_train = _game.get_node("%Train")
 	_ball = _game.get_node("%Ball")
+	await _test_signal()
 	await _test_times()
 	await _test_sides()
 	await _test_run_over()
@@ -20,28 +21,40 @@ func _test_times() -> void:
 	_expect(_train.time_left >= 12.0 and _train.time_left <= 20.0, true, "times: waits 12 to 20 s, got %.1f" % _train.time_left)
 	var warnings := [0]
 	_train.warned.connect(func() -> void: warnings[0] += 1)
-	var lamp: TrainSignal = _game.get_node("%Signals").get_child(0)
 	_game.set_physics_process(false)
 	_train.has_calls = true
 	_train.time_left = 2.1
 	await _until(func() -> bool: return warnings[0] > 0, 60)
-	_expect(lamp.animation, &"fall", "times: the arm of the signal falls")
 	var wait := await _until(func() -> bool: return _train.is_passing, 400)
-	# The test hurries the physics, and the arm moves with the drawn frames.
-	await _root.get_tree().process_frame
-	await _root.get_tree().process_frame
-	_expect(lamp.animation, &"warning", "times: the lamp blinks")
 	_expect(absi(wait - 240) <= 3, true, "times: warns 2 s before, got %d ticks" % wait)
 	_train.has_calls = false
 	var pass_ticks := await _until(func() -> bool: return not _train.is_passing, 800)
 	_expect(pass_ticks < 800, true, "times: the train leaves")
 	_expect(warnings[0], 1, "times: one warning for each train")
 	await _ticks(300)
-	await _root.get_tree().process_frame
-	await _root.get_tree().process_frame
-	_expect(lamp.animation, &"idle", "times: the arm rises again")
 	_expect(_train.is_passing, false, "times: without calls no other train comes")
 	_game.set_physics_process(true)
+
+
+## The train stands still, because the test hurries the physics but not the drawn frames of the arm.
+func _test_signal() -> void:
+	var lamp: TrainSignal = _game.get_node("%Signals").get_child(0)
+	_train.set_physics_process(false)
+	_train.warned.emit()
+	_expect(lamp.animation, &"fall", "signal: the arm falls")
+	await _arm_stops(lamp)
+	_expect(lamp.animation, &"warning", "signal: the lamp blinks")
+	_train.left.emit()
+	await _arm_stops(lamp)
+	_expect(lamp.animation, &"idle", "signal: the arm rises again")
+	_train.set_physics_process(true)
+
+
+func _arm_stops(lamp: TrainSignal) -> void:
+	for i in 2000:
+		if lamp.animation != &"fall":
+			return
+		await _root.get_tree().process_frame
 
 
 func _test_sides() -> void:
