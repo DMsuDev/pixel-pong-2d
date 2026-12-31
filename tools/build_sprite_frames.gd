@@ -10,7 +10,6 @@ const RUN: Array[int] = [70, 70, 70, 70]
 const PARRY: Array[int] = [45, 45, 45, 45, 45, 45]
 const EXPLOSION: Array[int] = [50, 50, 50, 50, 50, 50, 50, 50, 50, 50]
 const LOOPS: Array[String] = ["idle", "wreck", "run", "full", "empty", "lit", "burnt", "broken"]
-const BALL_DIRECTIONS := 32
 
 ## Sheet, size of a frame and milliseconds of each frame.
 var _sheets := {
@@ -29,10 +28,6 @@ var _sheets := {
 
 
 func _initialize() -> void:
-	var directions := {}
-	for i in BALL_DIRECTIONS:
-		directions["dir%02d" % i] = [60, 60, 60, 60]
-	_sheets["ball/ball"] = [Vector2i(80, 80), directions]
 	var failed := false
 	for sheet: String in _sheets:
 		failed = _build("res://assets/" + sheet, _sheets[sheet][0], _sheets[sheet][1]) != OK or failed
@@ -53,7 +48,7 @@ func _build(path: String, size: Vector2i, animations: Dictionary) -> Error:
 		var times: Array = animations[animation]
 		frames.add_animation(animation)
 		frames.set_animation_speed(animation, 1000.0 / times[0])
-		frames.set_animation_loop(animation, animation in LOOPS or animation.begins_with("dir"))
+		frames.set_animation_loop(animation, animation in LOOPS)
 		for i in times.size():
 			var frame := AtlasTexture.new()
 			frame.atlas = texture

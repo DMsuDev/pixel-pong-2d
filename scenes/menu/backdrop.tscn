@@ -12,8 +12,7 @@
 [ext_resource type="SpriteFrames" uid="uid://ds75ui2f5q4ad" path="res://assets/carts/cart_red.tres" id="10_5qw7s"]
 [ext_resource type="Texture2D" uid="uid://cvxeo1pxqvgby" path="res://assets/arena/lights/light_bands.png" id="11_ob231"]
 [ext_resource type="SpriteFrames" uid="uid://n1gvorkfhns8" path="res://assets/carts/cart_blue.tres" id="11_vd8qv"]
-[ext_resource type="Material" path="res://assets/effects/glow.tres" id="12_uqdbr"]
-[ext_resource type="SpriteFrames" uid="uid://bo43bg80c4gaf" path="res://assets/ball/ball.tres" id="13_axnan"]
+[ext_resource type="PackedScene" uid="uid://dcjwi4aw5lyik" path="res://scenes/ball/flame.tscn" id="13_ob231"]
 [ext_resource type="Script" uid="uid://dxlm8kdeo1fov" path="res://scripts/arena/shake_camera.gd" id="cam"]
 
 [node name="Backdrop" type="Node2D" unique_id=255603808]
@@ -83,12 +82,9 @@ energy = 1.4
 texture = ExtResource("11_ob231")
 height = 50.0
 
-[node name="Ball" type="AnimatedSprite2D" parent="." unique_id=1450285924]
+[node name="Ball" parent="." unique_id=366266768 instance=ExtResource("13_ob231")]
 unique_name_in_owner = true
-material = ExtResource("12_uqdbr")
 position = Vector2(480, 290)
-sprite_frames = ExtResource("13_axnan")
-animation = &"dir00"
 
 [node name="Light" type="PointLight2D" parent="Ball" unique_id=641365902]
 color = Color(0.972549, 0.64705884, 0.22745098, 1)

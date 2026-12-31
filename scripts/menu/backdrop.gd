@@ -50,7 +50,7 @@ func throw_ball(to: Vector2, seconds: float) -> void:
 	Audio.play(hit_cue)
 	var from: Vector2 = %CartRed.position + Vector2(30, 0)
 	%Ball.position = from
-	_turn_ball(to - from)
+	%Ball.restart()
 	var tween := create_tween()
 	tween.tween_property(%Ball, "position", to, seconds)
 	await tween.finished
@@ -68,6 +68,7 @@ func add_effect(effect: StringName, at: Vector2) -> void:
 
 func _serve(side: float) -> void:
 	%Ball.position = MIDDLE
+	%Ball.restart()
 	_ball_velocity = Vector2(side * ball_speed, randf_range(-120, 120))
 
 
@@ -86,17 +87,12 @@ func _move_ball(delta: float) -> void:
 			and ball.position.y > %Train.position.y and ball.position.y < %Train.position.y + train_length:
 		_ball_velocity.x *= -1
 		_hit()
-	_turn_ball(_ball_velocity)
 
 
 func _hit() -> void:
 	add_effect(&"impact", %Ball.position)
 	if not quiet:
 		Audio.play(hit_cue)
-
-
-func _turn_ball(direction: Vector2) -> void:
-	%Ball.play(Ball.animation_toward(direction))
 
 
 func _move_cart(cart: AnimatedSprite2D, side: float, delta: float) -> void:

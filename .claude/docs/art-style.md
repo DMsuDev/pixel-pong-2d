@@ -76,7 +76,8 @@ Los mapas se pintan en el editor con tiles. Ningún mapa es una imagen fija.
 - Los barriles, las antorchas, los estandartes y demás objetos son sprites sueltos, con fondo transparente.
 - Cada objeto tiene una hoja: una fila por animación y todos los fotogramas del mismo tamaño.
 - El agua y la lava tienen 6 fotogramas. El bloque de 47 casos se repite de lado, una vez por fotograma.
-- La pelota está dibujada en 32 direcciones, con 4 fotogramas cada una, para no rotarla en el motor.
+- La pelota no tiene hoja: un shader dibuja su fuego en píxeles enteros y con los colores de Fuego. La cola sigue el camino real de la pelota, se dobla en los rebotes y crece con la velocidad.
+- Las chispas de las ruedas son píxeles sueltos de 2x2 en `#fcd868`, cortas y lejos de la pelota.
 - Cada hoja lleva al lado su mapa de normales, con la misma distribución. El fuego, el humo y los destellos no lo necesitan.
 
 ## Tamaños
@@ -86,7 +87,7 @@ La pantalla mide 960x540 y nada se escala ni se rota fuera de la rejilla de píx
 - Tile: 20x20. Un mapa que llena la pantalla mide 48x27 tiles.
 - Vagoneta: 96x84, con sitio para el parry y los restos.
 - Locomotora: 58x128. Vagones: 56x100. Vagón cañón: 112x100.
-- Pelota: 80x80, con la estela incluida. Bala de cañón: 16x16.
+- Pelota: cabeza de unos 24 px, con un núcleo claro de 12 px. La cola llega a unos 90 px a velocidad máxima. Bala de cañón: 16x16.
 - Power-ups: 24x28, con su sombra. Barriles y cajas: unos 20x22.
 - Explosión y parry: 80x80. Impacto: 56x56. Fogonazo y recogida: 48x48. Diana: 40x36.
 - Humo: 32x40. Llama de antorcha: 16x24.

@@ -4,7 +4,7 @@
 ## input (actions and key changes), audio (sounds and music),
 ## signs (hanging signs), menus (menu, settings and pause),
 ## mouse (areas that the mouse can press), match (ball, carts, parry and goals),
-## ai (whole matches between two AIs).
+## ai (whole matches between two AIs), flame (tail of the ball).
 ## No name runs them all.
 extends SceneTree
 
@@ -18,6 +18,7 @@ const SUITES: Dictionary[String, String] = {
 	"mouse": "res://tests/test_mouse.gd",
 	"match": "res://tests/test_match.gd",
 	"ai": "res://tests/test_ai.gd",
+	"flame": "res://tests/test_flame.gd",
 }
 
 

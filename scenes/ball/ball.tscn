@@ -1,8 +1,7 @@
 [gd_scene format=3 uid="uid://k6b1fova5xfb"]
 
 [ext_resource type="Script" uid="uid://pebeaq7cla2c" path="res://scripts/ball/ball.gd" id="1_xotqv"]
-[ext_resource type="Material" path="res://assets/effects/glow.tres" id="2_jbgth"]
-[ext_resource type="SpriteFrames" path="res://assets/ball/ball.tres" id="3_yjhvv"]
+[ext_resource type="PackedScene" uid="uid://dcjwi4aw5lyik" path="res://scenes/ball/flame.tscn" id="2_stoaj"]
 [ext_resource type="Texture2D" uid="uid://cvxeo1pxqvgby" path="res://assets/arena/lights/light_bands.png" id="4_a81tc"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_r8c1m"]
@@ -14,11 +13,8 @@ collision_layer = 16
 motion_mode = 1
 script = ExtResource("1_xotqv")
 
-[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=1274223751]
+[node name="Flame" parent="." unique_id=366266768 instance=ExtResource("2_stoaj")]
 unique_name_in_owner = true
-material = ExtResource("2_jbgth")
-sprite_frames = ExtResource("3_yjhvv")
-animation = &"dir00"
 
 [node name="Light" type="PointLight2D" parent="." unique_id=1974444551]
 color = Color(0.972549, 0.64705884, 0.22745098, 1)
