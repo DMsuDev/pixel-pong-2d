@@ -3,12 +3,13 @@
 [ext_resource type="Script" uid="uid://byv3wiy8wruu2" path="res://scripts/obstacles/crystal.gd" id="1_4xw4r"]
 [ext_resource type="Resource" path="res://assets/audio/cues/crystal.tres" id="2_n6f2l"]
 [ext_resource type="Material" path="res://assets/effects/glow.tres" id="3_4uyim"]
-[ext_resource type="SpriteFrames" path="res://assets/arena/props/crystal_violet.tres" id="3_4xw4r"]
+[ext_resource type="SpriteFrames" uid="uid://cv3177uc3i4os" path="res://assets/arena/props/crystal_violet.tres" id="3_4xw4r"]
 [ext_resource type="Texture2D" uid="uid://cvxeo1pxqvgby" path="res://assets/arena/lights/light_bands.png" id="4_ani4g"]
-[ext_resource type="SpriteFrames" path="res://assets/arena/props/crystal_violet_b.tres" id="4_y630e"]
+[ext_resource type="SpriteFrames" uid="uid://pbcm7husetnw" path="res://assets/arena/props/crystal_violet_b.tres" id="4_y630e"]
 [ext_resource type="Texture2D" uid="uid://cbvap8ryhtit6" path="res://assets/arena/props/crystal_bed_violet.png" id="5_7ch6i"]
 [ext_resource type="Script" uid="uid://dxod0pbvh6t3a" path="res://scripts/arena/living_light.gd" id="5_n6f2l"]
 [ext_resource type="Texture2D" uid="uid://c0je81tl34ksp" path="res://assets/arena/props/crystal_bed_violet_n.png" id="6_ytt3x"]
+[ext_resource type="OccluderPolygon2D" path="res://assets/obstacles/blocker_crystal.tres" id="10_7ch6i"]
 
 [sub_resource type="CanvasTexture" id="CanvasTexture_18j8c"]
 diffuse_texture = ExtResource("5_7ch6i")
@@ -65,3 +66,6 @@ pulse_time = 3.7
 
 [node name="Shape" type="CollisionShape2D" parent="." unique_id=484311670]
 shape = SubResource("CircleShape2D_4uyim")
+
+[node name="Blocker" type="LightOccluder2D" parent="." unique_id=1150791974]
+occluder = ExtResource("10_7ch6i")

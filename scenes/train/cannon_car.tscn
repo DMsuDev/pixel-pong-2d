@@ -1,8 +1,9 @@
 [gd_scene format=3 uid="uid://fh53cs7aup6k"]
 
 [ext_resource type="Script" uid="uid://bof0euma848d0" path="res://scripts/train/cannon_car.gd" id="1_8fej8"]
-[ext_resource type="SpriteFrames" uid="uid://tq7stxi1kthe" path="res://assets/train/train_cannon.tres" id="2_0obpo"]
+[ext_resource type="SpriteFrames" uid="uid://dktnsy04v0ty7" path="res://assets/train/train_cannon.tres" id="2_0obpo"]
 [ext_resource type="PackedScene" uid="uid://dpexe8xxy1pc0" path="res://scenes/cannon/cannon.tscn" id="3_0jr7q"]
+[ext_resource type="OccluderPolygon2D" path="res://assets/train/blocker_car.tres" id="4_0obpo"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2jylk"]
 size = Vector2(50, 102)
@@ -30,3 +31,6 @@ rest_angle = 3.14159
 unique_name_in_owner = true
 position = Vector2(0, 9)
 target_side = 1
+
+[node name="Blocker" type="LightOccluder2D" parent="." unique_id=1386329918]
+occluder = ExtResource("4_0obpo")

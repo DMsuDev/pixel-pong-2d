@@ -2,7 +2,8 @@
 
 [ext_resource type="Script" uid="uid://bay5hgc725k4v" path="res://scripts/train/tnt_car.gd" id="1_54xk0"]
 [ext_resource type="Resource" path="res://assets/audio/cues/fuse.tres" id="2_l1juv"]
-[ext_resource type="SpriteFrames" uid="uid://blfmh38tqox61" path="res://assets/train/train_tnt.tres" id="3_s5e45"]
+[ext_resource type="SpriteFrames" uid="uid://dw06smfbkps7n" path="res://assets/train/train_tnt.tres" id="3_s5e45"]
+[ext_resource type="OccluderPolygon2D" path="res://assets/train/blocker_car.tres" id="4_l1juv"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2jylk"]
 size = Vector2(50, 102)
@@ -21,3 +22,6 @@ animation = &"idle"
 
 [node name="Shape" type="CollisionShape2D" parent="." unique_id=1838231700]
 shape = SubResource("RectangleShape2D_2jylk")
+
+[node name="Blocker" type="LightOccluder2D" parent="." unique_id=1580598414]
+occluder = ExtResource("4_l1juv")

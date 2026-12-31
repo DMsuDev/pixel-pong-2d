@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://nywuntcq3pnx" path="res://assets/cannon/tower.png" id="2_cgs65"]
 [ext_resource type="Texture2D" uid="uid://by1x3akru1k53" path="res://assets/cannon/tower_n.png" id="3_aysfx"]
 [ext_resource type="PackedScene" uid="uid://dpexe8xxy1pc0" path="res://scenes/cannon/cannon.tscn" id="4_o8sis"]
+[ext_resource type="OccluderPolygon2D" path="res://assets/cannon/blocker_tower.tres" id="5_cgs65"]
 
 [sub_resource type="CanvasTexture" id="CanvasTexture_pswhm"]
 diffuse_texture = ExtResource("2_cgs65")
@@ -20,3 +21,6 @@ texture = SubResource("CanvasTexture_pswhm")
 [node name="Cannon" parent="." unique_id=905447072 instance=ExtResource("4_o8sis")]
 unique_name_in_owner = true
 rest_angle = 1.5708
+
+[node name="Blocker" type="LightOccluder2D" parent="." unique_id=1280724221]
+occluder = ExtResource("5_cgs65")

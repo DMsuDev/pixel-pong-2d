@@ -1,0 +1,5 @@
+[gd_resource type="OccluderPolygon2D" format=3]
+
+[resource]
+cull_mode = 2
+polygon = PackedVector2Array(20, 9, 36, 9, 39, 12, 39, 16, 36, 19, 20, 19, 17, 16, 17, 12)

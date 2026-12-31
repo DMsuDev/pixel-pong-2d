@@ -79,6 +79,7 @@ func _test_break() -> void:
 	await _shoot()
 	await _until(func() -> bool: return _red.is_broken, 400)
 	_expect(_red.is_broken, true, "break: a hit breaks the cart")
+	_expect(_red.get_node("%Blocker").visible, false, "break: a wreck throws no shadow")
 	await _ticks(2)
 	_launch(Vector2(200, _red.position.y), Vector2(-400, 0))
 	await _until(func() -> bool: return _game.score[1] == 1, 200)
