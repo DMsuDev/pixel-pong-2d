@@ -15,10 +15,10 @@ const TRAIN := 4
 
 @export_group("Speed")
 @export_custom(PROPERTY_HINT_NONE, "suffix:px/s") var start_speed := 380.0
-@export_custom(PROPERTY_HINT_NONE, "suffix:px/s") var max_speed := 800.0
+@export_custom(PROPERTY_HINT_NONE, "suffix:px/s") var max_speed := 680.0
 ## Part of its speed that the ball gains with each cart.
 @export_range(0.0, 1.0, 0.01) var hit_gain := 0.05
-@export_range(0.0, 1.0, 0.01) var parry_gain := 0.25
+@export_range(0.0, 1.0, 0.01) var parry_gain := 0.12
 
 @export_group("Angle")
 ## Angle from the end of a cart. The middle sends the ball straight.

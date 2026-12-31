@@ -20,7 +20,7 @@ Los valores con asterisco (*) son puntos de partida que hay que ajustar jugando.
 
 ## Pelota
 
-- Sale a 380 px/s*, gana un 5 % en cada golpe de vagoneta* y llega como máximo a 800 px/s*.
+- Sale a 380 px/s*, gana un 5 % en cada golpe de vagoneta* y llega como máximo a 680 px/s*.
 - El ángulo depende del punto de la vagoneta que toca: el centro la devuelve recta y los extremos la abren hasta 55 grados*.
 - Con cada gol vuelve a la velocidad inicial.
 - Nada la deja a más de 65 grados*, para que no se quede rebotando arriba y abajo.
@@ -38,7 +38,7 @@ Los valores con asterisco (*) son puntos de partida que hay que ajustar jugando.
 - Un botón hace que la vagoneta contraataque. La roja usa el escudo y la azul los pinchos, con el mismo efecto.
 - La ventana de acierto dura 0,15 segundos*. Si se falla, hay que esperar 0,6 segundos* para volver a intentarlo.
 - Contra un ataque: si se acierta, el ataque vuelve hacia el rival. Si se falla, la vagoneta se rompe.
-- Contra la pelota: si se acierta, sale un 25 % más rápida*, sin pasar del máximo. Si se falla, rebota como siempre.
+- Contra la pelota: si se acierta, sale un 12 % más rápida*, sin pasar del máximo. Si se falla, rebota como siempre.
 
 ## Tren
 
