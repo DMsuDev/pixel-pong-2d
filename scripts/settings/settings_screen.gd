@@ -4,7 +4,7 @@ extends HangingRig
 
 signal closed
 
-const RISKY: Array[StringName] = [&"window_mode", &"window_scale"]
+const RISKY: Array[StringName] = [&"window_mode", &"window_height"]
 
 @export var move_cue: SoundCue
 @export var back_cue: SoundCue
@@ -119,21 +119,23 @@ func _refresh() -> void:
 		row.show_value(Settings.current.get(row.property))
 	for key in _keys:
 		key.show_key()
-	%WindowSize.set_available(Settings.current.window_mode == GameSettings.WindowMode.WINDOWED)
+	var is_windowed := Settings.current.window_mode == GameSettings.WindowMode.WINDOWED
+	%WindowSize.set_available(is_windowed)
+	%Scaling.set_available(not is_windowed)
 
 
 ## Only the sizes that fit on this screen.
 func _list_window_sizes() -> void:
 	var names := PackedStringArray()
-	var scales: Array = []
-	var base := Vector2i(get_viewport_rect().size)
-	var largest: int = Settings.largest_scale()
-	for i in range(1, largest + 1):
-		names.append("%d x %d" % [base.x * i, base.y * i])
-		scales.append(i)
-	%WindowSize.set_options(names, scales)
+	var heights: Array = []
+	var largest: int = Settings.largest_height()
+	for height in GameSettings.WINDOW_HEIGHTS:
+		if height <= largest:
+			names.append("%d x %d" % [height * 16 / 9, height])
+			heights.append(height)
+	%WindowSize.set_options(names, heights)
 	# The saved size may come from a larger screen.
-	Settings.current.window_scale = mini(Settings.current.window_scale, largest)
+	Settings.current.window_height = mini(Settings.current.window_height, largest)
 
 
 func _on_changed(value: Variant, row: SettingRow) -> void:

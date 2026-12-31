@@ -13,7 +13,7 @@ func run(root: Node) -> Array[String]:
 	_test_damaged_file()
 	_test_bad_values()
 	_delete_file()
-	_test_fitting_scale()
+	_test_fitting_height()
 	_test_apply(root)
 	_delete_file()
 	return _errors
@@ -21,12 +21,12 @@ func run(root: Node) -> Array[String]:
 
 func _test_round_trip() -> void:
 	var saved := GameSettings.new()
-	saved.window_scale = 3
+	saved.window_height = 720
 	saved.music_volume = 0.25
 	saved.key_bindings = {&"p1_up": KEY_I}
 	_expect(saved.save_to(PATH), OK, "save result")
 	var loaded := _load()
-	_expect(loaded.window_scale, 3, "saved window scale")
+	_expect(loaded.window_height, 720, "saved window size")
 	_expect(loaded.music_volume, 0.25, "saved music volume")
 	_expect(loaded.key_bindings, saved.key_bindings, "saved keys")
 
@@ -37,15 +37,15 @@ func _test_missing_file() -> void:
 
 
 func _test_damaged_file() -> void:
-	_write("[display\nwindow_scale=")
+	_write("[display\nwindow_height=")
 	_expect_defaults(_load(), "damaged file")
 
 
 func _test_bad_values() -> void:
-	_write('[display]\nwindow_scale=99\nmax_fps=7\nvsync=false\n[audio]\nmusic_volume="loud"\nsfx_volume=nan\n'
+	_write('[display]\nwindow_height=99\nmax_fps=7\nvsync=false\n[audio]\nmusic_volume="loud"\nsfx_volume=nan\n'
 		+ '[controls]\np1_up="W"\np1_down=73\n')
 	var loaded := _load()
-	_expect(loaded.window_scale, 2, "window scale out of range")
+	_expect(loaded.window_height, 1080, "unknown window size")
 	_expect(loaded.max_fps, 0, "unknown frame limit")
 	_expect(loaded.music_volume, 0.7, "volume of the wrong type")
 	_expect(loaded.sfx_volume, 1.0, "volume that is not a number")
@@ -53,11 +53,12 @@ func _test_bad_values() -> void:
 	_expect(loaded.key_bindings, {&"p1_down": KEY_I} as Dictionary[StringName, int], "good key next to a bad one")
 
 
-func _test_fitting_scale() -> void:
+func _test_fitting_height() -> void:
 	var manager: GDScript = load("res://scripts/settings/settings_manager.gd")
-	_expect(manager.fitting_scale(4, Vector2i(1920, 1040)), 1, "window on a 1080p screen")
-	_expect(manager.fitting_scale(2, Vector2i(2560, 1400)), 2, "window on a 1440p screen")
-	_expect(manager.fitting_scale(3, Vector2i(800, 600)), 1, "window on a tiny screen")
+	_expect(manager.fitting_height(2160, Vector2i(1920, 1000)), 900, "window on a 1080p screen")
+	_expect(manager.fitting_height(1080, Vector2i(2560, 1400)), 1080, "window on a 1440p screen")
+	_expect(manager.fitting_height(1080, Vector2i(1366, 690)), 540, "the title bar has to fit too")
+	_expect(manager.fitting_height(720, Vector2i(800, 600)), 540, "window on a tiny screen")
 
 
 func _test_apply(root: Node) -> void:
@@ -92,6 +93,9 @@ func _test_apply(root: Node) -> void:
 	_expect(changes[0], 1, "changed signal")
 	settings.master_volume = 0.5
 	settings.scaling = GameSettings.Scaling.PIXEL_PERFECT
+	manager.apply()
+	_expect(window.content_scale_stretch, Window.CONTENT_SCALE_STRETCH_FRACTIONAL, "a window is always filled")
+	settings.window_mode = GameSettings.WindowMode.BORDERLESS
 	manager.apply()
 	_expect(AudioServer.is_bus_mute(0), false, "raising the volume unmutes the bus")
 	_expect(is_equal_approx(AudioServer.get_bus_volume_linear(0), 0.5), true, "half volume")

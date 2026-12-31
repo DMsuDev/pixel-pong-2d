@@ -14,6 +14,9 @@ const WINDOW_MODES: Dictionary[GameSettings.WindowMode, Window.Mode] = {
 
 var current: GameSettings
 
+var _applied_mode := -1
+var _applied_height := 0
+
 
 func _ready() -> void:
 	current = _copy_defaults()
@@ -42,20 +45,23 @@ func save() -> Error:
 
 func reset() -> void:
 	current = _copy_defaults()
+	_applied_height = 0
 	apply()
 	save()
 
 
-## Largest multiple of the viewport, up to the wanted one, that fits in the usable screen.
-static func fitting_scale(wanted: int, usable: Vector2i) -> int:
-	var fits := usable / _viewport_size()
-	return maxi(1, mini(wanted, mini(fits.x, fits.y)))
+## Largest window, up to the wanted one, that fits in the free part of the screen.
+static func fitting_height(wanted: int, free: Vector2i) -> int:
+	var best := GameSettings.WINDOW_HEIGHTS[0]
+	for height in GameSettings.WINDOW_HEIGHTS:
+		if height <= wanted and height <= free.y and _window_size(height).x <= free.x:
+			best = height
+	return best
 
 
 ## Largest window size that fits on the screen where the game is.
-func largest_scale() -> int:
-	var screen := get_tree().root.current_screen
-	return fitting_scale(GameSettings.MAX_WINDOW_SCALE, DisplayServer.screen_get_usable_rect(screen).size)
+func largest_height() -> int:
+	return fitting_height(GameSettings.WINDOW_HEIGHTS[-1], _free_rect().size)
 
 
 ## Pixel perfect cannot go below the size of the viewport: it would cut the picture.
@@ -64,6 +70,10 @@ static func stretch_for(scaling: GameSettings.Scaling, window_size: Vector2i) ->
 	if scaling == GameSettings.Scaling.FILL or window_size.x < base.x or window_size.y < base.y:
 		return Window.CONTENT_SCALE_STRETCH_FRACTIONAL
 	return Window.CONTENT_SCALE_STRETCH_INTEGER
+
+
+static func _window_size(height: int) -> Vector2i:
+	return Vector2i(height * _viewport_size().x / _viewport_size().y, height)
 
 
 static func _viewport_size() -> Vector2i:
@@ -76,6 +86,14 @@ func _copy_defaults() -> GameSettings:
 	return defaults.duplicate(true)
 
 
+## Part of the screen without the taskbar and the title bar of the window.
+func _free_rect() -> Rect2i:
+	var window := get_tree().root
+	var free := DisplayServer.screen_get_usable_rect(window.current_screen)
+	var title_bar := window.get_size_with_decorations().y - window.size.y
+	return free.grow_side(SIDE_TOP, -title_bar)
+
+
 func _apply_window() -> void:
 	var window := get_tree().root
 	_fit_picture()
@@ -84,21 +102,26 @@ func _apply_window() -> void:
 		return
 	DisplayServer.window_set_vsync_mode(
 		DisplayServer.VSYNC_ENABLED if current.vsync else DisplayServer.VSYNC_DISABLED)
+	# Changing a volume must not touch a window that the player has moved or stretched.
+	if current.window_mode == _applied_mode and current.window_height == _applied_height:
+		return
+	_applied_mode = current.window_mode
+	_applied_height = current.window_height
 	var mode := WINDOW_MODES[current.window_mode]
 	if window.mode != mode:
 		window.mode = mode
 	if mode == Window.MODE_WINDOWED:
-		var usable := DisplayServer.screen_get_usable_rect(window.current_screen)
-		var size := _viewport_size() * fitting_scale(current.window_scale, usable.size)
-		# Changing a volume must not move a window the player has placed.
-		if window.size != size:
-			window.size = size
-			window.position = usable.position + (usable.size - size) / 2
+		var free := _free_rect()
+		var size := _window_size(fitting_height(current.window_height, free.size))
+		window.size = size
+		window.position = free.position + (free.size - size) / 2
 
 
 func _fit_picture() -> void:
 	var window := get_tree().root
-	var stretch := stretch_for(current.scaling, window.size)
+	var is_windowed := current.window_mode == GameSettings.WindowMode.WINDOWED
+	var scaling := GameSettings.Scaling.FILL if is_windowed else current.scaling
+	var stretch := stretch_for(scaling, window.size)
 	if window.content_scale_stretch != stretch:
 		window.content_scale_stretch = stretch
 
