@@ -3,9 +3,10 @@
 [ext_resource type="Theme" uid="uid://g47ogfvo3row" path="res://assets/ui/tavern_theme.tres" id="1_d61kx"]
 [ext_resource type="Script" uid="uid://dt8wt12pv85ah" path="res://scripts/settings/key_row.gd" id="2_g52uv"]
 [ext_resource type="Script" uid="uid://cxd4xh48r3qhv" path="res://scripts/settings/key_button.gd" id="3_d8xms"]
+[ext_resource type="Texture2D" uid="uid://dconv7tfk7x0" path="res://assets/hint/hint_icons.png" id="4_g52uv"]
 
 [node name="KeyRow" type="PanelContainer" unique_id=151563167]
-custom_minimum_size = Vector2(624, 38)
+custom_minimum_size = Vector2(624, 34)
 theme = ExtResource("1_d61kx")
 script = ExtResource("2_g52uv")
 
@@ -29,6 +30,18 @@ mouse_default_cursor_shape = 2
 theme_type_variation = &"KeyButton"
 script = ExtResource("3_d8xms")
 
+[node name="Icon" type="Sprite2D" parent="Line/FirstPlace/First" unique_id=114036712]
+position = Vector2(17, 13)
+texture = ExtResource("4_g52uv")
+hframes = 15
+vframes = 2
+
+[node name="Stick" type="Sprite2D" parent="Line/FirstPlace/First" unique_id=2025618750]
+position = Vector2(-18, 13)
+texture = ExtResource("4_g52uv")
+hframes = 15
+vframes = 2
+
 [node name="SecondPlace" type="CenterContainer" parent="Line" unique_id=98029501]
 unique_name_in_owner = true
 layout_mode = 2
@@ -41,3 +54,15 @@ layout_mode = 2
 mouse_default_cursor_shape = 2
 theme_type_variation = &"KeyButton"
 script = ExtResource("3_d8xms")
+
+[node name="Icon" type="Sprite2D" parent="Line/SecondPlace/Second" unique_id=516256475]
+position = Vector2(17, 13)
+texture = ExtResource("4_g52uv")
+hframes = 15
+vframes = 2
+
+[node name="Stick" type="Sprite2D" parent="Line/SecondPlace/Second" unique_id=342537605]
+position = Vector2(-18, 13)
+texture = ExtResource("4_g52uv")
+hframes = 15
+vframes = 2

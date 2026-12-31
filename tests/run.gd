@@ -1,7 +1,7 @@
 ## Runs the headless test suites.
 ## Usage: godot --headless --path . --script tests/run.gd -- <name>
 ## Names: tiles (terrains, liquid animation and painted cells), settings (saved values),
-## input (actions and key changes), audio (sounds and music),
+## input (actions and key changes), controls (device in use and gamepad buttons), audio (sounds and music),
 ## signs (hanging signs), menus (menu, settings and pause),
 ## mouse (areas that the mouse can press), match (ball, carts, parry and goals),
 ## ai (whole matches between two AIs), ai_maps (the same in the other maps), flame (tail of the ball),
@@ -19,6 +19,7 @@ const SUITES: Dictionary[String, String] = {
 	"tiles": "res://tests/test_tiles.gd",
 	"settings": "res://tests/test_settings.gd",
 	"input": "res://tests/test_input.gd",
+	"controls": "res://tests/test_controls.gd",
 	"audio": "res://tests/test_audio.gd",
 	"signs": "res://tests/test_signs.gd",
 	"menus": "res://tests/test_menus.gd",

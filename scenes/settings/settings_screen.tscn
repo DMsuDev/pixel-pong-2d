@@ -210,6 +210,14 @@ values = [false, true]
 property = &"always_show_controls"
 title = "Show controls"
 
+[node name="SingleGamepad" parent="Board/Content/Pages/Controls" unique_id=325144709 instance=ExtResource("6_48r4j")]
+unique_name_in_owner = true
+layout_mode = 2
+names = PackedStringArray("Player 1", "Player 2")
+values = [0, 1]
+property = &"gamepad_player"
+title = "Single gamepad"
+
 [node name="Reset" type="Button" parent="Board/Content" unique_id=1950866158]
 unique_name_in_owner = true
 layout_mode = 0

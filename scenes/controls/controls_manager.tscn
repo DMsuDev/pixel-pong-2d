@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bpla18qcqxkk6"]
+
+[ext_resource type="Script" uid="uid://c4nrt2f3ri0dc" path="res://scripts/controls/controls_manager.gd" id="1_l4kuc"]
+
+[node name="ControlsManager" type="Node" unique_id=1191670347]
+script = ExtResource("1_l4kuc")
