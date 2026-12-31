@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dbax0yido41ti"
-path="res://.godot/imported/shield_wall.png-0c52964aec773f5430427848579f8585.ctex"
+uid="uid://bco7kwahdfs04"
+path="res://.godot/imported/shield_red.png-940e70ff0e5aadcbd1a18a601e5b89ca.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/power_ups/shield_wall.png"
-dest_files=["res://.godot/imported/shield_wall.png-0c52964aec773f5430427848579f8585.ctex"]
+source_file="res://assets/power_ups/shield_red.png"
+dest_files=["res://.godot/imported/shield_red.png-940e70ff0e5aadcbd1a18a601e5b89ca.ctex"]
 
 [params]
 

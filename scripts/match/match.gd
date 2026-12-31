@@ -5,6 +5,7 @@ extends Node2D
 enum State { SERVING, PLAYING, OVER }
 
 @export var effect_scene: PackedScene
+@export var goal_blast: PackedScene
 ## Easy, normal and hard, in that order.
 @export var ai_levels: Array[AiLevel] = []
 ## In the same order as in the menu.
@@ -83,6 +84,14 @@ func add_effect(effect: StringName, at: Vector2) -> void:
 	sprite.start(effect)
 
 
+## The explosion opens toward the court.
+func _blow_up(at: Vector2, way: int) -> void:
+	var blast: Blast = goal_blast.instantiate()
+	blast.position = at.round()
+	%Effects.add_child(blast)
+	blast.start(Vector2(way, 0.0))
+
+
 ## New balls come out of one that is in play, until the next serve.
 func add_balls() -> void:
 	var active := active_balls()
@@ -130,6 +139,7 @@ func _load_map() -> void:
 	for team: Team in [%RedTeam, %BlueTeam]:
 		team.always_mirror = map.rails == Arena.Rails.TWO
 	_has_mirror_rails = map.rails == Arena.Rails.TWO
+	%Signals.join(map.get_node("%Props"))
 	map.start_clock()
 
 
@@ -154,14 +164,14 @@ func _on_goal_entered(body: Node2D, side: int) -> void:
 	if ball == null or not ball.is_physics_processing() or state != State.PLAYING:
 		return
 	var defender: Team = %RedTeam if side < 0 else %BlueTeam
-	if defender.use_shield():
+	if defender.use_shield(ball.position.y):
 		ball.deflect(ball.velocity * Vector2(-1.0, 1.0))
 		add_effect(&"parry", ball.position)
 		Audio.play(shield_cue)
 		return
 	var scorer := 0 if side == 1 else 1
 	score[scorer] += 1
-	add_effect(&"explosion", ball.position)
+	_blow_up(ball.position, -side)
 	%Camera.shake(goal_shake)
 	Audio.play(goal_cue)
 	_show_score()

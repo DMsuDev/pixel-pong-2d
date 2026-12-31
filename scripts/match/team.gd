@@ -10,7 +10,7 @@ signal mirror_lost(at: Vector2)
 @export var cart: Cart
 ## Cart of the inner rail. It moves opposite to the other one.
 @export var mirror_cart: Cart
-@export var shield_wall: Node2D
+@export var shield_wall: ShieldWall
 
 @export_group("Power-ups")
 @export_custom(PROPERTY_HINT_NONE, "suffix:s") var power_time := 6.0
@@ -84,9 +84,10 @@ func power_left(kind: StringName) -> float:
 
 
 ## Spends the shield, if there is one, to stop a goal or an attack.
-func use_shield() -> bool:
+func use_shield(at: float) -> bool:
 	if not has_power(&"shield"):
 		return false
+	shield_wall.shatter(at)
 	_end(&"shield")
 	return true
 
@@ -105,7 +106,10 @@ func _update() -> void:
 		one.speed_scale = scale_now
 		one.is_big = has_power(&"grow")
 		one.is_frozen = has_power(&"freeze")
-	shield_wall.visible = has_power(&"shield")
+	if has_power(&"shield"):
+		shield_wall.rise()
+	else:
+		shield_wall.sink()
 	_update_mirror()
 
 

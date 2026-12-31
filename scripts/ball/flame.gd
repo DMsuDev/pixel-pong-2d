@@ -15,6 +15,10 @@ const POINTS := 16
 ## Room left for the width of the fire inside that square.
 @export_custom(PROPERTY_HINT_NONE, "suffix:px") var margin := 18.0
 
+@export_group("Birth")
+## Time that the sparks need to come together and make a new ball.
+@export_custom(PROPERTY_HINT_NONE, "suffix:s") var birth_time := 0.55
+
 @export_group("Ember")
 ## Time that the tail needs to reach its whole length after the ball starts.
 @export_custom(PROPERTY_HINT_NONE, "suffix:s") var ignite_time := 0.35
@@ -23,6 +27,8 @@ const POINTS := 16
 
 ## From 0, an ember without fire, to 1, the whole tail.
 var fire := 1.0
+## From 0, only sparks far away, to 1, a whole ball.
+var born := 1.0
 
 ## Where a waiting ball will go. Its hottest spot is on that side.
 var _aim := Vector2.ZERO
@@ -48,6 +54,7 @@ func _process(delta: float) -> void:
 	while _ages.size() > 2 and _ages[-2] >= tail_time:
 		_ages.remove_at(_ages.size() - 1)
 		_places.remove_at(_places.size() - 1)
+	born = minf(born + delta / birth_time, 1.0)
 	_breath = fposmod(_breath + delta * breath_rate, 1.0)
 	_drift += _places[0].direction_to(trail()[-1]) * flame_speed * delta
 	_send()
@@ -69,6 +76,7 @@ func rest(aim: Vector2) -> void:
 	if _burning != null:
 		_burning.kill()
 	fire = 0.0
+	born = 0.0
 	_aim = aim
 	_breath = 0.0
 	%Embers.emitting = false
@@ -77,6 +85,7 @@ func rest(aim: Vector2) -> void:
 
 ## The ball leaves and strikes its fire: sparks fly back and the tail grows.
 func ignite(way: Vector2) -> void:
+	born = 1.0
 	%Embers.emitting = true
 	%Sparks.direction = -way
 	%Sparks.restart()
@@ -109,4 +118,5 @@ func _send() -> void:
 	shader.set_shader_parameter("drift", _drift)
 	shader.set_shader_parameter("is_ember", is_zero_approx(fire))
 	shader.set_shader_parameter("aim", _aim)
+	shader.set_shader_parameter("born", born)
 	shader.set_shader_parameter("breath", 0.5 - 0.5 * cos(_breath * TAU))

@@ -1,6 +1,6 @@
 class_name TrainSignal
 extends AnimatedSprite2D
-## Semaphore next to the track. Its arm falls with the warning, and the lamp blinks until the train leaves.
+## Bell next to the track. It starts to swing with the warning, and its fire grows until the train leaves.
 
 @export var train: Train
 
@@ -23,6 +23,6 @@ func _rest() -> void:
 	play_backwards(&"fall")
 
 
-## The arm has just stopped, down or up.
+## The bell has just begun to ring, or to rest.
 func _settle() -> void:
 	play(&"warning" if %Light.visible else &"idle")

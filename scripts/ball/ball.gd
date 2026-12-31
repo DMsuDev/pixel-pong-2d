@@ -46,7 +46,7 @@ func _ready() -> void:
 
 
 func _process(_delta: float) -> void:
-	%Light.energy = lerpf(ember_energy, _fire_energy, %Flame.fire)
+	%Light.energy = lerpf(ember_energy, _fire_energy, %Flame.fire) * %Flame.born
 
 
 func _physics_process(delta: float) -> void:
@@ -64,7 +64,7 @@ func _physics_process(delta: float) -> void:
 		motion = velocity.normalized() * collision.get_remainder().length()
 
 
-## Leaves the ball still, as an ember that is hotter on the side it will go to: -1 is left, 1 is right.
+## Leaves a new ball still. Sparks come together and make an ember that is hotter on the side it will go to: -1 is left, 1 is right.
 func place(at: Vector2, side: float) -> void:
 	set_physics_process(false)
 	position = at

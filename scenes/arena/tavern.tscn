@@ -83,6 +83,7 @@ tile_set = ExtResource("2_sdu07")
 rendering_quadrant_size = 6
 
 [node name="Props" type="Node2D" parent="." unique_id=1358235707]
+unique_name_in_owner = true
 material = ExtResource("3_ccu53")
 script = ExtResource("4_ivhxa")
 ground = ExtResource("5_3tb7c")

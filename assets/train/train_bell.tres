@@ -1,0 +1,75 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/train/train_bell.png" id="1"]
+[ext_resource type="Texture2D" path="res://assets/train/train_bell_n.png" id="2"]
+
+[sub_resource type="CanvasTexture" id="Sheet"]
+diffuse_texture = ExtResource("1")
+normal_texture = ExtResource("2")
+
+[sub_resource type="AtlasTexture" id="Frame_0"]
+atlas = SubResource("Sheet")
+region = Rect2(0, 0, 44, 56)
+
+[sub_resource type="AtlasTexture" id="Frame_1"]
+atlas = SubResource("Sheet")
+region = Rect2(44, 0, 44, 56)
+
+[sub_resource type="AtlasTexture" id="Frame_2"]
+atlas = SubResource("Sheet")
+region = Rect2(88, 0, 44, 56)
+
+[sub_resource type="AtlasTexture" id="Frame_3"]
+atlas = SubResource("Sheet")
+region = Rect2(132, 0, 44, 56)
+
+[sub_resource type="AtlasTexture" id="Frame_4"]
+atlas = SubResource("Sheet")
+region = Rect2(176, 0, 44, 56)
+
+[sub_resource type="AtlasTexture" id="Frame_5"]
+atlas = SubResource("Sheet")
+region = Rect2(220, 0, 44, 56)
+
+[sub_resource type="AtlasTexture" id="Frame_6"]
+atlas = SubResource("Sheet")
+region = Rect2(264, 0, 44, 56)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Frame_0")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Frame_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame_2")
+}],
+"loop": 0,
+"name": &"fall",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Frame_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame_6")
+}],
+"loop": 1,
+"name": &"warning",
+"speed": 8.0
+}]

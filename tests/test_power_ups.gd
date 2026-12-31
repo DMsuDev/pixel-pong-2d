@@ -77,6 +77,8 @@ func _test_shield() -> void:
 	_expect(_ball.velocity.x > 0.0, true, "shield: the ball goes back")
 	_expect(_game.score, [0, 0] as Array[int], "shield: no goal")
 	_expect(_red.has_power(&"shield"), false, "shield: only works once")
+	await _ticks(150)
+	_expect(_red.shield_wall.visible, false, "shield: its pieces go away")
 	_launch(Vector2(200, 400), Vector2(-400, 0))
 	await _ticks(100)
 	_expect(_game.score, [0, 1] as Array[int], "shield: the next one is a goal")

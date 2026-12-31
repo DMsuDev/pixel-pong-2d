@@ -1,0 +1,47 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/match/shield_wall.gd" id="1"]
+[ext_resource type="SpriteFrames" path="res://assets/power_ups/shield_blue.tres" id="2"]
+
+[node name="ShieldWall" type="Node2D"]
+script = ExtResource("1")
+
+[node name="Shield1" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -140)
+sprite_frames = ExtResource("2")
+animation = &"idle"
+
+[node name="Shield2" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -100)
+sprite_frames = ExtResource("2")
+animation = &"idle"
+
+[node name="Shield3" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -60)
+sprite_frames = ExtResource("2")
+animation = &"idle"
+
+[node name="Shield4" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -20)
+sprite_frames = ExtResource("2")
+animation = &"idle"
+
+[node name="Shield5" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, 20)
+sprite_frames = ExtResource("2")
+animation = &"idle"
+
+[node name="Shield6" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, 60)
+sprite_frames = ExtResource("2")
+animation = &"idle"
+
+[node name="Shield7" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, 100)
+sprite_frames = ExtResource("2")
+animation = &"idle"
+
+[node name="Shield8" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, 140)
+sprite_frames = ExtResource("2")
+animation = &"idle"
