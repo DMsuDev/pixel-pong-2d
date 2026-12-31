@@ -99,8 +99,8 @@ Cada mapa cabe entero en la pantalla. Se elige uno o se juega al azar.
 | Castillo | Dos torres con cañón, además del tren. Cada una dispara al jugador del otro lado, cada 9 a 16 segundos* |
 | Caverna | 4 cristales* en los que la pelota rebota y sale un 10 % más rápida*. Están colocados igual para los dos jugadores |
 
-- Raíles espejo: cada jugador lleva otra vagoneta en un raíl interior, que se mueve en dirección contraria. Se activan en cada mapa desde el editor o con el power-up. Si una de las dos se rompe, la otra sigue jugando*.
-- Día y noche: un ciclo de 60 segundos* que solo cambia la luz. La partida empieza al amanecer.
+- Raíles espejo: cada jugador lleva otra vagoneta en un raíl interior, que se mueve en dirección contraria. Cada mapa tiene en el editor una lista, `Rails`, para elegir una vía (`One`) o dos (`Two`). El power-up añade la segunda durante la partida. Si una de las dos se rompe, la otra sigue jugando*.
+- Día y noche: un ciclo de 60 segundos* que solo cambia la luz. La partida empieza al amanecer. En la caverna siempre es de noche.
 
 ## Modos
 
