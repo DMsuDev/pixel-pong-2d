@@ -7,20 +7,22 @@ enum Scaling { PIXEL_PERFECT, FILL }
 
 const FILE_VERSION := 1
 const FPS_LIMITS: Array[int] = [0, 60, 120, 144, 240]
-const MAX_WINDOW_SCALE := 8
+## Windows of 16:9, like the game.
+const WINDOW_HEIGHTS: Array[int] = [540, 720, 900, 1080, 1440, 2160]
 const CONTROLS_SECTION := "controls"
 
 ## Where each value goes in the file.
 const SECTIONS: Dictionary[String, Array] = {
-	"display": ["window_mode", "window_scale", "scaling", "vsync", "max_fps"],
+	"display": ["window_mode", "window_height", "scaling", "vsync", "max_fps"],
 	"audio": ["master_volume", "music_volume", "sfx_volume", "ui_volume"],
 	"game": ["camera_shake", "always_show_controls", "p1_knows_controls", "p2_knows_controls"],
 }
 
 @export_group("Display")
 @export var window_mode := WindowMode.WINDOWED
-## Window size as a multiple of the 960x540 viewport.
-@export_range(1, MAX_WINDOW_SCALE) var window_scale: int = 2
+## Height of the window. The largest one that fits is used.
+@export_enum("960x540:540", "1280x720:720", "1600x900:900", "1920x1080:1080", "2560x1440:1440", "3840x2160:2160") var window_height: int = 1080
+## Only for the whole screen: a window is always filled.
 @export var scaling := Scaling.PIXEL_PERFECT
 @export var vsync := true
 ## Frames per second. 0 means no limit.
@@ -79,8 +81,8 @@ func _is_valid(property: String, value: Variant) -> bool:
 			return value is int and value in WindowMode.values()
 		"scaling":
 			return value is int and value in Scaling.values()
-		"window_scale":
-			return value is int and value >= 1 and value <= MAX_WINDOW_SCALE
+		"window_height":
+			return value is int and value in WINDOW_HEIGHTS
 		"max_fps":
 			return value is int and value in FPS_LIMITS
 		"vsync", "always_show_controls", "p1_knows_controls", "p2_knows_controls":

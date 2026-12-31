@@ -103,10 +103,11 @@ title = "Window mode"
 [node name="WindowSize" parent="Board/Content/Pages/Display" unique_id=1292358832 instance=ExtResource("6_48r4j")]
 unique_name_in_owner = true
 layout_mode = 2
-property = &"window_scale"
+property = &"window_height"
 title = "Window size"
 
 [node name="Scaling" parent="Board/Content/Pages/Display" unique_id=1336920220 instance=ExtResource("6_48r4j")]
+unique_name_in_owner = true
 layout_mode = 2
 names = PackedStringArray("Pixel perfect", "Fill screen")
 values = [0, 1]

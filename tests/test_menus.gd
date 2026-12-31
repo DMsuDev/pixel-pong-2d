@@ -141,6 +141,9 @@ func _test_settings() -> void:
 		_expect(page.is_ancestor_of(_root.gui_get_focus_owner()), true, "settings: page %d has the focus" % i)
 	for row: SettingRow in screen.get_node("%Pages").find_children("*", "SettingRow", true, false):
 		_expect(row.property in Settings.current, true, "settings: %s exists" % row.name)
+	var size_row: OptionRow = screen.get_node("%WindowSize")
+	_expect(size_row.values, GameSettings.WINDOW_HEIGHTS.filter(func(height: int) -> bool: return height <= Settings.largest_height()), "settings: every window size that fits")
+	_expect(screen.get_node("%Scaling").focus_mode, Control.FOCUS_NONE, "settings: a window is always filled")
 	screen.show_page(1)
 	var music: SliderRow = screen.get_node("%Pages").find_child("Music", true, false)
 	music.grab_focus()
@@ -186,21 +189,26 @@ func _test_keys() -> void:
 
 func _test_confirm() -> void:
 	var screen: SettingsScreen = await _add("res://scenes/settings/settings_screen.tscn")
-	screen.keep_time = 0.5
 	screen.open()
 	var row: OptionRow = screen.get_node("%Pages").find_child("WindowMode", true, false)
 	row.grab_focus()
 	_press("ui_right")
 	await _wait(0.1)
-	_expect(Settings.current.window_mode, GameSettings.WindowMode.BORDERLESS, "confirm: the mode changes at once")
+	_expect(Settings.current.window_mode, GameSettings.WindowMode.BORDERLESS, "window mode: it changes at once")
+	_expect(_root.gui_get_focus_owner(), row, "window mode: nothing is asked")
+	_expect(screen.get_node("%Scaling").modulate.a, 1.0, "window mode: the whole screen can choose its scaling")
+	Settings.current.camera_shake = 0.2
+	screen.get_node("%Reset").grab_focus()
+	screen.get_node("%Reset").pressed.emit()
+	await _wait(0.1)
 	_expect(_focus_owner(), "No", "confirm: the safe answer has the focus")
 	for i in 4:
 		_press("ui_down")
 	_expect(screen.get_node("%Confirm").is_ancestor_of(_root.gui_get_focus_owner()), true, "confirm: keeps the focus inside")
+	_press("ui_cancel")
 	await _wait(0.8)
-	_expect(Settings.current.window_mode, GameSettings.WindowMode.WINDOWED, "confirm: no answer goes back")
-	_expect(_root.gui_get_focus_owner(), row, "confirm: the focus returns to the row")
-	Settings.current.camera_shake = 0.2
+	_expect(Settings.current.camera_shake, 0.2, "confirm: no changes nothing")
+	_expect(_root.gui_get_focus_owner(), screen.get_node("%Reset"), "confirm: the focus returns")
 	screen.get_node("%Reset").pressed.emit()
 	await _wait(0.1)
 	_press("ui_up")

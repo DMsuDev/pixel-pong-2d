@@ -168,7 +168,8 @@ La primera vez que alguien juega, sus teclas aparecen alrededor de su vagoneta: 
 - Mientras el portón está cerrado no responde ninguna tecla. Al empezar a abrirse, sí.
 - La pausa detiene todo y su cartel responde al momento, sin esperar a la animación.
 - Los ajustes se guardan solos: modo y tamaño de ventana, V-Sync, límite de FPS, volúmenes, vibración de cámara y controles.
-- Si la pantalla no es múltiplo de 960x540, se puede elegir entre píxeles exactos con bordes negros o llenar la pantalla*.
+- En ventana se elige entre 960x540, 1280x720, 1600x900, 1920x1080, 2560x1440 y 3840x2160*, según lo que quepa en la pantalla. También se puede estirar a mano, y la imagen siempre la llena.
+- A pantalla completa, si la pantalla no es múltiplo de 960x540, se puede elegir entre píxeles exactos con bordes negros o llenar la pantalla*.
 - Todo el texto del juego está en inglés.
 
 ## Audio
