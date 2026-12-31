@@ -47,14 +47,14 @@ func _test_leaves() -> void:
 	var maps: MapList = load("res://assets/match/maps.tres")
 	_expect(maps.gates.size(), maps.scenes.size(), "leaves: a place for each map")
 	for map: int in [MatchSetup.RANDOM_MAP, 0, 1, 2, 3, 99]:
-		var expected := &"CastleLeaves" if map in [2, 3] else &"TavernLeaves"
+		var expected := &"CastleLeaves" if map in [1, 2, 3] else &"TavernLeaves"
 		Gate.next_leaves = maps.gate_of(map)
 		Gate.go_to(SCREEN, "", "", 3.0)
 		_expect(_leaves().name, expected, "leaves: map %d" % map)
 		Gate.next_leaves = null
 		_expect(_leaves().name, expected, "leaves: map %d, they do not change while it is shut" % map)
 		await _until_free()
-		var shut: Array[float] = [0.0, 454.0 if map in [2, 3] else 480.0]
+		var shut: Array[float] = [0.0, 454.0 if map in [1, 2, 3] else 480.0]
 		_leaves().part(0.0)
 		_expect([_leaves().get_node("%Red").position.x, _leaves().get_node("%Blue").position.x], shut, "leaves: map %d, shut place" % map)
 		for leaf: Sprite2D in [_leaves().get_node("%Red"), _leaves().get_node("%Blue")]:
