@@ -202,6 +202,13 @@ layout_mode = 2
 title = "Pause"
 first_action = &"pause"
 
+[node name="ShowControls" parent="Board/Content/Pages/Controls" unique_id=1667107344 instance=ExtResource("6_48r4j")]
+layout_mode = 2
+names = PackedStringArray("First time", "Every match")
+values = [false, true]
+property = &"always_show_controls"
+title = "Show controls"
+
 [node name="Reset" type="Button" parent="Board/Content" unique_id=1950866158]
 unique_name_in_owner = true
 layout_mode = 0

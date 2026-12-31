@@ -12,5 +12,5 @@
 [resource]
 script = ExtResource("6_script")
 scenes = Array[PackedScene]([ExtResource("1_tavern"), ExtResource("2_dungeon"), ExtResource("3_castle"), ExtResource("4_cavern")])
-gates = Array[PackedScene]([null, null, ExtResource("5_gate"), ExtResource("5_gate")])
+gates = Array[PackedScene]([null, ExtResource("5_gate"), ExtResource("5_gate"), ExtResource("5_gate")])
 music = Array[AudioStream]([ExtResource("7_tavern"), ExtResource("8_battle"), ExtResource("8_battle"), ExtResource("8_battle")])

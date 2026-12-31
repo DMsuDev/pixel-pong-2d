@@ -498,6 +498,11 @@ layout_mode = 2
 toggle_mode = true
 text = "Blue AI"
 
+[node name="Controls" type="Button" parent="Split/Panel/Rows/CartRow/Keys"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Controls"
+
 [node name="EffectRow" type="HBoxContainer" parent="Split/Panel/Rows"]
 layout_mode = 2
 

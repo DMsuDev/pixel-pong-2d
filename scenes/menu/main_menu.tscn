@@ -5,7 +5,6 @@
 [ext_resource type="Resource" path="res://assets/audio/cues/goal.tres" id="3_si58d"]
 [ext_resource type="PackedScene" uid="uid://p2ux3dlo77sp" path="res://scenes/menu/backdrop.tscn" id="4_anexq"]
 [ext_resource type="Texture2D" uid="uid://y73m40sk00h3" path="res://assets/ui/vignette.png" id="5_qvxhw"]
-[ext_resource type="Theme" uid="uid://g47ogfvo3row" path="res://assets/ui/tavern_theme.tres" id="6_do53f"]
 [ext_resource type="Script" uid="uid://dv3g0jh7gbtj1" path="res://scripts/ui/hanging_menu.gd" id="7_1bw8o"]
 [ext_resource type="Resource" path="res://assets/audio/cues/ui_move.tres" id="8_q78k2"]
 [ext_resource type="Resource" path="res://assets/audio/cues/ui_confirm.tres" id="9_neoyv"]
@@ -39,19 +38,6 @@ unique_name_in_owner = true
 [node name="Vignette" type="Sprite2D" parent="Interface" unique_id=1670170291]
 position = Vector2(480, 270)
 texture = ExtResource("5_qvxhw")
-
-[node name="Hint" type="PanelContainer" parent="Interface" unique_id=1328599622]
-offset_left = 480.0
-offset_top = 501.0
-offset_right = 508.0
-offset_bottom = 513.0
-grow_horizontal = 2
-theme = ExtResource("6_do53f")
-theme_type_variation = &"Hint"
-
-[node name="Text" type="Label" parent="Interface/Hint" unique_id=206476449]
-layout_mode = 2
-text = "Arrows move   Enter select"
 
 [node name="Menu" type="Node2D" parent="Interface" unique_id=562423062]
 unique_name_in_owner = true

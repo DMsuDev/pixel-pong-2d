@@ -47,6 +47,9 @@ func _ready() -> void:
 
 func scatter(at: Vector2, side: int) -> void:
 	var bag := kinds.duplicate()
+	# It would do nothing where the second cart is always there.
+	if (left_team if side < 0 else right_team).always_mirror:
+		bag.erase(&"mirror")
 	bag.shuffle()
 	for kind: StringName in bag.slice(0, power_ups_per_prize):
 		add_power_up(kind, at, side)

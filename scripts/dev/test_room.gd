@@ -86,6 +86,8 @@ func load_game() -> void:
 		game.free()
 	_cars.clear()
 	game = match_scene.instantiate()
+	# Only when its button asks for them.
+	game.get_node("%ControlsHints").show_mode = ControlsHints.ShowMode.NEVER
 	%Screen.add_child(game)
 	_train().has_calls = false
 	for tower in _towers():
@@ -224,6 +226,11 @@ func drop_obstacle(index: int) -> void:
 	var obstacle: Obstacle = items.obstacle_scenes[index].instantiate()
 	obstacle.position = spot.round()
 	items.add_child(obstacle)
+
+
+## The controls of the chosen player, as in its first match.
+func show_controls() -> void:
+	game.get_node("%ControlsHints").show_hint(game.get_node("%ControlsHints").get_child(0 if side < 0 else 1))
 
 
 ## Takes away everything that is not the court, the carts or the main ball.

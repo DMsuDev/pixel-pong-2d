@@ -14,7 +14,7 @@ Approved on 2026-12-31.
 - **Between menus:** the ball hits the chosen sign, the signs below it fall, and the next ones come down without waiting. Going back keeps the winch.
 - **Icon:** the ball of fire hits the red shield, with two blue lances in front, in a frame of iron and brass. Sizes of 16, 24, 32, 48, 64 and 128 px are drawn apart. It is used by the window and by the `.exe`.
 
-- **Two gates:** the wooden one of the tavern is the default, and a stone wall leads to the castle and the cavern. Each gate is a scene (`leaves_*.tscn`). `assets/match/maps.tres` holds the maps and the gate of each one, and the menu and the match share it. An empty place means the default gate, which is `default_leaves` in `gate.tscn`.
+- **Two gates:** the wooden one of the tavern is the default, and a stone wall leads to the dungeon, the castle and the cavern. Each gate is a scene (`leaves_*.tscn`). `assets/match/maps.tres` holds the maps and the gate of each one, and the menu and the match share it. An empty place means the default gate, which is `default_leaves` in `gate.tscn`.
 
 ## Rules
 

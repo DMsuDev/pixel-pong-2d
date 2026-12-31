@@ -14,7 +14,7 @@ const CONTROLS_SECTION := "controls"
 const SECTIONS: Dictionary[String, Array] = {
 	"display": ["window_mode", "window_scale", "scaling", "vsync", "max_fps"],
 	"audio": ["master_volume", "music_volume", "sfx_volume", "ui_volume"],
-	"game": ["camera_shake"],
+	"game": ["camera_shake", "always_show_controls", "p1_knows_controls", "p2_knows_controls"],
 }
 
 @export_group("Display")
@@ -34,6 +34,11 @@ const SECTIONS: Dictionary[String, Array] = {
 
 @export_group("Game")
 @export_range(0.0, 1.0) var camera_shake := 1.0
+## Shows the controls before every match, not only the first time.
+@export var always_show_controls := false
+## Each player sees the controls once.
+@export var p1_knows_controls := false
+@export var p2_knows_controls := false
 
 @export_group("Controls")
 ## Physical keycode of each action whose key was changed.
@@ -78,7 +83,7 @@ func _is_valid(property: String, value: Variant) -> bool:
 			return value is int and value >= 1 and value <= MAX_WINDOW_SCALE
 		"max_fps":
 			return value is int and value in FPS_LIMITS
-		"vsync":
+		"vsync", "always_show_controls", "p1_knows_controls", "p2_knows_controls":
 			return value is bool
 	# Only volumes and camera shake are left. A comparison with NaN is always false.
 	return (value is float or value is int) and value >= 0.0 and value <= 1.0

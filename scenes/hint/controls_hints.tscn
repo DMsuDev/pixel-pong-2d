@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://b7mweloi334c5"]
+
+[ext_resource type="Script" uid="uid://buhto4qfhevnw" path="res://scripts/hint/controls_hints.gd" id="1_kk80f"]
+[ext_resource type="PackedScene" uid="uid://cu3nnhnh8ypka" path="res://scenes/hint/player_hint.tscn" id="2_mgksi"]
+
+[node name="ControlsHints" type="Node2D" unique_id=1561758911]
+script = ExtResource("1_kk80f")
+
+[node name="RedHint" parent="." unique_id=410059719 instance=ExtResource("2_mgksi")]
+position = Vector2(120, 290)
+
+[node name="BlueHint" parent="." unique_id=1328205733 instance=ExtResource("2_mgksi")]
+unique_name_in_owner = true
+position = Vector2(840, 290)
+player = "p2"
+gamepad = 1

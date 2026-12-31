@@ -66,6 +66,7 @@ func _ready() -> void:
 	%RightGoal.body_entered.connect(_on_goal_entered.bind(1))
 	_show_score()
 	_prepare_serve(-1.0 if randf() < 0.5 else 1.0, first_serve_wait)
+	%ControlsHints.open(MatchSetup.versus_ai)
 
 
 func _process(_delta: float) -> void:
@@ -73,7 +74,7 @@ func _process(_delta: float) -> void:
 
 
 func _physics_process(delta: float) -> void:
-	if state != State.SERVING:
+	if state != State.SERVING or %ControlsHints.is_holding():
 		return
 	_serve_left -= delta
 	if _serve_left <= 0.0:

@@ -11,7 +11,7 @@
 ## room (the test room for development),
 ## weapons (sorts of trains, mortar, ballista and dragon),
 ## power_ups (the seven of them), maps (every map and the choice in the menu),
-## gate (every change of screen).
+## gate (every change of screen), hint (the controls before the first serve).
 ## No name runs them all.
 extends SceneTree
 
@@ -37,6 +37,7 @@ const SUITES: Dictionary[String, String] = {
 	"power_ups": "res://tests/test_power_ups.gd",
 	"maps": "res://tests/test_maps.gd",
 	"gate": "res://tests/test_gate.gd",
+	"hint": "res://tests/test_hint.gd",
 }
 
 
@@ -48,6 +49,8 @@ func _initialize() -> void:
 	OS.add_logger(logger)
 	# Nodes only get _ready once the tree is running.
 	await process_frame
+	# They would hold the serve and write in the settings of the player.
+	load("res://scripts/hint/controls_hints.gd").is_off = true
 	var failures := 0
 	for suite_name in names:
 		if suite_name not in SUITES:
