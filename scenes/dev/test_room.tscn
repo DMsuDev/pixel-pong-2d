@@ -16,6 +16,7 @@
 [ext_resource type="Resource" path="res://assets/train/kinds/prize.tres" id="k_prize"]
 [ext_resource type="Resource" path="res://assets/train/kinds/tnt.tres" id="k_tnt"]
 [ext_resource type="Resource" path="res://assets/train/kinds/war.tres" id="k_war"]
+[ext_resource type="Resource" path="res://assets/train/kinds/random.tres" id="k_random"]
 
 [sub_resource type="ButtonGroup" id="SpeedGroup"]
 
@@ -81,7 +82,7 @@ offset_bottom = 540.0
 theme = ExtResource("theme")
 script = ExtResource("panel")
 room = NodePath("../..")
-trains = Array[ExtResource("kind")]([ExtResource("k_cargo"), ExtResource("k_prize"), ExtResource("k_tnt"), ExtResource("k_war")])
+trains = Array[ExtResource("kind")]([ExtResource("k_cargo"), ExtResource("k_prize"), ExtResource("k_tnt"), ExtResource("k_war"), ExtResource("k_random")])
 
 [node name="Rows" type="VBoxContainer" parent="Split/Panel"]
 layout_mode = 2
@@ -364,10 +365,14 @@ text = "Tnt"
 layout_mode = 2
 text = "War"
 
+[node name="Random" type="Button" parent="Split/Panel/Rows/TrainRow/Trains"]
+layout_mode = 2
+text = "Random"
+
 [node name="Send" type="Button" parent="Split/Panel/Rows/TrainRow"]
 unique_name_in_owner = true
 layout_mode = 2
-text = "Send cars"
+text = "Send"
 
 [node name="CarsRow" type="HBoxContainer" parent="Split/Panel/Rows"]
 layout_mode = 2

@@ -5,4 +5,3 @@
 [resource]
 script = ExtResource("1")
 cars = Array[int]([0, 0, 2, 3])
-weight = 1.0

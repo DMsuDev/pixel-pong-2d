@@ -25,7 +25,7 @@ func _test_kinds() -> void:
 	for i in 40:
 		_train.kind = null
 		_train._wait()
-		_expect(_train.kind.is_war, false, "kinds: the first train is never a war one")
+		_expect(_train.kind.has_weapons, false, "kinds: the first train is never a war one")
 	var seen: Dictionary[TrainKind, bool] = {}
 	for i in 60:
 		var last := _train.kind
@@ -34,8 +34,34 @@ func _test_kinds() -> void:
 		_expect(_train.kind != last, true, "kinds: never twice in a row")
 		var weapons := _loaded_cars().filter(func(car: TrainCar) -> bool: return car is WeaponCar)
 		_expect(_loaded_cars().size(), 4, "kinds: four cars")
-		_expect(weapons.size(), 2 if _train.kind.is_war else 0, "kinds: only the war train carries weapons")
+		if not _train.kind.has_weapons:
+			_expect(weapons.size(), 0, "kinds: no weapons without saying it")
+		elif TrainCar.Type.ANY_CAR not in _train.kind.cars:
+			_expect(weapons.size(), 2, "kinds: two weapons in the war train")
 	_expect(seen.size(), _train.kinds.size(), "kinds: every sort comes")
+	var random := TrainKind.new()
+	random.cars.assign([TrainCar.Type.ANY_CAR, TrainCar.Type.TNT, TrainCar.Type.TNT, TrainCar.Type.TNT])
+	random.is_shuffled = false
+	var types: Dictionary[TrainCar.Type, bool] = {}
+	for i in 100:
+		var cars := _train.cars_of(random)
+		_expect(cars.size(), 4, "random: never takes a car that another place needs")
+		types[cars[0].type] = true
+	_expect(types.size(), 7, "random: any other car")
+	# How often each one comes.
+	var war: TrainKind = _train.kinds.keys().filter(func(one: TrainKind) -> bool: return one.has_weapons)[0]
+	var others := _train.kinds.duplicate()
+	for one in _train.kinds:
+		_train.kinds[one] = 1.0 if one != war else 0.0
+	for i in 60:
+		_train._wait()
+		_expect(_train.kind != war, true, "frequency: with 0 it never comes")
+	for one in _train.kinds:
+		_train.kinds[one] = 1.0 if one == war else 0.0
+	for i in 5:
+		_train._wait()
+		_expect(_train.kind, war, "frequency: the only one that is on")
+	_train.kinds.assign(others)
 
 
 func _test_mortar() -> void:

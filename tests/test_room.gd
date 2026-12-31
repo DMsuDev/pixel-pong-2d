@@ -71,7 +71,7 @@ func _test_attacks() -> void:
 func _test_train() -> void:
 	var train := _room._train()
 	_press("Trains/War")
-	_expect(train.kind.is_war, true, "train: the war one")
+	_expect(train.kind.has_weapons, true, "train: the war one")
 	await _until(func() -> bool: return train.is_passing, 400)
 	_expect(train.is_passing, true, "train: comes after its warning")
 	await _ticks(2)

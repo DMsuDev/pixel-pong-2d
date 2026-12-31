@@ -1,12 +1,10 @@
 class_name TrainKind
 extends Resource
-## One sort of train: what it carries, and how often it comes.
+## One sort of train: what it carries. The train itself says how often each one comes.
 
 ## Four cars, from the last one to the engine.
 @export var cars: Array[TrainCar.Type] = []
 ## The cars change places in each trip.
 @export var is_shuffled := true
-## A train with 2 comes twice as often as one with 1.
-@export_range(0.0, 5.0, 0.1) var weight := 1.0
-## The first train of a match never carries weapons.
-@export var is_war := false
+## It carries weapons, or it could. The first train of a match is never one of these.
+@export var has_weapons := false

@@ -18,8 +18,9 @@ signal left
 @export_custom(PROPERTY_HINT_NONE, "suffix:px") var way_out := 560.0
 
 @export_group("Cars")
-## Sorts of trains. Two of the same never come one after the other.
-@export var kinds: Array[TrainKind] = []
+## Sorts of trains and how often each one comes. In each draw, one with 2 has twice the chance of one with 1, and one with 0 has none.
+## Two of the same never come one after the other, unless only one is on.
+@export var kinds: Dictionary[TrainKind, float] = {}
 ## Every car that waits at home. A train can only carry as many of each type as there are here.
 @export var cars: Array[TrainCar] = []
 @export var places: Array[float] = [50.0, 151.0, 252.0, 353.0]
@@ -79,14 +80,28 @@ func load_cars(chosen: Array[TrainCar]) -> void:
 func cars_of(wanted: TrainKind) -> Array[TrainCar]:
 	var home := cars.duplicate()
 	home.shuffle()
-	var chosen: Array[TrainCar] = []
-	for type in wanted.cars:
-		var found := home.find_custom(func(car: TrainCar) -> bool:
+	var found: Dictionary[int, TrainCar] = {}
+	# The exact types choose first, so a random car never takes one that another place needs.
+	var turns := range(wanted.cars.size())
+	turns.sort_custom(func(a: int, b: int) -> bool: return wanted.cars[a] < wanted.cars[b])
+	for place: int in turns:
+		var type := wanted.cars[place]
+		if type == TrainCar.Type.ANY_CAR and not home.is_empty():
+			# Every type has the same chance, even if there are more cars of one of them.
+			var types: Dictionary[TrainCar.Type, bool] = {}
+			for car in home:
+				types[car.type] = true
+			type = types.keys().pick_random()
+		var index := home.find_custom(func(car: TrainCar) -> bool:
 			return car is WeaponCar if type == TrainCar.Type.ANY_WEAPON else car.type == type)
-		if found < 0:
+		if index < 0:
 			push_warning("The train has no car of type %s left" % TrainCar.Type.find_key(type))
 			continue
-		chosen.append(home.pop_at(found))
+		found[place] = home.pop_at(index)
+	var chosen: Array[TrainCar] = []
+	for place in wanted.cars.size():
+		if found.has(place):
+			chosen.append(found[place])
 	if wanted.is_shuffled:
 		chosen.shuffle()
 	return chosen
@@ -94,13 +109,17 @@ func cars_of(wanted: TrainKind) -> Array[TrainCar]:
 
 func _choose_kind() -> TrainKind:
 	var is_first := kind == null
-	var options := kinds.filter(func(one: TrainKind) -> bool: return one != kind and not (is_first and one.is_war))
-	var luck: float = randf() * options.reduce(func(sum: float, one: TrainKind) -> float: return sum + one.weight, 0.0)
+	var possible := kinds.keys().filter(func(one: TrainKind) -> bool: return kinds[one] > 0.0)
+	var options := possible.filter(func(one: TrainKind) -> bool: return one != kind and not (is_first and one.has_weapons))
+	if options.is_empty():
+		# Only one sort is on, so it repeats.
+		options = kinds.keys() if possible.is_empty() else possible
+	var luck: float = randf() * options.reduce(func(sum: float, one: TrainKind) -> float: return sum + kinds[one], 0.0)
 	for one: TrainKind in options:
-		luck -= one.weight
+		luck -= kinds[one]
 		if luck <= 0.0:
 			return one
-	return kinds[0] if options.is_empty() else options[-1]
+	return options[-1]
 
 
 func _advance(delta: float) -> void:

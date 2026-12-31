@@ -18,13 +18,20 @@
 [ext_resource type="Resource" path="res://assets/train/kinds/prize.tres" id="k_prize"]
 [ext_resource type="Resource" path="res://assets/train/kinds/tnt.tres" id="k_tnt"]
 [ext_resource type="Resource" path="res://assets/train/kinds/war.tres" id="k_war"]
+[ext_resource type="Resource" path="res://assets/train/kinds/random.tres" id="k_random"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8iy32"]
 size = Vector2(54, 128)
 
 [node name="Train" type="Node2D" unique_id=628492452 node_paths=PackedStringArray("cars")]
 script = ExtResource("1_v58c7")
-kinds = Array[ExtResource("kind")]([ExtResource("k_cargo"), ExtResource("k_prize"), ExtResource("k_tnt"), ExtResource("k_war")])
+kinds = Dictionary[ExtResource("kind"), float]({
+ExtResource("k_cargo"): 1.0,
+ExtResource("k_prize"): 1.0,
+ExtResource("k_tnt"): 1.0,
+ExtResource("k_war"): 2.0,
+ExtResource("k_random"): 1.0
+})
 cars = [NodePath("Prize"), NodePath("Prize2"), NodePath("Tnt"), NodePath("Tnt2"), NodePath("Tnt3"), NodePath("Cargo"), NodePath("Cargo2"), NodePath("Armor"), NodePath("Armor2"), NodePath("Cannon"), NodePath("Mortar"), NodePath("Ballista"), NodePath("Dragon")]
 warning_cue = ExtResource("3_nmy2o")
 

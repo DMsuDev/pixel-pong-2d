@@ -5,5 +5,4 @@
 [resource]
 script = ExtResource("1")
 cars = Array[int]([8, 8, 3, 0])
-weight = 2.0
-is_war = true
+has_weapons = true
