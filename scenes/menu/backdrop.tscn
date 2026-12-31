@@ -4,7 +4,10 @@
 [ext_resource type="PackedScene" uid="uid://tmwbjiqbyipe" path="res://scenes/menu/one_shot_effect.tscn" id="2_ob231"]
 [ext_resource type="Resource" path="res://assets/audio/cues/ball_hit.tres" id="3_hyhqs"]
 [ext_resource type="PackedScene" uid="uid://0lrhxyaduqcq" path="res://scenes/arena/tavern.tscn" id="4_xrboi"]
+[ext_resource type="PackedScene" uid="uid://co4houfi4l4wt" path="res://scenes/arena/dungeon.tscn" id="5_ob231"]
 [ext_resource type="PackedScene" uid="uid://cmbb55h8fpksd" path="res://scenes/train/train.tscn" id="5_pw1aq"]
+[ext_resource type="PackedScene" uid="uid://cnjt24aigc45i" path="res://scenes/arena/castle.tscn" id="6_hyhqs"]
+[ext_resource type="PackedScene" uid="uid://bf4srogcdygwx" path="res://scenes/arena/cavern.tscn" id="7_xrboi"]
 [ext_resource type="SpriteFrames" uid="uid://ds75ui2f5q4ad" path="res://assets/carts/cart_red.tres" id="10_5qw7s"]
 [ext_resource type="Texture2D" uid="uid://cvxeo1pxqvgby" path="res://assets/arena/lights/light_bands.png" id="11_ob231"]
 [ext_resource type="Environment" uid="uid://c0xgekq1jq0rs" path="res://assets/arena/lights/world_environment.tres" id="11_p8o41"]
@@ -16,8 +19,12 @@
 script = ExtResource("1_384i2")
 effect_scene = ExtResource("2_ob231")
 hit_cue = ExtResource("3_hyhqs")
+map_scenes = Array[PackedScene]([ExtResource("4_xrboi"), ExtResource("5_ob231"), ExtResource("6_hyhqs"), ExtResource("7_xrboi")])
 
-[node name="Tavern" parent="." unique_id=557582546 instance=ExtResource("4_xrboi")]
+[node name="Map" type="Node2D" parent="." unique_id=2120391574]
+unique_name_in_owner = true
+
+[node name="Tavern" parent="Map" unique_id=557582546 instance=ExtResource("4_xrboi")]
 
 [node name="Train" parent="." unique_id=628492452 instance=ExtResource("5_pw1aq")]
 unique_name_in_owner = true

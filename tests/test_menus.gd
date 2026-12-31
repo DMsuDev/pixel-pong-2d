@@ -15,6 +15,7 @@ func run(root: Node) -> Array[String]:
 	Settings.reset()
 	await _test_main_menu()
 	await _test_setup()
+	await _test_map_preview()
 	await _test_settings()
 	await _test_keys()
 	await _test_confirm()
@@ -77,8 +78,11 @@ func _test_setup() -> void:
 		await _press("ui_up")
 		_expect(_focus_owner(), "Map", "%s: map above" % path)
 		_expect(menu.get_node("%Map").value(), "Tavern", "%s: the tavern at first" % path)
+		var seen: Array[int] = []
+		menu.map_changed.connect(func(map: int) -> void: seen.append(map))
 		await _press("ui_left")
 		_expect(menu.get_node("%Map").value(), "Random", "%s: random is the last map" % path)
+		_expect(seen, [MatchSetup.RANDOM_MAP] as Array[int], "%s: the menu tells which map to show" % path)
 		var ends: Array[String] = []
 		menu.started.connect(func() -> void: ends.append("started"))
 		menu.cancelled.connect(func() -> void: ends.append("cancelled"))
@@ -98,6 +102,31 @@ func _test_setup() -> void:
 	_expect(MatchSetup.difficulty, 2, "the match knows the difficulty")
 	MatchSetup.difficulty = 1
 	MatchSetup.versus_ai = false
+
+
+func _test_map_preview() -> void:
+	var backdrop: Node2D = await _add("res://scenes/menu/backdrop.tscn")
+	var game: Match = (load("res://scenes/match/match.tscn") as PackedScene).instantiate()
+	_expect(backdrop.map_scenes, game.map_scenes, "preview: the same maps as in the match")
+	game.free()
+	var holder: Node2D = backdrop.get_node("%Map")
+	# Faster than the change of light: only the last one counts.
+	for map: int in [1, 3, 2]:
+		backdrop.show_map(map)
+		await _wait(0.05)
+	await _wait(0.6)
+	_expect(holder.get_child_count(), 1, "preview: one map at a time")
+	_expect(holder.get_child(0).name, &"Castle", "preview: the last chosen map")
+	_expect(holder.modulate, Color.WHITE, "preview: the light comes back")
+	backdrop.show_map(MatchSetup.RANDOM_MAP)
+	await _wait(0.6)
+	_expect(holder.get_child(0).name, &"Cavern", "preview: random goes to the next map")
+	await _wait(2.0)
+	_expect(holder.get_child(0).name, &"Tavern", "preview: random keeps changing")
+	backdrop.keep_map()
+	await _wait(2.6)
+	_expect(holder.get_child(0).name, &"Tavern", "preview: it stays when the player goes back")
+	await _remove(backdrop)
 
 
 func _test_settings() -> void:

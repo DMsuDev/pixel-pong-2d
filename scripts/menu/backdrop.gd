@@ -1,5 +1,5 @@
 extends Node2D
-## Scenery: the tavern with two carts that play alone and a train that gets in the way. It is not the real match.
+## Scenery: the chosen map with two carts that play alone and a train that gets in the way. It is not the real match.
 
 const COURT_TOP := 140.0
 const COURT_BOTTOM := 438.0
@@ -10,6 +10,15 @@ const MIDDLE := Vector2(480, 290)
 ## Plays no sound for the hits.
 @export var quiet := true
 
+@export_group("Maps")
+## In the same order as in the match.
+@export var map_scenes: Array[PackedScene] = []
+## The map goes dark, changes and lights up again.
+@export_custom(PROPERTY_HINT_NONE, "suffix:s") var darken_time := 0.12
+@export_custom(PROPERTY_HINT_NONE, "suffix:s") var light_time := 0.3
+## With the random map, time that each one stays.
+@export_custom(PROPERTY_HINT_NONE, "suffix:s") var random_wait := 1.6
+
 @export_group("Speeds")
 @export_custom(PROPERTY_HINT_NONE, "suffix:px/s") var ball_speed := 330.0
 @export_custom(PROPERTY_HINT_NONE, "suffix:px/s") var cart_speed := 230.0
@@ -19,6 +28,8 @@ var is_train_passing: bool:
 		return %Train.is_passing
 
 var _ball_velocity := Vector2.ZERO
+var _map := 0
+var _map_change: Tween
 
 
 func _ready() -> void:
@@ -29,6 +40,27 @@ func _process(delta: float) -> void:
 	_move_ball(delta)
 	_move_cart(%CartRed, -1.0, delta)
 	_move_cart(%CartBlue, 1.0, delta)
+
+
+## Shows a map of the list. With RANDOM_MAP they take turns.
+func show_map(map: int) -> void:
+	var next := (_map + 1) % map_scenes.size() if map == MatchSetup.RANDOM_MAP else map
+	if _map_change != null:
+		_map_change.kill()
+	if next == _map and %Map.modulate == Color.WHITE:
+		return
+	_map_change = create_tween()
+	_map_change.tween_property(%Map, "modulate", Color.BLACK, darken_time)
+	_map_change.tween_callback(_put_map.bind(next))
+	_map_change.tween_property(%Map, "modulate", Color.WHITE, light_time)
+	if map == MatchSetup.RANDOM_MAP:
+		_map_change.tween_interval(random_wait)
+		_map_change.tween_callback(show_map.bind(map))
+
+
+## The maps stop taking turns and the one in sight stays.
+func keep_map() -> void:
+	show_map(_map)
 
 
 func shake(pixels: float) -> void:
@@ -56,6 +88,12 @@ func add_effect(effect: StringName, at: Vector2) -> void:
 	sprite.position = at
 	add_child(sprite)
 	sprite.start(effect)
+
+
+func _put_map(map: int) -> void:
+	_map = map
+	%Map.get_child(0).free()
+	%Map.add_child(map_scenes[map].instantiate())
 
 
 func _serve(side: float) -> void:

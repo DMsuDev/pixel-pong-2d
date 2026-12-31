@@ -24,6 +24,8 @@ func _ready() -> void:
 	for setup: SetupMenu in [%SetupTwoPlayers, %SetupVsAi]:
 		setup.started.connect(get_tree().change_scene_to_file.bind(match_scene))
 		setup.cancelled.connect(%Menu.open.bind(false))
+		setup.cancelled.connect(%Backdrop.keep_map)
+		setup.map_changed.connect(%Backdrop.show_map)
 	%Settings.pressed.connect(_open_settings)
 	%Quit.pressed.connect(_quit)
 	create_tween().tween_property(%Darkness, "color:a", 0.0, 0.6)
@@ -52,6 +54,7 @@ func _on_landed(hanging: HangingSign, force: float) -> void:
 func _open_setup(setup: SetupMenu) -> void:
 	%Menu.close()
 	await %Menu.hoisted
+	%Backdrop.show_map(setup.chosen_map())
 	setup.open(true)
 
 

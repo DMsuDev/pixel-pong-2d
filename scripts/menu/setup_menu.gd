@@ -4,6 +4,8 @@ extends HangingMenu
 
 signal started
 signal cancelled
+## The player looks at another map.
+signal map_changed(map: int)
 
 @export var versus_ai := false
 
@@ -15,6 +17,7 @@ func _ready() -> void:
 	%Map.index = MatchSetup.map if MatchSetup.map != MatchSetup.RANDOM_MAP else %Map.options.size() - 1
 	if versus_ai:
 		%Difficulty.index = MatchSetup.difficulty
+	%Map.changed.connect(func() -> void: map_changed.emit(chosen_map()))
 	%Play.pressed.connect(_start)
 	%Back.pressed.connect(_cancel)
 
@@ -25,11 +28,15 @@ func _unhandled_input(event: InputEvent) -> void:
 		_cancel()
 
 
+## Place in the list of maps of the match, or RANDOM_MAP, which is always the last sign.
+func chosen_map() -> int:
+	return %Map.index if %Map.index < %Map.options.size() - 1 else MatchSetup.RANDOM_MAP
+
+
 func _start() -> void:
 	MatchSetup.versus_ai = versus_ai
 	MatchSetup.goals = int(%Goals.value())
-	# Random is always the last one.
-	MatchSetup.map = %Map.index if %Map.index < %Map.options.size() - 1 else MatchSetup.RANDOM_MAP
+	MatchSetup.map = chosen_map()
 	if versus_ai:
 		MatchSetup.difficulty = %Difficulty.index
 	close_with_a_crash()

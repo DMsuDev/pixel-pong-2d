@@ -3,6 +3,8 @@ class_name HangingOption
 extends HangingButton
 ## A sign with a value that changes with left and right, or with a click on either half.
 
+signal changed
+
 @export var label := "":
 	set(value):
 		label = value
@@ -43,6 +45,7 @@ func _on_button_input(event: InputEvent) -> void:
 
 func _change(step: int) -> void:
 	index = wrapi(index + step, 0, options.size())
+	changed.emit()
 
 
 func _show_value() -> void:
