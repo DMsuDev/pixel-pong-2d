@@ -1,7 +1,7 @@
 # PixelPong2D
 
 2D pixel art ping pong game in Godot 4.8 (GL Compatibility, 960x540).
-There is no GDD yet: ask the user before assuming rules, modes or platforms.
+The rules are in `.claude/docs/gdd.md`: ask the user before assuming anything it does not say.
 Godot is not on `PATH`: `D:\INSTALLERS\GAME_ENGINES\Godot\Godot_v4.8-stable_win64.exe`.
 
 ## Project layout
@@ -79,7 +79,7 @@ the full path in the reply.
 
 ## Tests
 
-There are none yet. They run headless: `<godot> --headless --path . --script tests/run.gd -- <name>`
+They run headless: `<godot> --headless --path . --script tests/run.gd -- <name>`
 (names in its header). Run them all before merging.
 After adding assets or a `class_name`, run `<godot> --headless --path . --import` twice first.
 Always set a time limit: a script that does not compile leaves Godot running.

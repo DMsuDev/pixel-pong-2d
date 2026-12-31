@@ -118,6 +118,11 @@ También se puede jugar con mando*.
 ## Menú y ajustes
 
 - El menú principal lleva a 2 jugadores, contra la IA, ajustes y salir. Antes de jugar se eligen el mapa y, contra la IA, la dificultad.
+- Los menús son carteles de madera colgados de cadenas. Caen al abrirse, se mecen, y un torno los sube al cerrarse.
+- Al empezar, el título cae sin la O. La vagoneta roja lanza la pelota y completa el nombre.
+- Detrás del menú principal las vagonetas juegan solas, y el tren hace temblar los carteles al pasar.
+- Al elegir una opción, los carteles de debajo se sueltan y caen.
+- La pausa detiene todo y su cartel responde al momento, sin esperar a la animación.
 - Los ajustes se guardan solos: modo y tamaño de ventana, V-Sync, límite de FPS, volúmenes, vibración de cámara y controles.
 - Si la pantalla no es múltiplo de 960x540, se puede elegir entre píxeles exactos con bordes negros o llenar la pantalla*.
 - Todo el texto del juego está en inglés.

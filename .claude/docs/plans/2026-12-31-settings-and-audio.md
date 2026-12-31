@@ -168,22 +168,33 @@
 - [ ] **Step 5:** Run all suites. Expected: all `ok`.
 - [ ] **Step 6:** Ask, then commit `feat(audio): add first sounds and menu theme`.
 
-### Task 6: Settings screen
+### Task 6: Hanging signs
 
-**Files:** Create `scenes/settings/settings_screen.tscn`, `scripts/settings/settings_screen.gd`. Modify `tests/test_settings.gd`.
+The user chose menu A and approved the motion of `.claude/previews/53_menu_alive.html`.
+
+**Files:** Create `scripts/ui/hanging_motion.gd`, `scripts/ui/hanging_sign.gd`, `scripts/ui/hanging_rig.gd`, `assets/ui/`, `tests/test_signs.gd`.
 
 **Interfaces:**
-- Consumes: `Settings`, `InputBindings`, `Audio`, the `ui_*` cues.
-- Produces: a `Control` with `signal closed`, which the main menu and the pause menu will both open.
+- Produces: `HangingRig` with `drop(fold: bool)`, `hoist()`, `settle()`, `cut(index: int)`, `nudge(sign: HangingSign)`, `step(delta: float)`, `is_unfolded() -> bool` and the signals `landed(sign, force)` and `hoisted`. Its `HangingSign` children rest where they are placed in the editor. `HangingMotion` holds the numbers all rigs share.
 
-- [ ] **Step 1:** Draw a preview of the main menu and of this screen at 960x540, following `art-style.md`, in `.claude/previews/`. **Stop here until the user has chosen.**
-- [ ] **Step 2: Write the failing tests:** changing the music slider changes `Settings.current.music_volume` and the bus at once; opening the screen shows the current values; closing it saves; while it waits for a key, the pressed key is only bound, and does not also move the focus or close the screen.
-- [ ] **Step 3:** Build the scene through Godot AI with three tabs, `Display`, `Audio` and `Controls`, and the buttons `Reset` and `Back`. It must work with mouse, keyboard and gamepad, with the focus always visible. `Reset` asks for confirmation.
-- [ ] **Step 4:** For a key change, the button shows `Press a key...` for up to 5 seconds. Clicking elsewhere or pressing B on the gamepad cancels. Escape is a valid key, because `pause` uses it.
-- [ ] **Step 5:** A change of window mode or size asks `Keep these settings?` and goes back by itself after 10 seconds.
-- [ ] **Step 6:** Run all suites, then play the scene and change every option with each of the three devices. Restart and check that the values are kept. Show captures to the user.
-- [ ] **Step 7:** Ask, then commit `feat(ui): add settings screen`.
+- [ ] **Step 1: Write the failing tests:** after `drop` every sign rests within 8 px of its place in the editor; after 3 minutes no sign has moved more than 16 px or tilted over the limit; no chain stretches more than the limit; `settle` unfolds everything at once; `hoist` takes the signs off the screen and emits `hoisted`; a sign that was cut falls.
+- [ ] **Step 2:** Write the rig. Signs tilt by moving columns up and down, never by rotating.
+- [ ] **Step 3:** Export the art, the pixel font and the theme to `assets/ui/`.
+
+### Task 7: Menu, pause and settings screens
+
+**Files:** Create `scenes/ui/`, `scenes/menu/`, `scenes/settings/settings_screen.tscn`, `scenes/match/match.tscn` and their scripts, `tests/test_menus.gd`.
+
+**Interfaces:**
+- Consumes: `HangingRig`, `Settings`, `InputBindings`, `Audio`, the `ui_*` and `sign_*` cues.
+- Produces: `main_menu.tscn`, `pause_menu.tscn`, and `settings_screen.tscn` with `open()` and `signal closed`, used by both.
+
+- [ ] **Step 1: Write the failing tests:** each screen has a focused control when it opens; changing the music slider changes the setting and the bus at once; closing saves; a key pressed while waiting for one is only bound; an unanswered `Keep these settings?` goes back after 10 seconds; pausing stops the tree and resuming starts it.
+- [ ] **Step 2:** Build the scenes through Godot AI. They must work with mouse, keyboard and gamepad. No screen makes the player wait for its animation.
+- [ ] **Step 3:** For a key change, the button waits up to 5 seconds. A click or B on the gamepad cancels. Escape is a valid key, because `pause` uses it. `Reset` asks for confirmation.
+- [ ] **Step 4:** Run all suites, play every screen and show captures to the user.
+- [ ] **Step 5:** Ask, then commit.
 
 ## Out of scope
 
-Main menu, ball, carts, train, AI and match rules. The first playable match gets its own plan after this one.
+Choosing map and difficulty, ball, carts, train, AI and match rules. `match.tscn` only shows a rally as scenery, so that the pause can be tried. The first playable match gets its own plan after this one.
