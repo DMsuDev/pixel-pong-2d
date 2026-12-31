@@ -153,7 +153,11 @@ También se puede jugar con mando*.
 - Al empezar, el título cae sin la O. La vagoneta roja lanza la pelota y completa el nombre.
 - Detrás del menú principal las vagonetas juegan solas, y el tren hace temblar los carteles al pasar.
 - Al elegir el mapa, el fondo del menú cambia a ese mapa. Con la opción al azar, los mapas se van turnando.
-- Al elegir una opción, los carteles de debajo se sueltan y caen.
+- Al elegir una opción, la bola de fuego golpea su cartel y los de debajo se sueltan y caen. Los del menú siguiente bajan sin esperar.
+- Entre el menú y la partida se cierra un portón de dos hojas, una roja y otra azul, y detrás carga la pantalla siguiente. Al jugar muestra el mapa y los goles. En la revancha va más rápido, y al volver al menú va más despacio y sin cartel.
+- El portón es el de la taberna, salvo en el castillo y la caverna, que tienen un muro de piedra. Al salir de una partida se cierra el de su mapa. Con el mapa al azar se entra por el de la taberna.
+- El portón cerrado es también la pantalla de carga y la imagen de arranque. La bola de su cerradura crece mientras carga y se prende al terminar.
+- Mientras el portón está cerrado no responde ninguna tecla. Al empezar a abrirse, sí.
 - La pausa detiene todo y su cartel responde al momento, sin esperar a la animación.
 - Los ajustes se guardan solos: modo y tamaño de ventana, V-Sync, límite de FPS, volúmenes, vibración de cámara y controles.
 - Si la pantalla no es múltiplo de 960x540, se puede elegir entre píxeles exactos con bordes negros o llenar la pantalla*.
