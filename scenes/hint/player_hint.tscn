@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://cu3nnhnh8ypka"]
+
+[ext_resource type="Script" uid="uid://cdps8icy5gjh6" path="res://scripts/hint/player_hint.gd" id="1_sy0ig"]
+[ext_resource type="PackedScene" uid="uid://cwq4uusq0tarm" path="res://scenes/hint/control_key.tscn" id="2_4pj4e"]
+[ext_resource type="Texture2D" uid="uid://tg0njq0eumtr" path="res://assets/hint/hint_arrow.png" id="3_7sdvx"]
+[ext_resource type="Texture2D" uid="uid://by2iy8c7pylg0" path="res://assets/hint/hint_spark.png" id="4_vwol3"]
+[ext_resource type="Theme" uid="uid://g47ogfvo3row" path="res://assets/ui/tavern_theme.tres" id="5_7lwih"]
+
+[node name="PlayerHint" type="Node2D" unique_id=410059719]
+script = ExtResource("1_sy0ig")
+
+[node name="Up" parent="." unique_id=222993964 instance=ExtResource("2_4pj4e")]
+position = Vector2(0, -56)
+
+[node name="Arrow" type="Sprite2D" parent="Up" unique_id=110109173]
+position = Vector2(0, -18)
+texture = ExtResource("3_7sdvx")
+
+[node name="Down" parent="." unique_id=93766512 instance=ExtResource("2_4pj4e")]
+position = Vector2(0, 56)
+control = &"down"
+pad_icon = 6
+
+[node name="Arrow" type="Sprite2D" parent="Down" unique_id=879787828]
+position = Vector2(0, 18)
+texture = ExtResource("3_7sdvx")
+flip_v = true
+
+[node name="Front" type="Node2D" parent="." unique_id=679442925]
+unique_name_in_owner = true
+position = Vector2(56, 0)
+
+[node name="Parry" parent="Front" unique_id=1193312743 instance=ExtResource("2_4pj4e")]
+unique_name_in_owner = true
+control = &"parry"
+pad_icon = 7
+
+[node name="Spark" type="Sprite2D" parent="Front" unique_id=450531069]
+unique_name_in_owner = true
+position = Vector2(26, 0)
+texture = ExtResource("4_vwol3")
+
+[node name="Title" type="Label" parent="Front" unique_id=1603294258]
+offset_left = -24.0
+offset_top = 16.0
+offset_right = 24.0
+offset_bottom = 26.0
+theme = ExtResource("5_7lwih")
+theme_override_colors/font_color = Color(1, 0.9647059, 0.8, 1)
+theme_override_colors/font_shadow_color = Color(0.18039216, 0.101960786, 0.16862746, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 8
+text = "PARRY"
+horizontal_alignment = 1

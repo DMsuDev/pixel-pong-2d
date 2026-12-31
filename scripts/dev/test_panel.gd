@@ -38,6 +38,7 @@ func _ready() -> void:
 	%RedAi.toggled.connect(func(is_on: bool) -> void: room.set_ai(-1, is_on))
 	%BlueAi.toggled.connect(func(is_on: bool) -> void: room.set_ai(1, is_on))
 	%BreakShield.pressed.connect(room.break_shield)
+	%Controls.pressed.connect(room.show_controls)
 	%Clear.pressed.connect(room.clear)
 	%Reset.pressed.connect(room.load_game)
 	var i := 0

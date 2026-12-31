@@ -14,6 +14,7 @@
 [ext_resource type="Resource" path="res://assets/audio/cues/pickup.tres" id="19_hasjl"]
 [ext_resource type="Resource" path="res://assets/audio/cues/explosion.tres" id="20_37db4"]
 [ext_resource type="PackedScene" uid="uid://b6qy7ce3vekwu" path="res://scenes/match/power_row.tscn" id="30_mp6mj"]
+[ext_resource type="PackedScene" uid="uid://b7mweloi334c5" path="res://scenes/hint/controls_hints.tscn" id="33_acp8w"]
 [ext_resource type="Script" uid="uid://y6fh7j52427n" path="res://scripts/match/team.gd" id="33_kyeld"]
 [ext_resource type="SpriteFrames" uid="uid://d3xnks0bo73dr" path="res://assets/carts/cart_red_small.tres" id="34_acp8w"]
 [ext_resource type="SpriteFrames" uid="uid://ds75ui2f5q4ad" path="res://assets/carts/cart_red.tres" id="35_xbydy"]
@@ -206,6 +207,10 @@ position = Vector2(480, 270)
 script = ExtResource("cam")
 
 [node name="Hud" type="CanvasLayer" parent="." unique_id=114283557]
+
+[node name="ControlsHints" parent="Hud" unique_id=1561758911 node_paths=PackedStringArray("carts") instance=ExtResource("33_acp8w")]
+unique_name_in_owner = true
+carts = [NodePath("../../CartRed"), NodePath("../../CartBlue")]
 
 [node name="RedScore" parent="Hud" unique_id=128098209 instance=ExtResource("sred")]
 unique_name_in_owner = true

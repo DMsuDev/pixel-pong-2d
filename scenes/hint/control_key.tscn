@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://cwq4uusq0tarm"]
+
+[ext_resource type="Script" uid="uid://2j8yn55hhwtg" path="res://scripts/hint/control_key.gd" id="1_y7yvc"]
+[ext_resource type="Texture2D" uid="uid://dconv7tfk7x0" path="res://assets/hint/hint_icons.png" id="2_ghmip"]
+[ext_resource type="Theme" uid="uid://g47ogfvo3row" path="res://assets/ui/tavern_theme.tres" id="3_mepmb"]
+
+[node name="ControlKey" type="Node2D" unique_id=222993964]
+script = ExtResource("1_y7yvc")
+
+[node name="Icon" type="Sprite2D" parent="." unique_id=1836907776]
+unique_name_in_owner = true
+visible = false
+texture = ExtResource("2_ghmip")
+hframes = 8
+vframes = 2
+
+[node name="Cap" type="NinePatchRect" parent="." unique_id=443040217]
+unique_name_in_owner = true
+offset_left = -12.0
+offset_top = -13.0
+offset_right = 12.0
+offset_bottom = 13.0
+texture = ExtResource("2_ghmip")
+region_rect = Rect2(0, 0, 24, 26)
+patch_margin_left = 7
+patch_margin_top = 7
+patch_margin_right = 7
+patch_margin_bottom = 10
+
+[node name="Letter" type="Label" parent="Cap" unique_id=391631213]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_right = 1.0
+offset_top = 7.0
+offset_right = 1.0
+offset_bottom = 16.0
+theme = ExtResource("3_mepmb")
+theme_override_colors/font_color = Color(1, 0.9647059, 0.8, 1)
+theme_override_font_sizes/font_size = 8
+text = "W"
+horizontal_alignment = 1
