@@ -4,7 +4,6 @@
 [ext_resource type="Script" uid="uid://be3q8i0blqkd4" path="res://scripts/arena/arena.gd" id="1_fptol"]
 [ext_resource type="TileSet" uid="uid://djt2g0n5yc43n" path="res://assets/arena/tiles/castle.tres" id="2_dvap2"]
 [ext_resource type="PackedScene" uid="uid://cgb0vdfbmetop" path="res://scenes/arena/props/banner_red.tscn" id="3_qaj13"]
-[ext_resource type="Material" path="res://assets/arena/props/outline_castle.tres" id="3_qu22l"]
 [ext_resource type="Material" path="res://assets/arena/tiles/chains.tres" id="3_vgn0t"]
 [ext_resource type="PackedScene" uid="uid://b6s33c6kiwqe7" path="res://scenes/arena/props/banner_blue.tscn" id="4_qu22l"]
 [ext_resource type="Script" uid="uid://fyefr7yr5njn" path="res://scripts/arena/prop_group.gd" id="4_vgn0t"]
@@ -85,7 +84,6 @@ rendering_quadrant_size = 6
 
 [node name="Props" type="Node2D" parent="." unique_id=1358235707]
 unique_name_in_owner = true
-material = ExtResource("3_qu22l")
 script = ExtResource("4_vgn0t")
 ground = ExtResource("5_bjlwc")
 
@@ -183,7 +181,6 @@ position = Vector2(412, 474)
 position = Vector2(520, 474)
 
 [node name="Towers" type="Node2D" parent="." unique_id=1737914648]
-material = ExtResource("3_qu22l")
 
 [node name="TopLeftTower" parent="Towers" unique_id=2138973596 instance=ExtResource("10_irulo")]
 position = Vector2(260, 36)
@@ -222,7 +219,6 @@ top_width = 46.0
 bottom_width = 120.0
 
 [node name="Torches" type="Node2D" parent="." unique_id=53266582]
-material = ExtResource("3_qu22l")
 script = ExtResource("4_vgn0t")
 ground = ExtResource("5_bjlwc")
 wall_bottom = 100.0
