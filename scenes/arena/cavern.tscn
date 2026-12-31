@@ -14,7 +14,7 @@
 [ext_resource type="Script" uid="uid://bqb1s4jywsm6" path="res://scripts/arena/day_night.gd" id="11_cgfar"]
 [ext_resource type="Resource" uid="uid://rdbn7w7ym2jq" path="res://assets/arena/lights/day_cycle.tres" id="12_8m4h7"]
 [ext_resource type="PackedScene" path="res://scenes/arena/light_ray.tscn" id="13_78p6k"]
-[ext_resource type="PackedScene" path="res://scenes/arena/props/torch.tscn" id="14_eyixf"]
+[ext_resource type="PackedScene" uid="uid://bjqvwo3wqpgo3" path="res://scenes/arena/props/torch.tscn" id="14_eyixf"]
 [ext_resource type="Texture2D" uid="uid://cvxeo1pxqvgby" path="res://assets/arena/lights/light_bands.png" id="16_kql4j"]
 
 [node name="Cavern" type="Node2D" unique_id=557582546]
@@ -201,27 +201,27 @@ position = Vector2(890, 330)
 [node name="BottomLeft" type="PointLight2D" parent="LavaLights" unique_id=888345574]
 position = Vector2(220, 490)
 color = Color(0.9098039, 0.41568628, 0.15686275, 1)
-energy = 1.6
+energy = 0.9
 texture = ExtResource("16_kql4j")
 height = 24.0
 
 [node name="BottomRight" type="PointLight2D" parent="LavaLights" unique_id=929958697]
 position = Vector2(600, 490)
 color = Color(0.9098039, 0.41568628, 0.15686275, 1)
-energy = 1.6
+energy = 0.9
 texture = ExtResource("16_kql4j")
 height = 24.0
 
 [node name="Left" type="PointLight2D" parent="LavaLights" unique_id=1016242873]
 position = Vector2(50, 410)
 color = Color(0.9098039, 0.41568628, 0.15686275, 1)
-energy = 1.6
+energy = 0.9
 texture = ExtResource("16_kql4j")
 height = 24.0
 
 [node name="Right" type="PointLight2D" parent="LavaLights" unique_id=1623937021]
 position = Vector2(910, 180)
 color = Color(0.9098039, 0.41568628, 0.15686275, 1)
-energy = 1.6
+energy = 0.9
 texture = ExtResource("16_kql4j")
 height = 24.0

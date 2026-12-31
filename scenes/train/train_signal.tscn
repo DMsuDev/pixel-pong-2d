@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b7l3jjligrucj"]
 
-[ext_resource type="SpriteFrames" path="res://assets/train/train_signal.tres" id="1_g1ugf"]
+[ext_resource type="SpriteFrames" uid="uid://cii0tk2vrhcfp" path="res://assets/train/train_signal.tres" id="1_g1ugf"]
 [ext_resource type="Script" uid="uid://gha6alil8dli" path="res://scripts/train/train_signal.gd" id="2_1ctfv"]
 [ext_resource type="Texture2D" uid="uid://cvxeo1pxqvgby" path="res://assets/arena/lights/light_bands.png" id="3_fb21m"]
 
@@ -14,6 +14,5 @@ unique_name_in_owner = true
 visible = false
 position = Vector2(0, -2)
 color = Color(0.972549, 0.64705884, 0.22745098, 1)
-energy = 1.8
 texture = ExtResource("3_fb21m")
 height = 30.0

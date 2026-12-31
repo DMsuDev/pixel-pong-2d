@@ -26,6 +26,7 @@
 [ext_resource type="Script" uid="uid://cs4dv45e5fe51" path="res://scripts/cannon/shots.gd" id="40_3pf0p"]
 [ext_resource type="PackedScene" uid="uid://b4ex4bivij5ch" path="res://scenes/cannon/shot.tscn" id="41_6pkwk"]
 [ext_resource type="Resource" path="res://assets/audio/cues/shot_miss.tres" id="42_msk3y"]
+[ext_resource type="Environment" uid="uid://c0xgekq1jq0rs" path="res://assets/arena/lights/world_environment.tres" id="47_ik8nd"]
 [ext_resource type="Script" uid="uid://c4dwr6hk0hmxb" path="res://scripts/cart/ai_controller.gd" id="ai"]
 [ext_resource type="PackedScene" uid="uid://k6b1fova5xfb" path="res://scenes/ball/ball.tscn" id="ball"]
 [ext_resource type="PackedScene" uid="uid://dm1imgb5b08sn" path="res://scenes/cart/cart_blue.tscn" id="blue"]
@@ -277,3 +278,6 @@ camera = NodePath("../Camera")
 parry_cue = ExtResource("parry")
 shield_cue = ExtResource("13_tdk84")
 miss_cue = ExtResource("42_msk3y")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1259598035]
+environment = ExtResource("47_ik8nd")

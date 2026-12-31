@@ -6,7 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://cvxeo1pxqvgby" path="res://assets/arena/lights/light_bands.png" id="3_1endu"]
 [ext_resource type="Resource" path="res://assets/audio/cues/cart_back.tres" id="3_j13g3"]
 [ext_resource type="Material" path="res://assets/effects/glow.tres" id="4_itsqa"]
-[ext_resource type="SpriteFrames" path="res://assets/carts/cart_blue_big.tres" id="5_ntmqh"]
+[ext_resource type="SpriteFrames" uid="uid://rvm7ye02dy1p" path="res://assets/carts/cart_blue_big.tres" id="5_ntmqh"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2w1tk"]
 size = Vector2(54, 58)
@@ -38,7 +38,7 @@ autoplay = "idle"
 
 [node name="Light" type="PointLight2D" parent="." unique_id=2140537255]
 color = Color(1, 0.9019608, 0.7529412, 1)
-energy = 1.4
+energy = 0.4
 texture = ExtResource("3_1endu")
 height = 50.0
 

@@ -8,7 +8,7 @@ extends StaticBody2D
 @export var hit_cue: SoundCue
 
 @export_group("Flash")
-@export var flash_energy := 2.4
+@export var flash_energy := 1.0
 @export_custom(PROPERTY_HINT_NONE, "suffix:s") var flash_time := 0.35
 
 var _calm_energy := 0.0

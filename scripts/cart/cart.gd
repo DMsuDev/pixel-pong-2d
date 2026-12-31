@@ -53,7 +53,7 @@ const ARRIVAL := 15.0
 @export var big_shape: RectangleShape2D
 
 @export_group("Freeze")
-@export var frozen_color := Color(0.55, 0.8, 1.3)
+@export var frozen_color := Color(0.42, 0.62, 1.0)
 
 ## Wanted direction, from -1 (up) to 1 (down).
 var steering := 0.0

@@ -1,5 +1,5 @@
 shader_type canvas_item;
-render_mode blend_add, unshaded;
+render_mode unshaded;
 // Flat bands of light with the shadow of the bars, in whole pixels, and some dust in the air.
 
 uniform vec2 size = vec2(320.0, 230.0);

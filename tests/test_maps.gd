@@ -9,6 +9,8 @@ func _play() -> void:
 		MatchSetup.map = i
 		await _start(false)
 		_test_map(NAMES[i])
+		# Nobody plays, so the match could end before the towers shoot.
+		_game.set_physics_process(false)
 		await _test_clock(NAMES[i])
 		if NAMES[i] == "Castle":
 			await _test_towers()
@@ -63,7 +65,6 @@ func _test_clock(map_name: String) -> void:
 
 ## Both towers shoot for the whole match, each one at the player of the other side.
 func _test_towers() -> void:
-	_game.set_physics_process(false)
 	var sides: Array[int] = []
 	_game.get_node("%Shots").child_entered_tree.connect(func(node: Node) -> void:
 		if node is Shot:
