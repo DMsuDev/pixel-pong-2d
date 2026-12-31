@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://fiy6qydbppba"]
+
+[ext_resource type="Texture2D" uid="uid://r14ja7kkfwob" path="res://assets/arena/props/keg.png" id="1_lfiw4"]
+[ext_resource type="Texture2D" uid="uid://c8asy5cumdgd2" path="res://assets/arena/props/keg_n.png" id="2_brtl1"]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_2n4qa"]
+diffuse_texture = ExtResource("1_lfiw4")
+normal_texture = ExtResource("2_brtl1")
+
+[node name="Keg" type="Sprite2D" unique_id=1444417337]
+texture = SubResource("CanvasTexture_2n4qa")
+centered = false

@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://8p5143e17khl"]
+
+[ext_resource type="Texture2D" uid="uid://cbp0k10hcpb4l" path="res://assets/arena/props/stool.png" id="1_pucjp"]
+[ext_resource type="Texture2D" uid="uid://c6ecu5rpobb3l" path="res://assets/arena/props/stool_n.png" id="2_2pbm4"]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_nw87w"]
+diffuse_texture = ExtResource("1_pucjp")
+normal_texture = ExtResource("2_2pbm4")
+
+[node name="Stool" type="Sprite2D" unique_id=1338877747]
+texture = SubResource("CanvasTexture_nw87w")
+centered = false
