@@ -27,7 +27,7 @@ land_cue = ExtResource("8_cau2g")
 hoist_cue = ExtResource("9_bxjoq")
 
 [node name="Board" type="Node2D" parent="." unique_id=826881063]
-position = Vector2(480, 110)
+position = Vector2(480, 40)
 script = ExtResource("10_he6wd")
 size = Vector2(320, 84)
 chain_spread = 120.0
@@ -50,14 +50,14 @@ vertical_alignment = 1
 
 [node name="Map" parent="." unique_id=82462200 instance=ExtResource("opt")]
 unique_name_in_owner = true
-position = Vector2(480, 226)
+position = Vector2(480, 156)
 label = "Map"
 options = PackedStringArray("Tavern", "Dungeon", "Castle", "Cavern", "Random")
 text = "<  Map Tavern  >"
 
 [node name="Goals" parent="." unique_id=544992510 instance=ExtResource("opt")]
 unique_name_in_owner = true
-position = Vector2(480, 288)
+position = Vector2(480, 218)
 label = "Goals"
 options = PackedStringArray("3", "5", "7", "9", "11")
 index = 2
@@ -65,12 +65,12 @@ text = "<  Goals 7  >"
 
 [node name="Play" parent="." unique_id=1466837742 instance=ExtResource("13_qlhde")]
 unique_name_in_owner = true
-position = Vector2(480, 350)
+position = Vector2(480, 280)
 text = "Play"
 
 [node name="Back" parent="." unique_id=405214050 instance=ExtResource("13_qlhde")]
 unique_name_in_owner = true
-position = Vector2(480, 412)
+position = Vector2(480, 342)
 text = "Back"
 
 [node name="Ember" parent="." unique_id=1094513618 instance=ExtResource("14_q8eax")]
