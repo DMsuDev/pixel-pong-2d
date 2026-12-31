@@ -1,0 +1,76 @@
+extends "res://tests/test_match.gd"
+## Every map can be chosen and played, and the light of the day changes in all of them.
+
+const NAMES: Array[String] = ["Tavern", "Dungeon", "Castle", "Cavern"]
+
+
+func _play() -> void:
+	for i in NAMES.size():
+		MatchSetup.map = i
+		await _start(false)
+		_test_map(NAMES[i])
+		await _test_clock(NAMES[i])
+		if NAMES[i] == "Castle":
+			await _test_towers()
+		await _stop()
+	MatchSetup.map = MatchSetup.RANDOM_MAP
+	var seen: Dictionary[String, bool] = {}
+	for i in 24:
+		_game = load(MATCH).instantiate()
+		_root.add_child(_game)
+		seen[_map().name] = true
+		await _stop()
+	_expect(seen.size(), 4, "random: every map comes sooner or later")
+	MatchSetup.map = 0
+
+
+func _test_map(map_name: String) -> void:
+	_expect(_map().name, StringName(map_name), "%s: it is the chosen map" % map_name)
+	_expect(_game.get_node("%Map").get_child_count(), 1, "%s: it is the only one" % map_name)
+	var has_mirror := map_name == "Dungeon"
+	_expect(_map().mirror_rails, has_mirror, "%s: mirror rails" % map_name)
+	for team: Team in [_game.get_node("%RedTeam"), _game.get_node("%BlueTeam")]:
+		_expect(team.mirror_cart.is_working(), has_mirror, "%s: mirror cart" % map_name)
+	_expect(_map().find_children("*", "Tower").size(), 2 if map_name == "Castle" else 0, "%s: towers" % map_name)
+	_expect(_map().find_children("*", "Crystal").size(), 4 if map_name == "Cavern" else 0, "%s: crystals" % map_name)
+	# Nobody has an advantage: turned half around, the crystals are the same.
+	for crystal: Crystal in _map().find_children("*", "Crystal"):
+		var twin := Vector2(960, 580) - crystal.position
+		_expect(_map().find_children("*", "Crystal").any(func(other: Crystal) -> bool: return other.position == twin), true, "crystals: fair for both")
+
+
+func _test_clock(map_name: String) -> void:
+	var day_night: DayNight = _map().get_node("%DayNight")
+	var from := day_night.hour
+	for i in 20:
+		await _root.get_tree().process_frame
+	_expect(day_night.hour != from, true, "%s: the time goes by" % map_name)
+	day_night.is_running = false
+	var brightness: Array[float] = []
+	var torches: Array[float] = []
+	for hour: float in [0.25, 0.75]:
+		day_night.hour = hour
+		brightness.append(day_night.color.get_luminance())
+		torches.append(_root.get_tree().get_first_node_in_group(&"torch_lights").energy)
+	_expect(brightness[0] > brightness[1], true, "%s: the day is brighter" % map_name)
+	_expect(torches[0] < torches[1], true, "%s: the torches light more at night" % map_name)
+	# The day never jumps, not even from the end to the start.
+	day_night.hour = 1.0
+	var last := day_night.color
+	day_night.hour = 0.0
+	_expect(day_night.color.is_equal_approx(last), true, "%s: the next day starts where this one ends" % map_name)
+
+
+## Both towers shoot for the whole match, each one at the player of the other side.
+func _test_towers() -> void:
+	_game.set_physics_process(false)
+	var sides: Array[int] = []
+	_game.get_node("%Shots").child_entered_tree.connect(func(node: Node) -> void:
+		if node is Shot:
+			sides.append(node.cart.side))
+	await _ticks(120 * 17)
+	_expect(sides.has(-1) and sides.has(1), true, "towers: they shoot at both players")
+
+
+func _map() -> Arena:
+	return _game.get_node("%Map").get_child(0)

@@ -1,0 +1,12 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/arena/props/pickaxe.png" id="1_w8nn3"]
+[ext_resource type="Texture2D" path="res://assets/arena/props/pickaxe_n.png" id="2_f0tgf"]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_b4bfy"]
+diffuse_texture = ExtResource("1_w8nn3")
+normal_texture = ExtResource("2_f0tgf")
+
+[node name="Pickaxe" type="Sprite2D" unique_id=114504150]
+texture = SubResource("CanvasTexture_b4bfy")
+centered = false

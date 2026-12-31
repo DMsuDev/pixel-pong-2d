@@ -2,10 +2,14 @@
 
 [ext_resource type="Material" path="res://assets/effects/glow.tres" id="1_g2by0"]
 [ext_resource type="Script" uid="uid://cwaa0s5k6coec" path="res://scripts/menu/one_shot_effect.gd" id="2_tcwfu"]
-[ext_resource type="SpriteFrames" path="res://assets/effects/fx_impact.tres" id="impact"]
-[ext_resource type="SpriteFrames" path="res://assets/effects/fx_smoke.tres" id="smoke"]
-[ext_resource type="SpriteFrames" path="res://assets/effects/fx_parry.tres" id="parry"]
-[ext_resource type="SpriteFrames" path="res://assets/effects/fx_explosion.tres" id="explosion"]
+[ext_resource type="SpriteFrames" path="res://assets/effects/fx_pickup.tres" id="7_do5k1"]
+[ext_resource type="SpriteFrames" path="res://assets/effects/fx_muzzle.tres" id="8_qkg2r"]
+[ext_resource type="SpriteFrames" path="res://assets/effects/fx_splinters.tres" id="9_d54f4"]
+[ext_resource type="SpriteFrames" path="res://assets/effects/fx_rubble.tres" id="10_wn4f4"]
+[ext_resource type="SpriteFrames" uid="uid://das1k4v6t6ntv" path="res://assets/effects/fx_explosion.tres" id="explosion"]
+[ext_resource type="SpriteFrames" uid="uid://dqtnhjwwfj20h" path="res://assets/effects/fx_impact.tres" id="impact"]
+[ext_resource type="SpriteFrames" uid="uid://3x3krpkjhpov" path="res://assets/effects/fx_parry.tres" id="parry"]
+[ext_resource type="SpriteFrames" uid="uid://bu45xqjtaobb3" path="res://assets/effects/fx_smoke.tres" id="smoke"]
 
 [node name="OneShotEffect" type="AnimatedSprite2D" unique_id=1263503191]
 material = ExtResource("1_g2by0")
@@ -13,6 +17,10 @@ script = ExtResource("2_tcwfu")
 effects = Dictionary[StringName, SpriteFrames]({
 &"explosion": ExtResource("explosion"),
 &"impact": ExtResource("impact"),
+&"muzzle": ExtResource("8_qkg2r"),
 &"parry": ExtResource("parry"),
-&"smoke": ExtResource("smoke")
+&"pickup": ExtResource("7_do5k1"),
+&"rubble": ExtResource("10_wn4f4"),
+&"smoke": ExtResource("smoke"),
+&"splinters": ExtResource("9_d54f4")
 })

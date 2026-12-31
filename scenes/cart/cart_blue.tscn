@@ -2,8 +2,17 @@
 
 [ext_resource type="Script" uid="uid://b2u8m8md2i001" path="res://scripts/cart/cart.gd" id="1_unkco"]
 [ext_resource type="SpriteFrames" uid="uid://n1gvorkfhns8" path="res://assets/carts/cart_blue.tres" id="2_itsqa"]
+[ext_resource type="Resource" path="res://assets/audio/cues/cart_break.tres" id="2_uagp5"]
 [ext_resource type="Texture2D" uid="uid://cvxeo1pxqvgby" path="res://assets/arena/lights/light_bands.png" id="3_1endu"]
+[ext_resource type="Resource" path="res://assets/audio/cues/cart_back.tres" id="3_j13g3"]
 [ext_resource type="Material" path="res://assets/effects/glow.tres" id="4_itsqa"]
+[ext_resource type="SpriteFrames" path="res://assets/carts/cart_blue_big.tres" id="5_ntmqh"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2w1tk"]
+size = Vector2(54, 58)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c33u2"]
+size = Vector2(73, 78)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_s0onp"]
 size = Vector2(54, 58)
@@ -14,6 +23,12 @@ collision_mask = 0
 sync_to_physics = false
 script = ExtResource("1_unkco")
 side = 1
+break_cue = ExtResource("2_uagp5")
+back_cue = ExtResource("3_j13g3")
+frames = ExtResource("2_itsqa")
+shape = SubResource("RectangleShape2D_2w1tk")
+big_frames = ExtResource("5_ntmqh")
+big_shape = SubResource("RectangleShape2D_c33u2")
 
 [node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=347615553]
 unique_name_in_owner = true

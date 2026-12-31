@@ -1,25 +1,51 @@
 [gd_scene format=3 uid="uid://dd7b3utyc0b5c"]
 
-[ext_resource type="Script" uid="uid://bpslklcf2wp78" path="res://scripts/match/match.gd" id="match"]
-[ext_resource type="PackedScene" uid="uid://tmwbjiqbyipe" path="res://scenes/menu/one_shot_effect.tscn" id="fx"]
+[ext_resource type="Script" uid="uid://fv4jasqriwgq" path="res://scripts/match/ai_level.gd" id="3_xtdla"]
+[ext_resource type="PackedScene" uid="uid://co4houfi4l4wt" path="res://scenes/arena/dungeon.tscn" id="8_jck11"]
+[ext_resource type="PackedScene" uid="uid://cnjt24aigc45i" path="res://scenes/arena/castle.tscn" id="9_f283n"]
+[ext_resource type="PackedScene" uid="uid://bf4srogcdygwx" path="res://scenes/arena/cavern.tscn" id="10_ik8nd"]
+[ext_resource type="PackedScene" uid="uid://cmbb55h8fpksd" path="res://scenes/train/train.tscn" id="12_dqi03"]
+[ext_resource type="PackedScene" uid="uid://b7l3jjligrucj" path="res://scenes/train/train_signal.tscn" id="13_8xhb3"]
+[ext_resource type="Resource" path="res://assets/audio/cues/shield.tres" id="13_tdk84"]
+[ext_resource type="Script" uid="uid://72wgeupd1r67" path="res://scripts/match/items.gd" id="14_ou3fx"]
+[ext_resource type="PackedScene" uid="uid://cngdrkh78fuek" path="res://scenes/obstacles/crate_obstacle.tscn" id="15_pxfpu"]
+[ext_resource type="PackedScene" uid="uid://bnv1lrbq0cuhl" path="res://scenes/obstacles/rock_obstacle.tscn" id="16_jck11"]
+[ext_resource type="PackedScene" uid="uid://dvnqus5emsdwu" path="res://scenes/obstacles/spikes_obstacle.tscn" id="17_f283n"]
+[ext_resource type="Resource" path="res://assets/audio/cues/power_end.tres" id="17_ik8nd"]
+[ext_resource type="PackedScene" uid="uid://bf3pqw8ku5d4f" path="res://scenes/power_ups/power_up.tscn" id="18_ik8nd"]
+[ext_resource type="Resource" path="res://assets/audio/cues/pickup.tres" id="19_hasjl"]
+[ext_resource type="Resource" path="res://assets/audio/cues/explosion.tres" id="20_37db4"]
+[ext_resource type="PackedScene" uid="uid://b6qy7ce3vekwu" path="res://scenes/match/power_row.tscn" id="30_mp6mj"]
+[ext_resource type="Script" uid="uid://y6fh7j52427n" path="res://scripts/match/team.gd" id="33_kyeld"]
+[ext_resource type="SpriteFrames" uid="uid://d3xnks0bo73dr" path="res://assets/carts/cart_red_small.tres" id="34_acp8w"]
+[ext_resource type="SpriteFrames" uid="uid://ds75ui2f5q4ad" path="res://assets/carts/cart_red.tres" id="35_xbydy"]
+[ext_resource type="Material" path="res://assets/effects/glow.tres" id="36_j12iq"]
+[ext_resource type="SpriteFrames" uid="uid://bonrbncb7o8f1" path="res://assets/power_ups/shield_wall.tres" id="37_5yo2d"]
+[ext_resource type="SpriteFrames" uid="uid://1g4ele41fukf" path="res://assets/carts/cart_blue_small.tres" id="38_02r5n"]
+[ext_resource type="SpriteFrames" uid="uid://n1gvorkfhns8" path="res://assets/carts/cart_blue.tres" id="39_275j6"]
+[ext_resource type="Script" uid="uid://cs4dv45e5fe51" path="res://scripts/cannon/shots.gd" id="40_3pf0p"]
+[ext_resource type="PackedScene" uid="uid://b4ex4bivij5ch" path="res://scenes/cannon/shot.tscn" id="41_6pkwk"]
+[ext_resource type="Resource" path="res://assets/audio/cues/shot_miss.tres" id="42_msk3y"]
+[ext_resource type="Script" uid="uid://c4dwr6hk0hmxb" path="res://scripts/cart/ai_controller.gd" id="ai"]
+[ext_resource type="PackedScene" uid="uid://k6b1fova5xfb" path="res://scenes/ball/ball.tscn" id="ball"]
+[ext_resource type="PackedScene" uid="uid://dm1imgb5b08sn" path="res://scenes/cart/cart_blue.tscn" id="blue"]
+[ext_resource type="Script" uid="uid://dxlm8kdeo1fov" path="res://scripts/arena/shake_camera.gd" id="cam"]
 [ext_resource type="Resource" path="res://assets/match/ai_easy.tres" id="easy"]
-[ext_resource type="Resource" path="res://assets/match/ai_normal.tres" id="normal"]
+[ext_resource type="PackedScene" uid="uid://tmwbjiqbyipe" path="res://scenes/menu/one_shot_effect.tscn" id="fx"]
+[ext_resource type="Resource" path="res://assets/audio/cues/goal.tres" id="goal"]
 [ext_resource type="Resource" path="res://assets/match/ai_hard.tres" id="hard"]
 [ext_resource type="Resource" path="res://assets/audio/cues/ball_hit.tres" id="hit"]
+[ext_resource type="Script" uid="uid://bpslklcf2wp78" path="res://scripts/match/match.gd" id="match"]
+[ext_resource type="Resource" path="res://assets/match/ai_normal.tres" id="normal"]
 [ext_resource type="Resource" path="res://assets/audio/cues/parry.tres" id="parry"]
-[ext_resource type="Resource" path="res://assets/audio/cues/wall_hit.tres" id="wall"]
-[ext_resource type="Resource" path="res://assets/audio/cues/goal.tres" id="goal"]
-[ext_resource type="PackedScene" uid="uid://0lrhxyaduqcq" path="res://scenes/arena/tavern.tscn" id="tavern"]
-[ext_resource type="Script" uid="uid://dwwbc0mbht6ri" path="res://scripts/cart/player_controller.gd" id="player"]
-[ext_resource type="Script" uid="uid://c4dwr6hk0hmxb" path="res://scripts/cart/ai_controller.gd" id="ai"]
-[ext_resource type="PackedScene" uid="uid://cwnunsyf3wxx6" path="res://scenes/cart/cart_red.tscn" id="red"]
-[ext_resource type="PackedScene" uid="uid://dm1imgb5b08sn" path="res://scenes/cart/cart_blue.tscn" id="blue"]
-[ext_resource type="PackedScene" uid="uid://k6b1fova5xfb" path="res://scenes/ball/ball.tscn" id="ball"]
-[ext_resource type="Script" uid="uid://dxlm8kdeo1fov" path="res://scripts/arena/shake_camera.gd" id="cam"]
-[ext_resource type="PackedScene" uid="uid://do463p05m833w" path="res://scenes/match/score_banner_red.tscn" id="sred"]
-[ext_resource type="PackedScene" uid="uid://c2q7ggmfgfyb7" path="res://scenes/match/score_banner_blue.tscn" id="sblue"]
-[ext_resource type="PackedScene" uid="uid://druthyd8n0ofp" path="res://scenes/match/result_menu.tscn" id="result"]
 [ext_resource type="PackedScene" uid="uid://brv4tt3g523rx" path="res://scenes/menu/pause_menu.tscn" id="pause"]
+[ext_resource type="Script" uid="uid://dwwbc0mbht6ri" path="res://scripts/cart/player_controller.gd" id="player"]
+[ext_resource type="PackedScene" uid="uid://cwnunsyf3wxx6" path="res://scenes/cart/cart_red.tscn" id="red"]
+[ext_resource type="PackedScene" uid="uid://druthyd8n0ofp" path="res://scenes/match/result_menu.tscn" id="result"]
+[ext_resource type="PackedScene" uid="uid://c2q7ggmfgfyb7" path="res://scenes/match/score_banner_blue.tscn" id="sblue"]
+[ext_resource type="PackedScene" uid="uid://do463p05m833w" path="res://scenes/match/score_banner_red.tscn" id="sred"]
+[ext_resource type="PackedScene" uid="uid://0lrhxyaduqcq" path="res://scenes/arena/tavern.tscn" id="tavern"]
+[ext_resource type="Resource" path="res://assets/audio/cues/wall_hit.tres" id="wall"]
 
 [sub_resource type="RectangleShape2D" id="wall"]
 size = Vector2(1160, 100)
@@ -27,105 +53,227 @@ size = Vector2(1160, 100)
 [sub_resource type="RectangleShape2D" id="goal"]
 size = Vector2(100, 440)
 
-[node name="Match" type="Node2D"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5gud3"]
+size = Vector2(43, 46)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_we2j4"]
+size = Vector2(54, 58)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rj6x8"]
+size = Vector2(43, 46)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1tkxk"]
+size = Vector2(54, 58)
+
+[node name="Match" type="Node2D" unique_id=2028581257]
 script = ExtResource("match")
 effect_scene = ExtResource("fx")
-ai_levels = [ExtResource("easy"), ExtResource("normal"), ExtResource("hard")]
+ai_levels = Array[ExtResource("3_xtdla")]([ExtResource("easy"), ExtResource("normal"), ExtResource("hard")])
+map_scenes = Array[PackedScene]([ExtResource("tavern"), ExtResource("8_jck11"), ExtResource("9_f283n"), ExtResource("10_ik8nd")])
+ball_scene = ExtResource("ball")
 hit_cue = ExtResource("hit")
 parry_cue = ExtResource("parry")
 wall_cue = ExtResource("wall")
 goal_cue = ExtResource("goal")
+shield_cue = ExtResource("13_tdk84")
+power_end_cue = ExtResource("17_ik8nd")
 
-[node name="Tavern" parent="." instance=ExtResource("tavern")]
+[node name="Map" type="Node2D" parent="." unique_id=1510764403]
+unique_name_in_owner = true
 
-[node name="Court" type="Node2D" parent="."]
+[node name="Tavern" parent="Map" unique_id=557582546 instance=ExtResource("tavern")]
 
-[node name="Walls" type="StaticBody2D" parent="Court"]
+[node name="Court" type="Node2D" parent="." unique_id=197040313]
+
+[node name="Walls" type="StaticBody2D" parent="Court" unique_id=121285116]
 collision_mask = 0
 
-[node name="Top" type="CollisionShape2D" parent="Court/Walls"]
+[node name="Top" type="CollisionShape2D" parent="Court/Walls" unique_id=1764111945]
 position = Vector2(480, 73)
 shape = SubResource("wall")
 
-[node name="Bottom" type="CollisionShape2D" parent="Court/Walls"]
+[node name="Bottom" type="CollisionShape2D" parent="Court/Walls" unique_id=1202780317]
 position = Vector2(480, 507)
 shape = SubResource("wall")
 
-[node name="LeftGoal" type="Area2D" parent="Court"]
+[node name="LeftGoal" type="Area2D" parent="Court" unique_id=1866619439]
 unique_name_in_owner = true
 position = Vector2(16, 290)
 collision_layer = 0
 collision_mask = 16
 monitorable = false
 
-[node name="Shape" type="CollisionShape2D" parent="Court/LeftGoal"]
+[node name="Shape" type="CollisionShape2D" parent="Court/LeftGoal" unique_id=397188005]
 shape = SubResource("goal")
 
-[node name="RightGoal" type="Area2D" parent="Court"]
+[node name="RightGoal" type="Area2D" parent="Court" unique_id=1368296748]
 unique_name_in_owner = true
 position = Vector2(944, 290)
 collision_layer = 0
 collision_mask = 16
 monitorable = false
 
-[node name="Shape" type="CollisionShape2D" parent="Court/RightGoal"]
+[node name="Shape" type="CollisionShape2D" parent="Court/RightGoal" unique_id=700045322]
 shape = SubResource("goal")
 
-[node name="ServePoint" type="Marker2D" parent="Court"]
+[node name="ServePoint" type="Marker2D" parent="Court" unique_id=1543407126]
 unique_name_in_owner = true
 position = Vector2(480, 290)
 
-[node name="PlayerOne" type="Node" parent="." node_paths=PackedStringArray("cart")]
+[node name="Items" type="Node2D" parent="." unique_id=1335592661 node_paths=PackedStringArray("train", "left_team", "right_team", "camera")]
 unique_name_in_owner = true
-script = ExtResource("player")
-cart = NodePath("../CartRed")
+script = ExtResource("14_ou3fx")
+train = NodePath("../Train")
+left_team = NodePath("../RedTeam")
+right_team = NodePath("../BlueTeam")
+camera = NodePath("../Camera")
+effect_scene = ExtResource("fx")
+obstacle_scenes = Array[PackedScene]([ExtResource("15_pxfpu"), ExtResource("16_jck11"), ExtResource("17_f283n")])
+power_up_scene = ExtResource("18_ik8nd")
+pickup_cue = ExtResource("19_hasjl")
+blast_cue = ExtResource("20_37db4")
 
-[node name="PlayerTwo" type="Node" parent="." node_paths=PackedStringArray("cart")]
+[node name="Train" parent="." unique_id=628492452 instance=ExtResource("12_dqi03")]
+unique_name_in_owner = true
+position = Vector2(480, -532)
+
+[node name="Signals" type="Node2D" parent="." unique_id=1418341618]
+unique_name_in_owner = true
+
+[node name="TopLeft" parent="Signals" unique_id=2130609007 node_paths=PackedStringArray("train") instance=ExtResource("13_8xhb3")]
+position = Vector2(434, 112)
+train = NodePath("../../Train")
+
+[node name="TopRight" parent="Signals" unique_id=1825186495 node_paths=PackedStringArray("train") instance=ExtResource("13_8xhb3")]
+position = Vector2(526, 112)
+train = NodePath("../../Train")
+
+[node name="BottomLeft" parent="Signals" unique_id=1498136655 node_paths=PackedStringArray("train") instance=ExtResource("13_8xhb3")]
+position = Vector2(434, 472)
+train = NodePath("../../Train")
+
+[node name="BottomRight" parent="Signals" unique_id=1381663735 node_paths=PackedStringArray("train") instance=ExtResource("13_8xhb3")]
+position = Vector2(526, 472)
+train = NodePath("../../Train")
+
+[node name="PlayerOne" type="Node" parent="." unique_id=76079579 node_paths=PackedStringArray("team")]
 unique_name_in_owner = true
 script = ExtResource("player")
-cart = NodePath("../CartBlue")
+team = NodePath("../RedTeam")
+
+[node name="PlayerTwo" type="Node" parent="." unique_id=1564399695 node_paths=PackedStringArray("team")]
+unique_name_in_owner = true
+script = ExtResource("player")
+team = NodePath("../BlueTeam")
 player = "p2"
 
-[node name="Ai" type="Node" parent="." node_paths=PackedStringArray("cart", "ball")]
+[node name="Ai" type="Node" parent="." unique_id=2012800966 node_paths=PackedStringArray("team", "shots")]
 unique_name_in_owner = true
 script = ExtResource("ai")
-cart = NodePath("../CartBlue")
-ball = NodePath("../Ball")
+team = NodePath("../BlueTeam")
+shots = NodePath("../Shots")
 level = ExtResource("normal")
 
-[node name="CartRed" parent="." instance=ExtResource("red")]
+[node name="CartRed" parent="." unique_id=1946550872 instance=ExtResource("red")]
 unique_name_in_owner = true
 position = Vector2(120, 290)
 
-[node name="CartBlue" parent="." instance=ExtResource("blue")]
+[node name="CartBlue" parent="." unique_id=1803807836 instance=ExtResource("blue")]
 unique_name_in_owner = true
 position = Vector2(840, 290)
 
-[node name="Ball" parent="." instance=ExtResource("ball")]
+[node name="Ball" parent="." unique_id=1790984670 instance=ExtResource("ball")]
 unique_name_in_owner = true
 position = Vector2(480, 290)
 
-[node name="Effects" type="Node2D" parent="."]
+[node name="Effects" type="Node2D" parent="." unique_id=585902035]
 unique_name_in_owner = true
 z_index = 3
 
-[node name="Camera" type="Camera2D" parent="."]
+[node name="Camera" type="Camera2D" parent="." unique_id=639816103]
 unique_name_in_owner = true
 position = Vector2(480, 270)
 script = ExtResource("cam")
 
-[node name="Hud" type="CanvasLayer" parent="."]
+[node name="Hud" type="CanvasLayer" parent="." unique_id=114283557]
 
-[node name="RedScore" parent="Hud" instance=ExtResource("sred")]
+[node name="RedScore" parent="Hud" unique_id=128098209 instance=ExtResource("sred")]
 unique_name_in_owner = true
 position = Vector2(28, 4)
 
-[node name="BlueScore" parent="Hud" instance=ExtResource("sblue")]
+[node name="BlueScore" parent="Hud" unique_id=61803850 instance=ExtResource("sblue")]
 unique_name_in_owner = true
 position = Vector2(932, 4)
 
-[node name="ResultMenu" parent="." instance=ExtResource("result")]
+[node name="RedPowers" parent="Hud" unique_id=2061028107 node_paths=PackedStringArray("team") instance=ExtResource("30_mp6mj")]
+position = Vector2(200, 24)
+team = NodePath("../../RedTeam")
+
+[node name="BluePowers" parent="Hud" unique_id=875957398 node_paths=PackedStringArray("team") instance=ExtResource("30_mp6mj")]
+position = Vector2(760, 24)
+team = NodePath("../../BlueTeam")
+step = -27.0
+
+[node name="ResultMenu" parent="." unique_id=934779408 instance=ExtResource("result")]
 unique_name_in_owner = true
 
-[node name="PauseMenu" parent="." instance=ExtResource("pause")]
+[node name="PauseMenu" parent="." unique_id=1108695906 instance=ExtResource("pause")]
 unique_name_in_owner = true
+
+[node name="RedTeam" type="Node2D" parent="." unique_id=3336360 node_paths=PackedStringArray("cart", "mirror_cart", "shield_wall")]
+unique_name_in_owner = true
+script = ExtResource("33_kyeld")
+cart = NodePath("../CartRed")
+mirror_cart = NodePath("MirrorCart")
+shield_wall = NodePath("ShieldWall")
+
+[node name="MirrorCart" parent="RedTeam" unique_id=905554902 instance=ExtResource("red")]
+position = Vector2(260, 290)
+frames = ExtResource("34_acp8w")
+shape = SubResource("RectangleShape2D_5gud3")
+big_frames = ExtResource("35_xbydy")
+big_shape = SubResource("RectangleShape2D_we2j4")
+
+[node name="ShieldWall" type="AnimatedSprite2D" parent="RedTeam" unique_id=1133626798]
+material = ExtResource("36_j12iq")
+position = Vector2(72, 290)
+sprite_frames = ExtResource("37_5yo2d")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="BlueTeam" type="Node2D" parent="." unique_id=1823694590 node_paths=PackedStringArray("cart", "mirror_cart", "shield_wall")]
+unique_name_in_owner = true
+script = ExtResource("33_kyeld")
+cart = NodePath("../CartBlue")
+mirror_cart = NodePath("MirrorCart")
+shield_wall = NodePath("ShieldWall")
+
+[node name="MirrorCart" parent="BlueTeam" unique_id=1186717089 instance=ExtResource("blue")]
+position = Vector2(700, 290)
+frames = ExtResource("38_02r5n")
+shape = SubResource("RectangleShape2D_rj6x8")
+big_frames = ExtResource("39_275j6")
+big_shape = SubResource("RectangleShape2D_1tkxk")
+
+[node name="ShieldWall" type="AnimatedSprite2D" parent="BlueTeam" unique_id=1495315504]
+material = ExtResource("36_j12iq")
+position = Vector2(888, 290)
+sprite_frames = ExtResource("37_5yo2d")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="Balls" type="Node2D" parent="." unique_id=925607446]
+unique_name_in_owner = true
+
+[node name="Shots" type="Node2D" parent="." unique_id=170113708 node_paths=PackedStringArray("left_team", "right_team", "camera") groups=["shots"]]
+unique_name_in_owner = true
+z_index = 2
+script = ExtResource("40_3pf0p")
+left_team = NodePath("../RedTeam")
+right_team = NodePath("../BlueTeam")
+shot_scene = ExtResource("41_6pkwk")
+effect_scene = ExtResource("fx")
+camera = NodePath("../Camera")
+parry_cue = ExtResource("parry")
+shield_cue = ExtResource("13_tdk84")
+miss_cue = ExtResource("42_msk3y")

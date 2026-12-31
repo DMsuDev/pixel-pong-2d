@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://cngdrkh78fuek"]
+
+[ext_resource type="Script" uid="uid://blyb1ixlhqpqp" path="res://scripts/obstacles/obstacle.gd" id="1_4ucts"]
+[ext_resource type="PackedScene" uid="uid://tmwbjiqbyipe" path="res://scenes/menu/one_shot_effect.tscn" id="2_m5sjm"]
+[ext_resource type="Resource" path="res://assets/audio/cues/obstacle_land.tres" id="3_n0iti"]
+[ext_resource type="Resource" path="res://assets/audio/cues/obstacle_hit.tres" id="4_1rdir"]
+[ext_resource type="Resource" path="res://assets/audio/cues/obstacle_break.tres" id="5_mmgqm"]
+[ext_resource type="SpriteFrames" path="res://assets/obstacles/crate.tres" id="6_dc6r5"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fmpbv"]
+size = Vector2(24, 24)
+
+[node name="CrateObstacle" type="StaticBody2D" unique_id=706433745 groups=["obstacles"]]
+collision_layer = 32
+collision_mask = 0
+script = ExtResource("1_4ucts")
+effect_scene = ExtResource("2_m5sjm")
+land_cue = ExtResource("3_n0iti")
+hit_cue = ExtResource("4_1rdir")
+break_cue = ExtResource("5_mmgqm")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=80627835]
+unique_name_in_owner = true
+sprite_frames = ExtResource("6_dc6r5")
+animation = &"idle"
+
+[node name="Shape" type="CollisionShape2D" parent="." unique_id=151795520]
+unique_name_in_owner = true
+shape = SubResource("RectangleShape2D_fmpbv")

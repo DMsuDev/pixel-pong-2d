@@ -1,0 +1,12 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/arena/props/stalagmite.png" id="1_3iuse"]
+[ext_resource type="Texture2D" path="res://assets/arena/props/stalagmite_n.png" id="2_4qbj7"]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_bmg65"]
+diffuse_texture = ExtResource("1_3iuse")
+normal_texture = ExtResource("2_4qbj7")
+
+[node name="Stalagmite" type="Sprite2D" unique_id=1638213725]
+texture = SubResource("CanvasTexture_bmg65")
+centered = false

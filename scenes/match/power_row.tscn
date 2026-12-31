@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://b6qy7ce3vekwu"]
+
+[ext_resource type="Script" uid="uid://obck7arorv7u" path="res://scripts/match/power_row.gd" id="1_30mhf"]
+[ext_resource type="SpriteFrames" uid="uid://ba76qj4mg6fmh" path="res://assets/power_ups/power_ups.tres" id="2_frol5"]
+
+[node name="PowerRow" type="Node2D" unique_id=2061028107]
+script = ExtResource("1_30mhf")
+
+[node name="Boost" type="AnimatedSprite2D" parent="." unique_id=468047963]
+sprite_frames = ExtResource("2_frol5")
+animation = &"boost"
+autoplay = "boost"
+
+[node name="Magnet" type="AnimatedSprite2D" parent="." unique_id=812544837]
+sprite_frames = ExtResource("2_frol5")
+animation = &"magnet"
+autoplay = "magnet"
+
+[node name="Grow" type="AnimatedSprite2D" parent="." unique_id=2110612866]
+sprite_frames = ExtResource("2_frol5")
+animation = &"grow"
+autoplay = "grow"
+
+[node name="Shield" type="AnimatedSprite2D" parent="." unique_id=732587206]
+sprite_frames = ExtResource("2_frol5")
+animation = &"shield"
+autoplay = "shield"
+
+[node name="Freeze" type="AnimatedSprite2D" parent="." unique_id=1461268961]
+sprite_frames = ExtResource("2_frol5")
+animation = &"freeze"
+autoplay = "freeze"
+
+[node name="Mirror" type="AnimatedSprite2D" parent="." unique_id=283777101]
+sprite_frames = ExtResource("2_frol5")
+animation = &"mirror"
+autoplay = "mirror"

@@ -13,22 +13,15 @@ const MIDDLE := Vector2(480, 290)
 @export_group("Speeds")
 @export_custom(PROPERTY_HINT_NONE, "suffix:px/s") var ball_speed := 330.0
 @export_custom(PROPERTY_HINT_NONE, "suffix:px/s") var cart_speed := 230.0
-@export_custom(PROPERTY_HINT_NONE, "suffix:px/s") var train_speed := 300.0
 
-@export_group("Train")
-@export_custom(PROPERTY_HINT_NONE, "suffix:s") var first_train := 6.0
-@export_custom(PROPERTY_HINT_NONE, "suffix:s") var train_wait := 13.0
-@export_custom(PROPERTY_HINT_NONE, "suffix:px") var train_length := 532.0
-
-var is_train_passing := false
+var is_train_passing: bool:
+	get:
+		return %Train.is_passing
 
 var _ball_velocity := Vector2.ZERO
-var _next_train := 0.0
-var _smoke := 0.0
 
 
 func _ready() -> void:
-	_next_train = first_train
 	_serve(-1.0)
 
 
@@ -36,7 +29,6 @@ func _process(delta: float) -> void:
 	_move_ball(delta)
 	_move_cart(%CartRed, -1.0, delta)
 	_move_cart(%CartBlue, 1.0, delta)
-	_move_train(delta)
 
 
 func shake(pixels: float) -> void:
@@ -84,7 +76,7 @@ func _move_ball(delta: float) -> void:
 		cart.play(&"parry")
 		_hit()
 	elif is_train_passing and absf(ball.position.x - MIDDLE.x) < 42 and signf(MIDDLE.x - ball.position.x) == side \
-			and ball.position.y > %Train.position.y and ball.position.y < %Train.position.y + train_length:
+			and ball.position.y > %Train.position.y and ball.position.y < %Train.position.y + %Train.length:
 		_ball_velocity.x *= -1
 		_hit()
 
@@ -102,22 +94,3 @@ func _move_cart(cart: AnimatedSprite2D, side: float, delta: float) -> void:
 	cart.position.y += clampf((wanted - cart.position.y) * 7, -cart_speed, cart_speed) * delta
 	if not cart.is_playing():
 		cart.play(&"idle")
-
-
-func _move_train(delta: float) -> void:
-	if not is_train_passing:
-		_next_train -= delta
-		if _next_train > 0:
-			return
-		is_train_passing = true
-		%Train.position.y = -train_length - 20
-	%Train.visible = true
-	%Train.position.y += train_speed * delta
-	_smoke -= delta
-	if _smoke <= 0:
-		_smoke = 0.12
-		add_effect(&"smoke", %Train.position + Vector2(randf_range(-6, 6), train_length - 60))
-	if %Train.position.y > get_viewport_rect().size.y + 20:
-		is_train_passing = false
-		%Train.visible = false
-		_next_train = train_wait

@@ -7,3 +7,4 @@ script = ExtResource("1")
 reaction = 0.24
 error = 38.0
 parry_chance = 0.2
+dodge_chance = 0.65

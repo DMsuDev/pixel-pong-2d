@@ -7,9 +7,10 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_r8c1m"]
 radius = 9.0
 
-[node name="Ball" type="CharacterBody2D" unique_id=2042855839]
+[node name="Ball" type="CharacterBody2D" unique_id=2042855839 groups=["balls"]]
 z_index = 2
 collision_layer = 16
+collision_mask = 41
 motion_mode = 1
 script = ExtResource("1_xotqv")
 

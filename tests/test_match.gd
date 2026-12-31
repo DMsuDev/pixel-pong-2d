@@ -8,6 +8,8 @@ const FAST := 20
 var _errors: Array[String] = []
 var _root: Window
 var _game: Match
+## Trains would get in the way of the tests that measure the ball.
+var has_trains := false
 
 
 func run(root: Node) -> Array[String]:
@@ -232,6 +234,7 @@ func _start(versus_ai: bool) -> void:
 	MatchSetup.goals = 7
 	_game = load(MATCH).instantiate()
 	_root.add_child(_game)
+	_game.get_node("%Train").has_calls = has_trains
 	await _ticks(2)
 
 

@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/arena/light_ray.gd" id="1_vnf53"]
+[ext_resource type="Shader" path="res://assets/arena/lights/light_ray.gdshader" id="2_7881s"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_gmrk6"]
+shader = ExtResource("2_7881s")
+shader_parameter/size = null
+shader_parameter/top_width = null
+shader_parameter/bottom_width = null
+shader_parameter/bars = null
+shader_parameter/bands = null
+shader_parameter/strength = null
+shader_parameter/dust_cell = null
+shader_parameter/dust_speed = null
+
+[node name="LightRay" type="Node2D" unique_id=2099168052]
+z_index = 1
+script = ExtResource("1_vnf53")
+
+[node name="Beam" type="ColorRect" parent="." unique_id=1136671239]
+unique_name_in_owner = true
+material = SubResource("ShaderMaterial_gmrk6")
+offset_left = -160.0
+offset_right = 160.0
+offset_bottom = 230.0
+mouse_filter = 2

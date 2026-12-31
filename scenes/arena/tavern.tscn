@@ -1,16 +1,19 @@
 [gd_scene format=4 uid="uid://0lrhxyaduqcq"]
 
-[ext_resource type="Script" uid="uid://be3q8i0blqkd4" path="res://scripts/arena/arena.gd" id="1_3wgp0"]
-[ext_resource type="TileSet" uid="uid://6n0d2h8kuwiy" path="res://assets/arena/tiles/tavern.tres" id="2_sdu07"]
-[ext_resource type="PackedScene" uid="uid://ppymideme702" path="res://scenes/arena/props/crate.tscn" id="3_2xo2v"]
-[ext_resource type="PackedScene" uid="uid://cvrt6u8rwntfi" path="res://scenes/arena/props/barrel.tscn" id="4_wpfnl"]
-[ext_resource type="PackedScene" uid="uid://cptprsqg7d6sm" path="res://scenes/arena/props/table.tscn" id="5_epalw"]
-[ext_resource type="PackedScene" uid="uid://8p5143e17khl" path="res://scenes/arena/props/stool.tscn" id="6_7tqwu"]
-[ext_resource type="PackedScene" uid="uid://c1ilrondfc5sa" path="res://scenes/arena/props/anvil.tscn" id="7_r5lgg"]
-[ext_resource type="PackedScene" uid="uid://fiy6qydbppba" path="res://scenes/arena/props/keg.tscn" id="8_vaup3"]
-[ext_resource type="PackedScene" uid="uid://cgb0vdfbmetop" path="res://scenes/arena/props/banner_red.tscn" id="9_ccu53"]
-[ext_resource type="PackedScene" uid="uid://b6s33c6kiwqe7" path="res://scenes/arena/props/banner_blue.tscn" id="10_ivhxa"]
-[ext_resource type="PackedScene" uid="uid://bjqvwo3wqpgo3" path="res://scenes/arena/props/torch.tscn" id="11_3tb7c"]
+[ext_resource type="Script" path="res://scripts/arena/arena.gd" id="1_3wgp0"]
+[ext_resource type="TileSet" path="res://assets/arena/tiles/tavern.tres" id="2_sdu07"]
+[ext_resource type="PackedScene" path="res://scenes/arena/props/crate.tscn" id="3_2xo2v"]
+[ext_resource type="PackedScene" path="res://scenes/arena/props/barrel.tscn" id="4_wpfnl"]
+[ext_resource type="PackedScene" path="res://scenes/arena/props/table.tscn" id="5_epalw"]
+[ext_resource type="PackedScene" path="res://scenes/arena/props/stool.tscn" id="6_7tqwu"]
+[ext_resource type="PackedScene" path="res://scenes/arena/props/anvil.tscn" id="7_r5lgg"]
+[ext_resource type="PackedScene" path="res://scenes/arena/props/keg.tscn" id="8_vaup3"]
+[ext_resource type="PackedScene" path="res://scenes/arena/props/banner_red.tscn" id="9_ccu53"]
+[ext_resource type="PackedScene" path="res://scenes/arena/props/banner_blue.tscn" id="10_ivhxa"]
+[ext_resource type="PackedScene" path="res://scenes/arena/props/torch.tscn" id="11_3tb7c"]
+[ext_resource type="Script" path="res://scripts/arena/day_night.gd" id="11_7tqwu"]
+[ext_resource type="Resource" path="res://assets/arena/lights/day_cycle.tres" id="12_r5lgg"]
+[ext_resource type="PackedScene" path="res://scenes/arena/light_ray.tscn" id="13_vaup3"]
 
 [node name="Tavern" type="Node2D" unique_id=557582546]
 script = ExtResource("1_3wgp0")
@@ -228,8 +231,17 @@ position = Vector2(680, 46)
 [node name="BannerBlue3" parent="Props" unique_id=1392535982 instance=ExtResource("10_ivhxa")]
 position = Vector2(880, 46)
 
-[node name="Ambient" type="CanvasModulate" parent="." unique_id=1027815248]
+[node name="DayNight" type="CanvasModulate" parent="." unique_id=1027815248]
+unique_name_in_owner = true
 color = Color(0.3529412, 0.39215687, 0.65882355, 1)
+script = ExtResource("11_7tqwu")
+cycle = ExtResource("12_r5lgg")
+
+[node name="Ray1" parent="DayNight" unique_id=2099168052 instance=ExtResource("13_vaup3")]
+position = Vector2(190, 40)
+
+[node name="Ray2" parent="DayNight" unique_id=1261452217 instance=ExtResource("13_vaup3")]
+position = Vector2(770, 40)
 
 [node name="Torches" type="Node2D" parent="." unique_id=53266582]
 

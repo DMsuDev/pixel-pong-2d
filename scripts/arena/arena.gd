@@ -1,4 +1,5 @@
 @tool
+class_name Arena
 extends Node2D
 ## Shared root of every map. The tiles are painted in the scene, never from code.
 
@@ -13,6 +14,12 @@ extends Node2D
 
 func _ready() -> void:
 	_update_mirror_rails()
+
+
+## The time goes by from this moment of the day.
+func start_clock(hour: float) -> void:
+	%DayNight.hour = hour
+	%DayNight.is_running = true
 
 
 func _update_mirror_rails() -> void:

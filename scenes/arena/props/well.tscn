@@ -1,0 +1,12 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/arena/props/well.png" id="1_iph1y"]
+[ext_resource type="Texture2D" path="res://assets/arena/props/well_n.png" id="2_pi0av"]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_pg4uj"]
+diffuse_texture = ExtResource("1_iph1y")
+normal_texture = ExtResource("2_pi0av")
+
+[node name="Well" type="Sprite2D" unique_id=1736559465]
+texture = SubResource("CanvasTexture_pg4uj")
+centered = false

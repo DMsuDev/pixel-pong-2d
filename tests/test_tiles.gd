@@ -3,7 +3,9 @@ extends RefCounted
 
 const TILESETS := "res://assets/arena/tiles/%s.tres"
 const THEMES: Array[String] = ["tavern", "dungeon", "castle", "cavern"]
-const MAPS: Array[String] = ["res://scenes/arena/tavern.tscn"]
+const MAPS: Array[String] = [
+	"res://scenes/arena/tavern.tscn", "res://scenes/arena/dungeon.tscn",
+	"res://scenes/arena/castle.tscn", "res://scenes/arena/cavern.tscn"]
 const TERRAIN_CASES := 47
 const LIQUID_SOURCE := 1
 const LIQUID_FRAMES := 6

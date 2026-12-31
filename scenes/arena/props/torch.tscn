@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://bjqvwo3wqpgo3"]
 
-[ext_resource type="Texture2D" uid="uid://bnt62pimlwjv0" path="res://assets/arena/props/torch.png" id="1_1otuq"]
-[ext_resource type="Texture2D" uid="uid://c8ci6j8s26up4" path="res://assets/arena/props/torch_n.png" id="2_uan6j"]
-[ext_resource type="SpriteFrames" uid="uid://bcdj587fovqfo" path="res://assets/arena/props/torch_flame.tres" id="3_lm5lo"]
-[ext_resource type="Texture2D" uid="uid://cvxeo1pxqvgby" path="res://assets/arena/lights/light_bands.png" id="4_pfqma"]
+[ext_resource type="Texture2D" path="res://assets/arena/props/torch.png" id="1_1otuq"]
+[ext_resource type="Texture2D" path="res://assets/arena/props/torch_n.png" id="2_uan6j"]
+[ext_resource type="SpriteFrames" path="res://assets/arena/props/torch_flame.tres" id="3_lm5lo"]
+[ext_resource type="Texture2D" path="res://assets/arena/lights/light_bands.png" id="4_pfqma"]
 
 [sub_resource type="CanvasTexture" id="CanvasTexture_ipds5"]
 diffuse_texture = ExtResource("1_1otuq")
@@ -24,7 +24,7 @@ animation = &"warm"
 autoplay = "warm"
 centered = false
 
-[node name="Light" type="PointLight2D" parent="." unique_id=1937071211]
+[node name="Light" type="PointLight2D" parent="." unique_id=1937071211 groups=["torch_lights"]]
 position = Vector2(6, -4)
 color = Color(1, 0.7529412, 0.28235295, 1)
 energy = 2.6

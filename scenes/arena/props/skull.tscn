@@ -1,0 +1,12 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/arena/props/skull.png" id="1_840lu"]
+[ext_resource type="Texture2D" path="res://assets/arena/props/skull_n.png" id="2_mmgk6"]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_2ybqg"]
+diffuse_texture = ExtResource("1_840lu")
+normal_texture = ExtResource("2_mmgk6")
+
+[node name="Skull" type="Sprite2D" unique_id=1269128643]
+texture = SubResource("CanvasTexture_2ybqg")
+centered = false

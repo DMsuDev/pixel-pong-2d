@@ -1,0 +1,120 @@
+class_name Shots
+extends Node2D
+## Referee of the cannons: who is in danger, and what each cannon ball does when it arrives.
+
+@export var left_team: Team
+@export var right_team: Team
+@export var shot_scene: PackedScene
+@export var effect_scene: PackedScene
+@export var camera: ShakeCamera
+## Time between two cannon balls that arrive at the same player.
+@export_custom(PROPERTY_HINT_NONE, "suffix:s") var gap := 0.7
+
+@export_group("Shake")
+@export_custom(PROPERTY_HINT_NONE, "suffix:px") var shot_shake := 2.5
+@export_custom(PROPERTY_HINT_NONE, "suffix:px") var break_shake := 6.0
+@export_custom(PROPERTY_HINT_NONE, "suffix:px") var parry_shake := 3.0
+
+@export_group("Sounds")
+@export var parry_cue: SoundCue
+@export var shield_cue: SoundCue
+@export var miss_cue: SoundCue
+
+## Nobody aims when the match is over.
+var is_open := true
+
+
+func team_of(side: int) -> Team:
+	return left_team if side < 0 else right_team
+
+
+## Starts to aim at a player. Returns null when there is no cart to aim at.
+func aim(side: int) -> Shot:
+	var carts := team_of(side).working_carts()
+	if not is_open or carts.is_empty():
+		return null
+	return _add(carts[0])
+
+
+## Ends every shot, for the end of the match.
+func close() -> void:
+	is_open = false
+	for shot: Shot in find_children("*", "Shot", false, false):
+		shot.queue_free()
+
+
+## Only one locked or flying shot for each player.
+func can_lock(shot: Shot) -> bool:
+	return danger(shot.cart.side) == null
+
+
+## The next cannon ball that a player has to avoid, or null.
+func danger(side: int) -> Shot:
+	var next: Shot = null
+	for shot: Shot in find_children("*", "Shot", false, false):
+		if shot.stage != Shot.Stage.AIMING and shot.cart.side == side and not shot.is_queued_for_deletion():
+			if next == null or shot.time_left < next.time_left:
+				next = shot
+	return next
+
+
+func add_effect(effect: StringName, at: Vector2) -> void:
+	var sprite: AnimatedSprite2D = effect_scene.instantiate()
+	sprite.position = at.round()
+	add_child(sprite)
+	sprite.start(effect)
+
+
+func on_fired(shot: Shot) -> void:
+	add_effect(&"muzzle", shot.from)
+	camera.shake(shot_shake)
+
+
+func _add(cart: Cart) -> Shot:
+	var shot: Shot = shot_scene.instantiate()
+	shot.cart = cart
+	shot.arrived.connect(_on_arrived)
+	add_child(shot)
+	return shot
+
+
+func _on_arrived(shot: Shot) -> void:
+	shot.queue_free()
+	if not shot.reaches_cart():
+		add_effect(&"rubble", shot.to)
+		Audio.play(miss_cue)
+		return
+	if team_of(shot.cart.side).use_shield():
+		add_effect(&"parry", shot.to)
+		Audio.play(shield_cue)
+		return
+	match shot.cart.take_shot():
+		Cart.ShotResult.PARRIED:
+			add_effect(&"parry", shot.to)
+			camera.shake(parry_shake)
+			Audio.play(parry_cue)
+			_send_back(shot)
+		Cart.ShotResult.BROKEN:
+			camera.shake(break_shake)
+		Cart.ShotResult.SAFE:
+			add_effect(&"impact", shot.to)
+			Audio.play(miss_cue)
+
+
+func _send_back(shot: Shot) -> void:
+	var rival := -shot.cart.side
+	var carts := team_of(rival).working_carts()
+	if carts.is_empty():
+		return
+	var last := 0.0
+	for other: Shot in find_children("*", "Shot", false, false):
+		if other.cart.side != rival or other.is_queued_for_deletion():
+			continue
+		if other.stage == Shot.Stage.LOCKED:
+			# This one is already coming, so the cannon has to wait.
+			other.stage = Shot.Stage.AIMING
+		elif other.stage == Shot.Stage.FLYING:
+			last = maxf(last, other.time_left)
+	var back := _add(carts[0])
+	back.aim(Vector2(shot.cart.front(), shot.cart.global_position.y))
+	back.fire(last + gap if last > 0.0 else 0.0)

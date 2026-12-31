@@ -1,0 +1,12 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/arena/props/hay.png" id="1_rg3j8"]
+[ext_resource type="Texture2D" path="res://assets/arena/props/hay_n.png" id="2_kau31"]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_1patf"]
+diffuse_texture = ExtResource("1_rg3j8")
+normal_texture = ExtResource("2_kau31")
+
+[node name="Hay" type="Sprite2D" unique_id=169051156]
+texture = SubResource("CanvasTexture_1patf")
+centered = false
