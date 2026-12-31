@@ -1,4 +1,5 @@
 ## Generates the sounds and the menu music, always with the same result.
+## The parry and the explosion come from build_sounds.py.
 ## Run: godot --headless --path . --script tools/build_sounds.gd -- <output folder>
 extends SceneTree
 
@@ -32,9 +33,9 @@ var _random := RandomNumberGenerator.new()
 func _initialize() -> void:
 	var folder := "res://assets/audio" if OS.get_cmdline_user_args().is_empty() else OS.get_cmdline_user_args()[0]
 	var failed := false
-	for sound: String in ["ui_move", "ui_confirm", "ui_back", "ball_hit", "wall_hit", "parry", "goal",
+	for sound: String in ["ui_move", "ui_confirm", "ui_back", "ball_hit", "wall_hit", "goal",
 			"train_warning", "cannon_aim", "cannon_lock", "cannon_shot", "shot_miss", "bolt_shot", "fire_breath",
-			"explosion", "fuse", "cart_break", "cart_back", "obstacle_land", "obstacle_hit", "obstacle_break",
+			"fuse", "cart_break", "cart_back", "obstacle_land", "obstacle_hit", "obstacle_break",
 			"crystal", "pickup", "power_end", "shield",
 			"sign_drop", "sign_land", "sign_hoist", "gate_slam", "gate_open"]:
 		_random.seed = SEED
@@ -74,16 +75,6 @@ func _wall_hit() -> PackedFloat32Array:
 	var sound := _silence(0.16)
 	_mix(sound, _strike(340.0, WOOD, 0.16), 0.0, 0.8)
 	_mix(sound, _noise(0.08, 0.35, 0.012), 0.0, 0.8)
-	return sound
-
-
-## Iron against the ball, brighter than a normal hit.
-func _parry() -> PackedFloat32Array:
-	var sound := _silence(0.7)
-	_mix(sound, _strike(210.0, WOOD, 0.2), 0.0, 0.6)
-	_mix(sound, _strike(740.0, IRON, 0.7), 0.0, 1.0)
-	_mix(sound, _strike(1110.0, IRON, 0.5), 0.03, 0.6)
-	_mix(sound, _noise(0.1, 0.4, 0.015), 0.0, 0.6)
 	return sound
 
 
@@ -178,18 +169,6 @@ func _fire_breath() -> PackedFloat32Array:
 		low += (_random.randf_range(-1.0, 1.0) - low) * (0.05 + 0.12 * exp(-t * 3.0))
 		sound[i] = low * minf(t / 0.08, 1.0) * exp(-maxf(t - 0.35, 0.0) * 4.0) * (1.0 + 0.3 * sin(TAU * 23.0 * t))
 	return _soft_end(sound)
-
-
-func _explosion() -> PackedFloat32Array:
-	var sound := _silence(1.4)
-	var phase := 0.0
-	for i in sound.size():
-		var t := float(i) / RATE
-		phase += TAU * (30.0 + 80.0 * exp(-t * 12.0)) / RATE
-		sound[i] = tanh(3.0 * sin(phase)) * exp(-t * 4.0)
-	_mix(sound, _noise(1.3, 0.05, 0.35), 0.0, 1.8)
-	_mix(sound, _noise(0.12, 0.7, 0.03), 0.0, 0.8)
-	return sound
 
 
 func _fuse() -> PackedFloat32Array:

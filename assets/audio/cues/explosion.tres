@@ -1,9 +1,21 @@
 [gd_resource type="Resource" script_class="SoundCue" format=3]
 
 [ext_resource type="Script" uid="uid://dj0d7ewi6drc3" path="res://scripts/audio/sound_cue.gd" id="1"]
-[ext_resource type="AudioStream" uid="uid://crqio681b16hh" path="res://assets/audio/sfx/explosion.wav" id="2"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/explosion_1.wav" id="s1"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/explosion_2.wav" id="s2"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/explosion_3.wav" id="s3"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/explosion_4.wav" id="s4"]
+
+[sub_resource type="AudioStreamRandomizer" id="variants"]
+random_pitch_semitones = 1.0
+random_volume_offset_db = 1.0
+streams_count = 4
+stream_0/stream = ExtResource("s1")
+stream_1/stream = ExtResource("s2")
+stream_2/stream = ExtResource("s3")
+stream_3/stream = ExtResource("s4")
 
 [resource]
 script = ExtResource("1")
-stream = ExtResource("2")
+stream = SubResource("variants")
 max_instances = 2

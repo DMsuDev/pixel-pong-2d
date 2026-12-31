@@ -165,6 +165,6 @@ También se puede jugar con mando*.
 
 ## Audio
 
-- Efectos propios, con volumen separado para música, efectos e interfaz. De momento no hay música.
+- Efectos propios, salvo el parry y la explosión, que usan grabaciones libres (CC0) y tienen varias tomas. El volumen de la música, los efectos y la interfaz se ajusta por separado. De momento no hay música.
 - La pelota suena más aguda cuanto más rápido va*.
 - El aviso del tren y el de los cañones se oyen antes de que ocurran.

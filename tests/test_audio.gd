@@ -124,5 +124,10 @@ func _test_files() -> void:
 		var cue := load(CUES + file_name) as SoundCue
 		_expect(cue != null and cue.stream != null, true, file_name + " has a sound")
 		_expect(cue != null and AudioServer.get_bus_index(cue.bus) >= 0, true, file_name + " has a bus")
+	for file_name: String in ["parry.tres", "explosion.tres"]:
+		var takes := (load(CUES + file_name) as SoundCue).stream as AudioStreamRandomizer
+		_expect(takes != null and takes.streams_count > 3, true, file_name + " has several takes")
+		for i in takes.streams_count if takes != null else 0:
+			_expect(takes.get_stream(i) != null, true, "%s has take %d" % [file_name, i + 1])
 	var theme := load(MENU_THEME) as AudioStreamWAV if ResourceLoader.exists(MENU_THEME) else null
 	_expect(theme != null and theme.loop_mode != AudioStreamWAV.LOOP_DISABLED, true, "menu theme loops")
