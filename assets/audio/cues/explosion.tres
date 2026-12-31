@@ -19,3 +19,4 @@ stream_3/stream = ExtResource("s4")
 script = ExtResource("1")
 stream = SubResource("variants")
 max_instances = 2
+music_dip = 6.0

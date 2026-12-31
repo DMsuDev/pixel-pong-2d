@@ -33,6 +33,7 @@ func _play() -> void:
 
 func _test_map(map_name: String) -> void:
 	_expect(_map().name, StringName(map_name), "%s: it is the chosen map" % map_name)
+	_expect(_is_playing(_game.maps.music_of(NAMES.find(map_name))), true, "%s: it has its music" % map_name)
 	_expect(_game.get_node("%Map").get_child_count(), 1, "%s: it is the only one" % map_name)
 	var has_mirror := map_name == "Dungeon"
 	_expect(_map().rails == Arena.Rails.TWO, has_mirror, "%s: mirror rails" % map_name)

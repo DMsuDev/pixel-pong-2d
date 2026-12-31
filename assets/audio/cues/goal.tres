@@ -7,3 +7,4 @@
 script = ExtResource("1")
 stream = ExtResource("2")
 max_instances = 1
+music_dip = 6.0

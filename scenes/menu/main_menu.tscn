@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dfol6lbst3rqk"]
 
 [ext_resource type="Script" uid="uid://74nlqr6corqe" path="res://scripts/menu/main_menu.gd" id="1_3h20m"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/menu.ogg" id="2_music"]
 [ext_resource type="Resource" path="res://assets/audio/cues/goal.tres" id="3_si58d"]
 [ext_resource type="PackedScene" uid="uid://p2ux3dlo77sp" path="res://scenes/menu/backdrop.tscn" id="4_anexq"]
 [ext_resource type="Texture2D" uid="uid://y73m40sk00h3" path="res://assets/ui/vignette.png" id="5_qvxhw"]
@@ -26,6 +27,7 @@
 [node name="MainMenu" type="Node2D" unique_id=2048807505]
 script = ExtResource("1_3h20m")
 match_scene = "res://scenes/match/match.tscn"
+music = ExtResource("2_music")
 title_cue = ExtResource("3_si58d")
 
 [node name="Backdrop" parent="." unique_id=255603808 instance=ExtResource("4_anexq")]

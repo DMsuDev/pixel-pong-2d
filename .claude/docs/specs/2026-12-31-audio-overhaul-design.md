@@ -12,9 +12,18 @@ All the other effects stay as they were, made by `tools/build_sounds.gd`.
 
 ## Music
 
-Not started. Approved so far:
+The first theme was synthetic, played almost 7 notes per second in a loop of 29 seconds, and it was painful.
+It is gone. `tools/build_music.py` plays the new ones with recorded instruments:
 
-- A calm theme for the menu and a livelier one for the match, 1.5 to 2 minutes each, plus a short victory ending.
-- Recorded instruments, rests, and no constant high notes. The first theme played almost 7 notes per second
-  in a loop of 29 seconds, and it was painful.
-- The music goes down a little under the explosions.
+| File | Where | Length |
+|---|---|---|
+| `menu.ogg` | Menu | 108 s, loops |
+| `tavern.ogg` | Tavern | 97 s, loops |
+| `battle.ogg` | Dungeon, castle and cavern | 99 s, loops |
+| `victory.ogg` | End of a match | 8 s, once |
+
+- The user chose the themes from short previews. The tavern dance was the first idea for every match.
+- Each map takes its music from `assets/match/maps.tres`, next to its gate.
+- The battle has no cymbals or anvils, because they would sound like a parry.
+- `music_dip` in a `SoundCue` lowers the music while that sound starts. The goal and the explosion use 6 dB.
+  It moves an effect of the Music bus, so the volume that the player chose does not change.

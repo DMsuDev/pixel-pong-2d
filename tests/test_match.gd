@@ -183,6 +183,11 @@ func _test_parry() -> void:
 	await _stop()
 
 
+func _is_playing(stream: AudioStream) -> bool:
+	return stream != null and Audio.get_node("%Music").get_children().any(
+		func(player: AudioStreamPlayer) -> bool: return player.playing and player.stream == stream)
+
+
 func _test_goals() -> void:
 	await _start(false)
 	MatchSetup.goals = 3
@@ -205,6 +210,7 @@ func _test_goals() -> void:
 		_launch(Vector2(200, 440), Vector2(-700, 0))
 		await _until(func() -> bool: return _game.score[1] == 2 + i, 100)
 	_expect(_game.state, Match.State.OVER, "goal: three goals end the match")
+	_expect(_is_playing(_game.victory_music), true, "end: the victory music plays")
 	await _ticks(300)
 	_expect(_game.score, [0, 3] as Array[int], "end: nobody scores any more")
 	_expect(_game.get_node("%ResultMenu/%Winner").text, "Blue wins", "end: names the winner")
