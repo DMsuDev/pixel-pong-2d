@@ -1,0 +1,84 @@
+class_name GameSettings
+extends Resource
+## The player's settings, with their limits and how they are stored.
+
+enum WindowMode { WINDOWED, BORDERLESS, EXCLUSIVE }
+enum Scaling { PIXEL_PERFECT, FILL }
+
+const FILE_VERSION := 1
+const FPS_LIMITS: Array[int] = [0, 60, 120, 144, 240]
+const MAX_WINDOW_SCALE := 8
+const CONTROLS_SECTION := "controls"
+
+## Where each value goes in the file.
+const SECTIONS: Dictionary[String, Array] = {
+	"display": ["window_mode", "window_scale", "scaling", "vsync", "max_fps"],
+	"audio": ["master_volume", "music_volume", "sfx_volume", "ui_volume"],
+	"game": ["camera_shake"],
+}
+
+@export_group("Display")
+@export var window_mode := WindowMode.WINDOWED
+## Window size as a multiple of the 960x540 viewport.
+@export_range(1, MAX_WINDOW_SCALE) var window_scale: int = 2
+@export var scaling := Scaling.PIXEL_PERFECT
+@export var vsync := true
+## Frames per second. 0 means no limit.
+@export var max_fps: int = 0
+
+@export_group("Audio")
+@export_range(0.0, 1.0) var master_volume := 1.0
+@export_range(0.0, 1.0) var music_volume := 0.7
+@export_range(0.0, 1.0) var sfx_volume := 1.0
+@export_range(0.0, 1.0) var ui_volume := 0.8
+
+@export_group("Game")
+@export_range(0.0, 1.0) var camera_shake := 1.0
+
+@export_group("Controls")
+## Physical keycode of each action whose key was changed.
+@export var key_bindings: Dictionary[StringName, int] = {}
+
+
+func save_to(path: String) -> Error:
+	var file := ConfigFile.new()
+	file.set_value("meta", "version", FILE_VERSION)
+	for section in SECTIONS:
+		for property: String in SECTIONS[section]:
+			file.set_value(section, property, get(property))
+	for action in key_bindings:
+		file.set_value(CONTROLS_SECTION, action, key_bindings[action])
+	return file.save(path)
+
+
+## Values that are missing or not valid keep what they had.
+func load_from(path: String) -> void:
+	var file := ConfigFile.new()
+	if file.load(path) != OK:
+		return
+	for section in SECTIONS:
+		for property: String in SECTIONS[section]:
+			var value: Variant = file.get_value(section, property, get(property))
+			if _is_valid(property, value):
+				set(property, value)
+	if file.has_section(CONTROLS_SECTION):
+		for action in file.get_section_keys(CONTROLS_SECTION):
+			var keycode: Variant = file.get_value(CONTROLS_SECTION, action)
+			if keycode is int and keycode > 0:
+				key_bindings[StringName(action)] = keycode
+
+
+func _is_valid(property: String, value: Variant) -> bool:
+	match property:
+		"window_mode":
+			return value is int and value in WindowMode.values()
+		"scaling":
+			return value is int and value in Scaling.values()
+		"window_scale":
+			return value is int and value >= 1 and value <= MAX_WINDOW_SCALE
+		"max_fps":
+			return value is int and value in FPS_LIMITS
+		"vsync":
+			return value is bool
+	# Only volumes and camera shake are left. A comparison with NaN is always false.
+	return (value is float or value is int) and value >= 0.0 and value <= 1.0

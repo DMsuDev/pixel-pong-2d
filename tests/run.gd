@@ -1,9 +1,13 @@
 ## Runs the headless test suites.
 ## Usage: godot --headless --path . --script tests/run.gd -- <name>
-## Names: tiles (terrains, liquid animation and painted cells). No name runs them all.
+## Names: tiles (terrains, liquid animation and painted cells), settings (saved values).
+## No name runs them all.
 extends SceneTree
 
-const SUITES: Dictionary[String, String] = {"tiles": "res://tests/test_tiles.gd"}
+const SUITES: Dictionary[String, String] = {
+	"tiles": "res://tests/test_tiles.gd",
+	"settings": "res://tests/test_settings.gd",
+}
 
 
 func _initialize() -> void:
@@ -18,7 +22,7 @@ func _initialize() -> void:
 			printerr("unknown suite: ", suite_name)
 			failures += 1
 			continue
-		var errors: Array[String] = load(SUITES[suite_name]).new().run(root)
+		var errors: Array[String] = await load(SUITES[suite_name]).new().run(root)
 		for error in errors:
 			printerr(suite_name, ": ", error)
 		failures += errors.size()
