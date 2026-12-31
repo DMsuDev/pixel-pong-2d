@@ -55,8 +55,8 @@ Los obstáculos que deja el tren aguantan 2 golpes*. Nunca caen sobre los raíle
 
 Todo disparo, del tren o de una torre, avisa de dónde va a caer con tiempo para reaccionar:
 
-1. **Apuntado, 1 segundo*:** el cañón gira hacia su objetivo y suena una mecha. Una línea de puntos enseña la trayectoria y una diana marca el punto de impacto. Los dos siguen a la vagoneta.
-2. **Fijado, 0,4 segundos*:** la línea y la diana se quedan quietas y parpadean, con otro sonido. La dirección ya no cambia.
+1. **Apuntado** (1 segundo*): el cañón gira hacia su objetivo y suena una mecha. Una línea de puntos enseña la trayectoria y una diana marca el punto de impacto. Los dos siguen a la vagoneta.
+2. **Fijado** (0,4 segundos*): la línea y la diana se quedan quietas y parpadean, con otro sonido. La dirección ya no cambia.
 3. **Disparo:** fogonazo, humo, retroceso del cañón y una vibración corta de cámara. La bala deja una estela y tarda al menos 0,7 segundos* en llegar.
 4. **Impacto:** la diana se cierra a medida que llega la bala, para marcar el momento del parry. El acierto, la rotura y el fallo se ven y suenan distintos.
 
