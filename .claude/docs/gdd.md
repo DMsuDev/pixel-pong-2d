@@ -68,7 +68,7 @@ La frecuencia de cada clase se ajusta en el editor, en la lista `Kinds` de la es
 | Ballesta | Dispara un virote recto y rápido a la altura marcada |
 | Dragón | Prende fuego a un tramo de la vía durante 2 segundos* |
 
-Los obstáculos que deja el tren aguantan 2 golpes*. Mientras caen, una sombra crece en el sitio donde van a aterrizar. Un borde dorado que late los distingue del decorado. Nunca caen sobre los raíles de los jugadores*.
+Los obstáculos que deja el tren aguantan 2 golpes*. Mientras caen, una sombra crece en el sitio donde van a aterrizar. Un reflejo que los cruza cada pocos segundos los distingue del decorado. Nunca caen sobre los raíles de los jugadores*.
 
 ### Balas de cañón
 

@@ -57,7 +57,7 @@ Los sprites se dibujan solo con estos colores, de la sombra a la luz. La ilumina
 - Nada de ruido ni manchas al azar: cada píxel suelto tiene que ser algo reconocible, como un clavo, una veta o musgo.
 - Barriles, cajas y antorchas comparten luz, sombra y contorno con la sala. No pueden parecer pegados encima.
 - Un detalle que no se distingue a tamaño real se quita.
-- Los obstáculos del tren son una caja con marco de hierro y candado, una roca con pepitas de oro y una barrera de estacas con punta de hierro. Se distinguen del decorado por un borde dorado de 1 px que late por fuera de su contorno y por una luz suave de energía 0.5. Nada del decorado lleva ese borde.
+- Los obstáculos del tren son una caja con marco de hierro y candado, una roca con pepitas de oro y una barrera de estacas con punta de hierro. Se distinguen del decorado por un reflejo fino en `#fff6cc` que los cruza en medio segundo cada 2,4 segundos, y por una luz suave de energía 0.5. El reflejo lo dibuja un shader, `glint`, en píxeles enteros, y se ve igual de noche. Nada del decorado lleva ese reflejo.
 - Mientras un obstáculo cae, su sombra crece en el suelo. Al aterrizar levanta un anillo de polvo con los tonos de Humo.
 - En la franja de la cancha donde caen los obstáculos no hay agujeros, cráteres ni escombros. En el resto de la cancha son pocos.
 - La señal del tren es una campana de latón en un marco de madera, con un brasero al pie. En reposo cuelga quieta sobre una brasa verde. Con el aviso se balancea y el brasero arde en naranja. Lleva al pie los restos de suelo del mapa, como un barril. El semáforo antiguo se conserva en `train_signal.*`, sin usar.
@@ -129,7 +129,7 @@ La pantalla mide 960x540 y nada se escala ni se rota fuera de la rejilla de píx
 - Locomotora: 58x128. Vagones: 56x100, también los de las armas. Señal del tren: 44x56.
 - Pelota: cabeza de unos 24 px, con un núcleo claro de 12 px. La cola llega a unos 90 px a velocidad máxima. Bala de cañón: 16x16. Bomba: 20x20. Virote: 44x14.
 - Power-ups: 24x28, con su sombra. La medalla mide 23 px de ancho, para tener un píxel central, y su icono mide un número impar de píxeles y se centra en él. Cada escudo de la fila: 34x42, uno cada 40 px. Barriles y cajas: unos 20x22.
-- Obstáculos: 56x48, con su borde. Su sombra: 48x20. Polvo al aterrizar: 72x36.
+- Obstáculos: 56x48. Su sombra: 48x20. Polvo al aterrizar: 72x36.
 - Explosión y parry: 80x80. Impacto: 56x56. Fogonazo y recogida: 48x48. Diana: 40x36.
 - Humo del tren: lo dibuja un shader, con bolas de 14 a 35 px de ancho. Antorchas: 28x44. Llama: 16x24, con una versión pequeña para los faroles. Celda del calabozo: 84x40. Huesos: 26x16.
 - Hoja del portón: 480x540, y 506x540 la del castillo, por los bloques que sobresalen. Hueco de la bola: unos 80 px de ancho.
