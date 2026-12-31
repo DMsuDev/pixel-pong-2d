@@ -15,7 +15,7 @@ Los valores con asterisco (*) son puntos de partida que hay que ajustar jugando.
 
 - Gana el primero que llega a 7 goles. La cantidad se puede cambiar antes de empezar*.
 - Es gol cuando la pelota sale por el lado de la cancha que defiende el rival. Arriba y abajo rebota.
-- Tras un gol, la pelota sale del centro hacia quien lo recibió, en menos de 1 segundo*. Si el tren está pasando, sale por encima de él.
+- Tras un gol, la pelota sale del centro hacia quien lo recibió, en menos de 1 segundo*. El gol estalla donde entró la pelota, y la nueva se forma con chispas en el centro. Si el tren está pasando, sale por encima de él.
 - No hay empate ni límite de tiempo*.
 
 ## Pelota
@@ -37,12 +37,13 @@ Los valores con asterisco (*) son puntos de partida que hay que ajustar jugando.
 
 - Un botón hace que la vagoneta contraataque. La roja usa el escudo y la azul los pinchos, con el mismo efecto.
 - La ventana de acierto dura 0,15 segundos*. Si se falla, hay que esperar 0,6 segundos* para volver a intentarlo.
+- Mientras dura la ventana, devuelve todo lo que toca la vagoneta: varias pelotas y varias balas a la vez.
 - Contra un ataque: si se acierta, el ataque vuelve hacia el rival. Si se falla, la vagoneta se rompe.
 - Contra la pelota: si se acierta, sale un 12 % más rápida*, sin pasar del máximo. Si se falla, rebota como siempre.
 
 ## Tren
 
-Pasa por la vía central en todos los mapas*, cada 12 a 20 segundos*. Una señal junto a la vía avisa 2 segundos antes*: baja el brazo y su luz verde pasa a parpadear en naranja. Cuando el tren sale, vuelve a levantarlo. La pelota rebota en los lados de la locomotora y de los vagones. Si la locomotora la pilla en la vía, la aparta hacia un lado.
+Pasa por la vía central en todos los mapas*, cada 12 a 20 segundos*. Una señal junto a la vía avisa 2 segundos antes*: es una campana que empieza a balancearse, y su brasa verde pasa a ser una llama naranja. Cuando el tren sale, vuelve a quedarse quieta. La pelota rebota en los lados de la locomotora y de los vagones. Si la locomotora la pilla en la vía, la aparta hacia un lado.
 
 Cada viaje lleva 4 vagones distintos de los 5*, en un orden al azar.
 
@@ -52,7 +53,7 @@ Cada viaje lleva 4 vagones distintos de los 5*, en un orden al azar.
 | Explosivo | Al recibir un golpe, enciende la mecha y explota a los 0,8 segundos*. La explosión empuja la pelota, la acelera un 15 %* y rompe los obstáculos cercanos* |
 | Carga | Deja 3 cajas, rocas o pinchos* al pasar. Nunca hay más de 6 en la cancha* |
 | Blindado | Devuelve la pelota un 10 % más rápida* |
-| Cañón | Lleva dos cañones, uno para cada jugador, y cada uno dispara una vez por viaje |
+| Cañón | Lleva dos cañones, uno para cada jugador, y cada uno dispara una vez por viaje. Tiene prioridad sobre las torres del castillo, y si su objetivo se rompe vuelve a intentarlo |
 
 Los obstáculos que deja el tren aguantan 2 golpes*. Mientras caen, una sombra crece en el sitio donde van a aterrizar. Un borde dorado que late los distingue del decorado. Nunca caen sobre los raíles de los jugadores*.
 
@@ -70,7 +71,9 @@ Todo disparo, del tren o de una torre, avisa de dónde va a caer con tiempo para
 - Nunca hay dos disparos fijados a la vez contra el mismo jugador*.
 - El jugador puede apartarse de la línea o hacer parry*.
 - Si la bala alcanza la vagoneta, la rompe, salvo que el jugador acierte el parry. En ese caso, la bala vuelve hacia el rival, que también puede hacer parry.
-- Si una bala toca la pelota, la desvía.
+- Las balas pasan por encima de la pelota sin moverla.
+- Una bala puede apuntar a cualquiera de las dos vagonetas del jugador.
+- Si una bala encuentra un obstáculo, lo rompe y desaparece. El jugador puede cubrirse detrás.
 
 ## Power-ups
 
@@ -82,7 +85,7 @@ Salen del vagón de premio. Los recoge la vagoneta al tocarlos, y se deslizan ha
 | Imán | Atrae la pelota hacia la vagoneta cuando está a menos de 190 px* |
 | Multibola | Añade 2 pelotas* hasta el siguiente gol |
 | Vagoneta grande | Cubre más portería |
-| Escudo | Para 1 gol o 1 ataque*, y después desaparece |
+| Escudo | Levanta una fila de escudos detrás de la vagoneta. Para 1 gol o 1 ataque*, y después se rompe |
 | Congelar | El rival se mueve a la mitad de velocidad* |
 | Raíles espejo | Añade una segunda vagoneta que se mueve al revés |
 
@@ -99,7 +102,7 @@ Cada mapa cabe entero en la pantalla. Se elige uno o se juega al azar.
 | Castillo | Cuatro torres con cañón, dos arriba y dos abajo, además del tren. Cada una dispara al jugador del otro lado, cada 18 a 32 segundos* |
 | Caverna | 4 cristales* en los que la pelota rebota y sale un 10 % más rápida*. Están colocados igual para los dos jugadores |
 
-- Raíles espejo: cada jugador lleva otra vagoneta en un raíl interior, que se mueve en dirección contraria. Cada mapa tiene en el editor una lista, `Rails`, para elegir una vía (`One`) o dos (`Two`). El power-up añade la segunda durante la partida. Si una de las dos se rompe, la otra sigue jugando*. Una cadena une las dos: avanza y gira sus engranajes cuando se mueven.
+- Raíles espejo: cada jugador lleva otra vagoneta en un raíl interior, que se mueve en dirección contraria. Cada mapa tiene en el editor una lista, `Rails`, para elegir una vía (`One`) o dos (`Two`). El power-up añade la segunda durante la partida. Si una de las dos se rompe, la otra sigue jugando*. Cuando una bala rompe la del power-up, su raíl se desmonta y el power-up termina. La de un mapa con dos vías reaparece como la principal. Una cadena une las dos: avanza y gira sus engranajes cuando se mueven.
 - Día y noche: un ciclo de 60 segundos* que solo cambia la luz. Cada mapa elige en el editor cuándo empieza la partida, con la lista `Starts At`: amanecer, día, atardecer o noche. Todos empiezan al atardecer, unos 10 segundos antes de que sea de noche*. En la caverna siempre es de noche.
 
 ## Modos
