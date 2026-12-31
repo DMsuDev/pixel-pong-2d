@@ -86,9 +86,10 @@ La pantalla mide 960x540 y nada se escala ni se rota fuera de la rejilla de píx
 
 - Tile: 20x20. Un mapa que llena la pantalla mide 48x27 tiles.
 - Vagoneta: 96x84, con sitio para el parry y los restos.
-- Locomotora: 58x128. Vagones: 56x100. Vagón cañón: 112x100.
+- Vagoneta grande: 128x112. Vagoneta del raíl espejo: 80x70.
+- Locomotora: 58x128. Vagones: 56x100, también el del cañón. Señal del tren: 16x24.
 - Pelota: cabeza de unos 24 px, con un núcleo claro de 12 px. La cola llega a unos 90 px a velocidad máxima. Bala de cañón: 16x16.
 - Power-ups: 24x28, con su sombra. Barriles y cajas: unos 20x22.
 - Explosión y parry: 80x80. Impacto: 56x56. Fogonazo y recogida: 48x48. Diana: 40x36.
 - Humo: 32x40. Llama de antorcha: 16x24.
-- Torre con cañón: 60x64. Cristal: 34x34.
+- Torre: 60x60. Cañón: 64x64, con 64 direcciones ya dibujadas. Cristal: 34x34.

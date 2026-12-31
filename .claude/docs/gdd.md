@@ -15,7 +15,7 @@ Los valores con asterisco (*) son puntos de partida que hay que ajustar jugando.
 
 - Gana el primero que llega a 7 goles. La cantidad se puede cambiar antes de empezar*.
 - Es gol cuando la pelota sale por el lado de la cancha que defiende el rival. Arriba y abajo rebota.
-- Tras un gol, la pelota sale del centro hacia quien lo recibió, en menos de 1 segundo*.
+- Tras un gol, la pelota sale del centro hacia quien lo recibió, en menos de 1 segundo*. Si el tren está pasando, sale por encima de él.
 - No hay empate ni límite de tiempo*.
 
 ## Pelota
@@ -23,6 +23,7 @@ Los valores con asterisco (*) son puntos de partida que hay que ajustar jugando.
 - Sale a 380 px/s*, gana un 5 % en cada golpe de vagoneta* y llega como máximo a 800 px/s*.
 - El ángulo depende del punto de la vagoneta que toca: el centro la devuelve recta y los extremos la abren hasta 55 grados*.
 - Con cada gol vuelve a la velocidad inicial.
+- Nada la deja a más de 65 grados*, para que no se quede rebotando arriba y abajo.
 
 ## Vagoneta
 
@@ -41,15 +42,17 @@ Los valores con asterisco (*) son puntos de partida que hay que ajustar jugando.
 
 ## Tren
 
-Pasa por la vía central en todos los mapas*, cada 12 a 20 segundos*. Una señal avisa 2 segundos antes*. La pelota rebota en la locomotora y en los vagones.
+Pasa por la vía central en todos los mapas*, cada 12 a 20 segundos*. Una señal avisa 2 segundos antes*. La pelota rebota en los lados de la locomotora y de los vagones. Si la locomotora la pilla en la vía, la aparta hacia un lado.
+
+Cada viaje lleva 4 vagones distintos de los 5*, en un orden al azar.
 
 | Vagón | Qué hace |
 |---|---|
-| Premio | Al recibir un golpe de la pelota, esparce power-ups por la cancha |
-| Explosivo | Al recibir un golpe, enciende la mecha y explota. La explosión empuja la pelota y rompe los obstáculos cercanos* |
-| Carga | Deja cajas, rocas y pinchos en la cancha al pasar |
+| Premio | Al recibir un golpe de la pelota, suelta 2 power-ups*. Solo una vez por viaje |
+| Explosivo | Al recibir un golpe, enciende la mecha y explota a los 0,8 segundos*. La explosión empuja la pelota, la acelera un 15 %* y rompe los obstáculos cercanos* |
+| Carga | Deja 3 cajas, rocas o pinchos* al pasar. Nunca hay más de 6 en la cancha* |
 | Blindado | Devuelve la pelota un 10 % más rápida* |
-| Cañón | Apunta y dispara a las vagonetas |
+| Cañón | Lleva dos cañones, uno para cada jugador, y cada uno dispara una vez por viaje |
 
 Los obstáculos que deja el tren aguantan 2 golpes*. Nunca caen sobre los raíles de los jugadores*.
 
@@ -75,12 +78,12 @@ Salen del vagón de premio. Los recoge la vagoneta al tocarlos, y se deslizan ha
 
 | Power-up | Efecto |
 |---|---|
-| Velocidad | La vagoneta se mueve más rápido |
-| Imán | Atrae la pelota hacia la vagoneta cuando está cerca |
+| Velocidad | La vagoneta se mueve un 50 % más rápido* |
+| Imán | Atrae la pelota hacia la vagoneta cuando está a menos de 190 px* |
 | Multibola | Añade 2 pelotas* hasta el siguiente gol |
 | Vagoneta grande | Cubre más portería |
-| Escudo | Para 1 gol o 1 ataque* |
-| Congelar | El rival se mueve más despacio* |
+| Escudo | Para 1 gol o 1 ataque*, y después desaparece |
+| Congelar | El rival se mueve a la mitad de velocidad* |
 | Raíles espejo | Añade una segunda vagoneta que se mueve al revés |
 
 Con varias pelotas en juego, cada una que entra suma un gol. El punto termina cuando sale la última*.
@@ -93,16 +96,16 @@ Cada mapa cabe entero en la pantalla. Se elige uno o se juega al azar.
 |---|---|
 | Taberna | Solo el tren. Es el mapa para aprender |
 | Calabozo | Raíles espejo siempre activos |
-| Castillo | Dos torres con cañón, además del tren |
-| Caverna | Cristales en los que la pelota rebota y sale un 10 % más rápida* |
+| Castillo | Dos torres con cañón, además del tren. Cada una dispara al jugador del otro lado, cada 9 a 16 segundos* |
+| Caverna | 4 cristales* en los que la pelota rebota y sale un 10 % más rápida*. Están colocados igual para los dos jugadores |
 
 - Raíles espejo: cada jugador lleva otra vagoneta en un raíl interior, que se mueve en dirección contraria. Se activan en cada mapa desde el editor o con el power-up. Si una de las dos se rompe, la otra sigue jugando*.
-- Día y noche: un ciclo de 60 segundos que solo cambia la luz.
+- Día y noche: un ciclo de 60 segundos* que solo cambia la luz. La partida empieza al amanecer.
 
 ## Modos
 
 - 2 jugadores en el mismo equipo.
-- 1 jugador contra la IA, en fácil, normal o difícil. Cambian el tiempo de reacción, el error al calcular la pelota y el acierto en el parry. La IA cumple las mismas reglas que el jugador.
+- 1 jugador contra la IA, en fácil, normal o difícil. Cambian el tiempo de reacción, el error al calcular la pelota, el acierto en el parry y la rapidez para esquivar las balas. La IA cumple las mismas reglas que el jugador.
 - Un modo estilo Arkanoid llegará mucho más adelante y no forma parte de esta versión.
 
 ## Controles
@@ -131,6 +134,6 @@ También se puede jugar con mando*.
 
 ## Audio
 
-- Música y efectos propios, con volumen separado para música, efectos e interfaz.
+- Efectos propios, con volumen separado para música, efectos e interfaz. De momento no hay música.
 - La pelota suena más aguda cuanto más rápido va*.
 - El aviso del tren y el de los cañones se oyen antes de que ocurran.
