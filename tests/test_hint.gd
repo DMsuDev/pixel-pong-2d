@@ -13,12 +13,12 @@ func _play() -> void:
 	ControlsHints.is_off = false
 	for test: Callable in [_test_first_time, _test_against_ai, _test_choices, _test_learning, _test_devices, _test_keys, _test_pause]:
 		Settings.current = GameSettings.new()
-		InputBindings.apply(Settings.current)
+		Controls.apply()
 		await test.call()
 	ControlsHints.is_off = true
 	Settings.save_path = old_path
 	Settings.current = old_settings
-	InputBindings.apply(old_settings)
+	Controls.apply()
 	if FileAccess.file_exists(PATH):
 		DirAccess.remove_absolute(PATH)
 
@@ -43,6 +43,13 @@ func _hint(player: int) -> PlayerHint:
 func _key(player: int, control: String) -> ControlKey:
 	return _hint(player).find_children("*", "ControlKey").filter(
 			func(key: ControlKey) -> bool: return key.control == StringName(control))[0]
+
+
+func _key_event(keycode: Key) -> InputEventKey:
+	var event := InputEventKey.new()
+	event.physical_keycode = keycode
+	event.pressed = true
+	return event
 
 
 func _push_key(keycode: Key) -> void:
@@ -124,7 +131,7 @@ func _test_devices() -> void:
 	event.device = 1
 	event.pressed = true
 	_root.push_input(event)
-	_expect(icon.frame_coords.x, ControlKey.PadIcon.BUTTON as int, "devices: a gamepad shows its button")
+	_expect(icon.frame_coords.x, Controls.button_icons[JOY_BUTTON_A], "devices: a gamepad shows its button")
 	_expect(_key(0, "up").get_node("%Cap").visible, true, "devices: the other player keeps the keyboard")
 	_push_key(KEY_UP)
 	_expect(icon.frame_coords.x, 3, "devices: back to the keyboard")
@@ -132,10 +139,10 @@ func _test_devices() -> void:
 
 
 func _test_keys() -> void:
-	InputBindings.rebind(Settings.current, &"p1_parry", KEY_SPACE)
+	Controls.rebind(&"p1_parry", _key_event(KEY_SPACE))
 	await _open(false)
 	var parry := _key(0, "parry")
-	_expect(parry.get_node("%Letter").text, KeyButton.key_name(KEY_SPACE), "keys: the name of the changed key")
+	_expect(parry.get_node("%Letter").text, Controls.name_of(&"p1_parry", Controls.Device.KEYBOARD), "keys: the name of the changed key")
 	var cap: Control = parry.get_node("%Cap")
 	_expect(parry.get_node("%Letter").get_minimum_size().x < cap.size.x, true, "keys: a long name fits")
 	_expect(_hint(0).get_node("%Spark").visible, false, "keys: the spark leaves its place to a wide key")
@@ -149,7 +156,7 @@ func _test_pause() -> void:
 	_root.get_tree().paused = true
 	await _seconds(_hints.time_limit + 0.2)
 	_expect(_shown(), [true, true] as Array[bool], "pause: the time stops too")
-	InputBindings.rebind(Settings.current, &"p1_up", KEY_I)
+	Controls.rebind(&"p1_up", _key_event(KEY_I))
 	_root.get_tree().paused = false
 	await _ticks(2)
 	_expect(_key(0, "up").get_node("%Letter").text, "I", "pause: a key changed in the settings")

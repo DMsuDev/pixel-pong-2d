@@ -13,6 +13,7 @@ signal closed
 var _rows: Array[SettingRow] = []
 var _keys: Array[KeyButton] = []
 var _waiting: KeyButton
+var _waiting_device := Controls.Device.KEYBOARD
 var _wait_left := 0.0
 var _is_asking := false
 
@@ -20,7 +21,9 @@ var _is_asking := false
 func _ready() -> void:
 	super()
 	_rows.assign(%Pages.find_children("*", "SettingRow", true, false))
-	_keys.assign(%Pages.find_children("*", "KeyButton", true, false))
+	# A row that both players share has a button without an action.
+	_keys.assign(%Pages.find_children("*", "KeyButton", true, false).filter(
+			func(key: KeyButton) -> bool: return key.action != &""))
 	for row in _rows:
 		row.changed.connect(_on_changed.bind(row))
 	for key in _keys:
@@ -31,6 +34,7 @@ func _ready() -> void:
 		button.gui_input.connect(_on_button_input.bind(button))
 	%Reset.pressed.connect(_reset)
 	%Back.pressed.connect(close)
+	Controls.changed.connect(_show_controls)
 	_set_active(false)
 
 
@@ -42,17 +46,20 @@ func _process(delta: float) -> void:
 			_stop_waiting()
 
 
-## While it waits for a key, that key does nothing else.
+## While it waits for a key or a button, that one does nothing else. Any other device cancels.
 func _input(event: InputEvent) -> void:
 	if _waiting == null:
 		return
-	if event is InputEventKey and event.is_pressed() and not event.is_echo():
-		InputBindings.rebind(Settings.current, _waiting.action, event.physical_keycode)
+	if event is InputEventMouseMotion:
+		return
+	get_viewport().set_input_as_handled()
+	if Controls.is_choice(event, _waiting_device):
+		var action := _waiting.action
 		_stop_waiting()
-	elif event.is_action_pressed("ui_cancel") or (event is InputEventMouseButton and event.is_pressed()):
+		Controls.rebind(action, event)
+	elif event.is_pressed() and not event is InputEventJoypadMotion and not event.is_echo():
 		_stop_waiting()
-	if not event is InputEventMouseMotion:
-		get_viewport().set_input_as_handled()
+	Controls.notice(event)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -113,8 +120,7 @@ func _refresh() -> void:
 	_list_window_sizes()
 	for row in _rows:
 		row.show_value(Settings.current.get(row.property))
-	for key in _keys:
-		key.show_key()
+	_show_controls()
 	var is_windowed := Settings.current.window_mode == GameSettings.WindowMode.WINDOWED
 	%WindowSize.set_available(is_windowed)
 	%Scaling.set_available(not is_windowed)
@@ -167,14 +173,26 @@ func _on_button_input(event: InputEvent, button: Button) -> void:
 
 func _wait_for_key(key: KeyButton) -> void:
 	_waiting = key
+	_waiting_device = Controls.device
 	_wait_left = key_time
 	key.show_waiting()
 
 
 func _stop_waiting() -> void:
 	_waiting = null
+	_show_controls()
+
+
+## The page follows the device in use.
+func _show_controls() -> void:
 	for key in _keys:
-		key.show_key()
+		if key != _waiting:
+			key.show_face(Controls.device)
+	var can_choose: bool = Controls.has_single_pad()
+	# The gamepad can be unplugged while its row is chosen.
+	if %SingleGamepad.has_focus() and not can_choose:
+		%Back.grab_focus()
+	%SingleGamepad.set_available(can_choose)
 
 
 func _on_focus_changed(_control: Control) -> void:

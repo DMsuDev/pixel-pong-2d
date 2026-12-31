@@ -1,8 +1,13 @@
 class_name KeyButton
 extends Button
-## Shows the key of an action and waits for a new one.
+## Shows the key or the gamepad button of an action and waits for a new one.
 
 @export var action: StringName
+
+
+func _ready() -> void:
+	focus_entered.connect(_light)
+	focus_exited.connect(_light)
 
 
 func _gui_input(event: InputEvent) -> void:
@@ -10,15 +15,23 @@ func _gui_input(event: InputEvent) -> void:
 		grab_focus()
 
 
-func show_key() -> void:
-	text = key_name(InputBindings.key_of(action))
+## An icon brings its own key, so it takes the place of the button.
+func show_face(device: Controls.Device) -> void:
+	var icon_column: int = Controls.icon_of(action, device)
+	var stick_column: int = Controls.stick_icon_of(action)
+	text = Controls.name_of(action, device) if icon_column == -1 else ""
+	self_modulate.a = 1.0 if icon_column == -1 else 0.0
+	$Icon.visible = icon_column != -1
+	$Icon.frame_coords.x = maxi(icon_column, 0)
+	$Stick.visible = device == Controls.Device.GAMEPAD and stick_column != -1
+	$Stick.frame_coords.x = maxi(stick_column, 0)
 
 
 func show_waiting() -> void:
 	text = "..."
+	self_modulate.a = 1.0
+	$Icon.hide()
 
 
-## The player reads the letter of their own keyboard, whatever its layout is.
-static func key_name(physical: int) -> String:
-	var keycode := DisplayServer.keyboard_get_keycode_from_physical(physical as Key)
-	return OS.get_keycode_string(keycode if keycode != KEY_NONE else physical as Key)
+func _light() -> void:
+	$Icon.frame_coords.y = int(has_focus())

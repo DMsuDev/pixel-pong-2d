@@ -32,7 +32,6 @@ func apply() -> void:
 	_set_volume(&"Music", current.music_volume)
 	_set_volume(&"SFX", current.sfx_volume)
 	_set_volume(&"UI", current.ui_volume)
-	InputBindings.apply(current)
 	changed.emit()
 
 

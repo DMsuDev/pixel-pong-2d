@@ -10,12 +10,13 @@ const FPS_LIMITS: Array[int] = [0, 60, 120, 144, 240]
 ## Windows of 16:9, like the game.
 const WINDOW_HEIGHTS: Array[int] = [540, 720, 900, 1080, 1440, 2160]
 const CONTROLS_SECTION := "controls"
+const GAMEPAD_SECTION := "gamepad"
 
 ## Where each value goes in the file.
 const SECTIONS: Dictionary[String, Array] = {
 	"display": ["window_mode", "window_height", "scaling", "vsync", "max_fps"],
 	"audio": ["master_volume", "music_volume", "sfx_volume", "ui_volume"],
-	"game": ["camera_shake", "always_show_controls", "p1_knows_controls", "p2_knows_controls"],
+	"game": ["camera_shake", "always_show_controls", "p1_knows_controls", "p2_knows_controls", "gamepad_player"],
 }
 
 @export_group("Display")
@@ -43,8 +44,12 @@ const SECTIONS: Dictionary[String, Array] = {
 @export var p2_knows_controls := false
 
 @export_group("Controls")
+## Player that has the gamepad when there is only one.
+@export_enum("Player 1", "Player 2") var gamepad_player: int = 0
 ## Physical keycode of each action whose key was changed.
 @export var key_bindings: Dictionary[StringName, int] = {}
+## The same for the buttons of the gamepad.
+@export var button_bindings: Dictionary[StringName, int] = {}
 
 
 func save_to(path: String) -> Error:
@@ -55,6 +60,8 @@ func save_to(path: String) -> Error:
 			file.set_value(section, property, get(property))
 	for action in key_bindings:
 		file.set_value(CONTROLS_SECTION, action, key_bindings[action])
+	for action in button_bindings:
+		file.set_value(GAMEPAD_SECTION, action, button_bindings[action])
 	return file.save(path)
 
 
@@ -73,6 +80,11 @@ func load_from(path: String) -> void:
 			var keycode: Variant = file.get_value(CONTROLS_SECTION, action)
 			if keycode is int and keycode > 0:
 				key_bindings[StringName(action)] = keycode
+	if file.has_section(GAMEPAD_SECTION):
+		for action in file.get_section_keys(GAMEPAD_SECTION):
+			var button: Variant = file.get_value(GAMEPAD_SECTION, action)
+			if button is int and button >= 0 and button < JOY_BUTTON_SDL_MAX:
+				button_bindings[StringName(action)] = button
 
 
 func _is_valid(property: String, value: Variant) -> bool:
@@ -85,6 +97,8 @@ func _is_valid(property: String, value: Variant) -> bool:
 			return value is int and value in WINDOW_HEIGHTS
 		"max_fps":
 			return value is int and value in FPS_LIMITS
+		"gamepad_player":
+			return value is int and value in [0, 1]
 		"vsync", "always_show_controls", "p1_knows_controls", "p2_knows_controls":
 			return value is bool
 	# Only volumes and camera shake are left. A comparison with NaN is always false.

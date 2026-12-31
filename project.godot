@@ -24,6 +24,7 @@ config/windows_native_icon="res://assets/icon/icon.ico"
 Settings="*res://scenes/settings/settings_manager.tscn"
 Audio="*res://scenes/audio/audio_manager.tscn"
 Gate="*res://scenes/gate/gate.tscn"
+Controls="*res://scenes/controls/controls_manager.tscn"
 
 [display]
 

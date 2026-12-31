@@ -66,6 +66,7 @@ func _ready() -> void:
 	%RightGoal.body_entered.connect(_on_goal_entered.bind(1))
 	_show_score()
 	_prepare_serve(-1.0 if randf() < 0.5 else 1.0, first_serve_wait)
+	Controls.start_match(MatchSetup.versus_ai)
 	%ControlsHints.open(MatchSetup.versus_ai)
 
 
