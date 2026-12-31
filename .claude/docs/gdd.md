@@ -144,14 +144,18 @@ Se pueden cambiar en los ajustes*.
 | Parry | D* | Flecha izquierda* |
 | Pausa | Esc* | Esc* |
 
-También se puede jugar con mando*.
+También se puede jugar con mando*: el stick o la cruceta mueven, el botón inferior hace el parry y Start pausa. Los botones se cambian en los ajustes, igual que las teclas, y el stick siempre mueve.
+
+El juego sigue al último dispositivo usado. Los ajustes y la ayuda de la partida cambian solos entre teclas y botones, y en la partida cada jugador tiene el suyo.
+
+Con dos mandos, cada jugador lleva uno. Con uno solo, los ajustes dicen quién lo lleva, y contra la IA siempre es del jugador 1.
 
 La primera vez que alguien juega, sus teclas aparecen alrededor de su vagoneta: subir encima, bajar debajo y el parry delante.
 
 - Cada tecla se enciende al pulsarla. Desaparecen cuando se han probado las tres, o a los 6 segundos*.
 - El primer saque espera a que se vayan. El tiempo no cuenta con el portón cerrado ni en pausa.
 - Contra la IA solo las ve el jugador. El jugador 2 las ve la primera vez que juega una segunda persona.
-- Enseñan la tecla elegida en los ajustes, o el stick y el botón inferior si se usa un mando.
+- Enseñan la tecla elegida en los ajustes, o el stick y el botón del parry si se usa un mando.
 - En los ajustes se puede pedir que salgan en todas las partidas.
 
 ## Menú y ajustes
