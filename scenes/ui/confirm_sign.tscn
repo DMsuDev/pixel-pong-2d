@@ -43,7 +43,7 @@ offset_top = 20.0
 offset_right = 210.0
 offset_bottom = 76.0
 theme = ExtResource("11_3otsd")
-text = "Keep these settings? 10"
+text = "Reset every setting?"
 horizontal_alignment = 1
 vertical_alignment = 1
 

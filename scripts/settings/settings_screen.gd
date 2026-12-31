@@ -4,14 +4,10 @@ extends HangingRig
 
 signal closed
 
-const RISKY: Array[StringName] = [&"window_mode", &"window_height"]
-
 @export var move_cue: SoundCue
 @export var back_cue: SoundCue
 
 @export_group("Times")
-## Time to keep a new window mode before it goes back.
-@export_custom(PROPERTY_HINT_NONE, "suffix:s") var keep_time := 10.0
 @export_custom(PROPERTY_HINT_NONE, "suffix:s") var key_time := 5.0
 
 var _rows: Array[SettingRow] = []
@@ -139,16 +135,11 @@ func _list_window_sizes() -> void:
 
 
 func _on_changed(value: Variant, row: SettingRow) -> void:
-	var before: Variant = Settings.current.get(row.property)
 	Settings.current.set(row.property, value)
 	Settings.apply()
 	_play(move_cue)
-	if row.property in RISKY:
+	if row.property == &"window_mode":
 		_refresh()
-		if not await _ask("Keep these settings?", keep_time):
-			Settings.current.set(row.property, before)
-			Settings.apply()
-			_refresh()
 
 
 func _reset() -> void:
@@ -157,11 +148,11 @@ func _reset() -> void:
 		_refresh()
 
 
-func _ask(question: String, seconds: float = 0.0) -> bool:
+func _ask(question: String) -> bool:
 	var focused := get_viewport().gui_get_focus_owner()
 	_is_asking = true
 	_set_active(false)
-	var yes: bool = await %Confirm.ask(question, seconds)
+	var yes: bool = await %Confirm.ask(question)
 	_set_active(true)
 	_is_asking = false
 	if focused != null:
