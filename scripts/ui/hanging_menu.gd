@@ -5,6 +5,15 @@ extends HangingRig
 @export var move_cue: SoundCue
 @export var confirm_cue: SoundCue
 
+@export_group("Crash")
+@export var crash_cue: SoundCue
+## Push that the ball gives to the chosen sign.
+@export_custom(PROPERTY_HINT_NONE, "suffix:px/s") var hit_push := 90.0
+## Time between one falling sign and the next.
+@export_custom(PROPERTY_HINT_NONE, "suffix:s") var cut_time := 0.05
+## Time to see the signs fall before the rest goes up.
+@export_custom(PROPERTY_HINT_NONE, "suffix:s") var fall_time := 0.18
+
 var buttons: Array[HangingButton] = []
 
 var _current: HangingButton
@@ -45,14 +54,19 @@ func close() -> void:
 	hoist()
 
 
-## The signs below the chosen one come loose, one after another, and then the rest goes up.
+## The ball hits the chosen sign, the ones below come loose and then the rest goes up.
+## Returns when it starts to go up, so that the next signs can already fall.
 func close_with_a_crash() -> void:
 	_deactivate()
+	await %Ember.strike()
+	_play(crash_cue)
+	nudge(_current, 2.0)
+	_current.velocity.x += hit_push
 	var chosen := signs.find(_current)
 	for i in range(signs.size() - 1, chosen, -1):
 		cut(i)
-		await get_tree().create_timer(0.05).timeout
-	await get_tree().create_timer(0.25).timeout
+		await get_tree().create_timer(cut_time).timeout
+	await get_tree().create_timer(fall_time).timeout
 	hoist()
 
 

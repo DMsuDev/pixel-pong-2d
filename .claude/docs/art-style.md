@@ -105,6 +105,8 @@ Los mapas se pintan en el editor con tiles. Ningún mapa es una imagen fija.
 - Las chispas de las ruedas son píxeles sueltos de 2x2 en `#fcd868`, cortas y lejos de la pelota.
 - Cada pelota nueva se forma con chispas que giran hacia dentro, se juntan y brillan un instante antes de quedar en brasa.
 - El escudo es una fila de ocho escudos altos del color del jugador. Salen del suelo uno tras otro, desde el centro, y se rompen desde el punto del golpe.
+- El portón tiene dos dibujos, `tavern_*` y `castle_*`, con una hoja roja y otra azul cada uno. El de la taberna es de tablones con marco de hierro, vigas cruzadas y faroles. El del castillo es un muro de bloques con musgo, y los del centro encajan como dientes al cerrar. En los dos, un estandarte lleva el escudo en la hoja roja y tres lanzas en la azul, y la bola de fuego va en el centro de un aro partido en dos. Llevan la luz ya pintada, así que son la excepción a los colores de la paleta, y no llevan mapa de normales. Si cambia el de la taberna, se vuelve a sacar la imagen de arranque con `tools/draw_boot.gd`.
+- El icono es la bola de fuego que choca en diagonal contra el escudo rojo, con dos lanzas azules enfrente. El fondo es de tela, mitad roja y mitad azul, y el marco es de hierro con filete y esquinas de latón. Los tamaños de 16, 24, 32, 48, 64 y 128 px se dibujan por separado, con menos detalle cuanto más pequeños. El de 256 es el de 128 al doble, y `tools/build_icon.gd` los junta en `icon.ico`.
 - Cada hoja lleva al lado su mapa de normales, con la misma distribución. El fuego, el humo y los destellos no lo necesitan.
 
 ## Tamaños
@@ -120,6 +122,7 @@ La pantalla mide 960x540 y nada se escala ni se rota fuera de la rejilla de píx
 - Obstáculos: 56x48, con su borde. Su sombra: 48x20. Polvo al aterrizar: 72x36.
 - Explosión y parry: 80x80. Impacto: 56x56. Fogonazo y recogida: 48x48. Diana: 40x36.
 - Humo del tren: lo dibuja un shader, con bolas de 14 a 35 px de ancho. Antorchas: 28x44. Llama: 16x24, con una versión pequeña para los faroles. Celda del calabozo: 84x40. Huesos: 26x16.
+- Hoja del portón: 480x540, y 506x540 la del castillo, por los bloques que sobresalen. Hueco de la bola: unos 80 px de ancho.
 - Torre: plataforma de 92x78, con el cañón en el centro, y frente de 92x46. Cañón: 80x80, con 64 direcciones ya dibujadas. Contrafuerte del castillo: 28x104.
 - Mortero: 36x36. Ballesta: 56x48. Cabeza de dragón: 56x44. Tramo de vía en llamas: 92 px de largo.
 - Cristal en el que rebota la pelota: 50x44, con facetas de un solo tono. Cristal de adorno: 36x30. Losa rota de cada uno: 84x60 y 64x46. Setas: 44x36.

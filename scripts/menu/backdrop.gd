@@ -11,8 +11,8 @@ const MIDDLE := Vector2(480, 290)
 @export var quiet := true
 
 @export_group("Maps")
-## In the same order as in the match.
-@export var map_scenes: Array[PackedScene] = []
+## Maps and the gate of each one. The match uses the same list.
+@export var maps: MapList
 ## The map goes dark, changes and lights up again.
 @export_custom(PROPERTY_HINT_NONE, "suffix:s") var darken_time := 0.12
 @export_custom(PROPERTY_HINT_NONE, "suffix:s") var light_time := 0.3
@@ -45,7 +45,7 @@ func _process(delta: float) -> void:
 
 ## Shows a map of the list. With RANDOM_MAP they take turns.
 func show_map(map: int) -> void:
-	var next := (_map + 1) % map_scenes.size() if map == MatchSetup.RANDOM_MAP else map
+	var next := (_map + 1) % maps.scenes.size() if map == MatchSetup.RANDOM_MAP else map
 	if _map_change != null:
 		_map_change.kill()
 	if next == _map and %Map.modulate == Color.WHITE:
@@ -94,7 +94,7 @@ func add_effect(effect: StringName, at: Vector2) -> void:
 func _put_map(map: int) -> void:
 	_map = map
 	%Map.get_child(0).free()
-	%Map.add_child(map_scenes[map].instantiate())
+	%Map.add_child(maps.scenes[map].instantiate())
 
 
 func _serve(side: float) -> void:

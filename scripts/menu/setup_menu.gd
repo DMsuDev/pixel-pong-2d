@@ -33,14 +33,17 @@ func chosen_map() -> int:
 	return %Map.index if %Map.index < %Map.options.size() - 1 else MatchSetup.RANDOM_MAP
 
 
+func map_name() -> String:
+	return %Map.value()
+
+
 func _start() -> void:
 	MatchSetup.versus_ai = versus_ai
 	MatchSetup.goals = int(%Goals.value())
 	MatchSetup.map = chosen_map()
 	if versus_ai:
 		MatchSetup.difficulty = %Difficulty.index
-	close_with_a_crash()
-	await hoisted
+	await close_with_a_crash()
 	started.emit()
 
 

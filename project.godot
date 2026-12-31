@@ -13,12 +13,17 @@ config_version=5
 config/name="PixelPong2D"
 run/main_scene="res://scenes/menu/main_menu.tscn"
 config/features=PackedStringArray("4.8", "GL Compatibility")
-config/icon="res://icon.svg"
+boot_splash/bg_color=Color(0.043137256, 0.03529412, 0.06666667, 1)
+boot_splash/use_filter=false
+boot_splash/image="res://assets/gate/boot.png"
+config/icon="res://assets/icon/icon.png"
+config/windows_native_icon="res://assets/icon/icon.ico"
 
 [autoload]
 
 Settings="*res://scenes/settings/settings_manager.tscn"
 Audio="*res://scenes/audio/audio_manager.tscn"
+Gate="*res://scenes/gate/gate.tscn"
 
 [display]
 

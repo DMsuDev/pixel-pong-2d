@@ -19,3 +19,19 @@ gravity = Vector2(0, -60)
 scale_amount_min = 2.0
 scale_amount_max = 2.0
 color = Color(0.972549, 0.64705884, 0.22745098, 1)
+
+[node name="HitSparks" type="CPUParticles2D" parent="." unique_id=1417463293]
+unique_name_in_owner = true
+emitting = false
+amount = 22
+lifetime = 0.4
+one_shot = true
+explosiveness = 1.0
+direction = Vector2(-1, -0.3)
+spread = 60.0
+gravity = Vector2(0, 500)
+initial_velocity_min = 80.0
+initial_velocity_max = 240.0
+scale_amount_min = 2.0
+scale_amount_max = 3.0
+color = Color(0.9882353, 0.84705883, 0.40784314, 1)

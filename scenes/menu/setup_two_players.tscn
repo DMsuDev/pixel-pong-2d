@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bq7yedy1i4plj"]
 
 [ext_resource type="Resource" path="res://assets/audio/cues/ui_move.tres" id="3_0dble"]
+[ext_resource type="Resource" path="res://assets/audio/cues/ball_hit.tres" id="4_4v0vr"]
 [ext_resource type="Resource" path="res://assets/audio/cues/ui_confirm.tres" id="4_pxr7b"]
 [ext_resource type="Resource" path="res://assets/ui/hanging_motion.tres" id="5_i4h4x"]
 [ext_resource type="Texture2D" uid="uid://bip70l4wnh6lm" path="res://assets/ui/chain_link.png" id="6_tpqvs"]
@@ -19,6 +20,7 @@
 script = ExtResource("setup")
 move_cue = ExtResource("3_0dble")
 confirm_cue = ExtResource("4_pxr7b")
+crash_cue = ExtResource("4_4v0vr")
 motion = ExtResource("5_i4h4x")
 chain_link = ExtResource("6_tpqvs")
 haste = 1.6

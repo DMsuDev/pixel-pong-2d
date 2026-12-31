@@ -8,8 +8,8 @@ enum State { SERVING, PLAYING, OVER }
 @export var goal_blast: PackedScene
 ## Easy, normal and hard, in that order.
 @export var ai_levels: Array[AiLevel] = []
-## In the same order as in the menu.
-@export var map_scenes: Array[PackedScene] = []
+## Maps and the gate of each one. The menu uses the same list.
+@export var maps: MapList
 
 @export_group("Multiball")
 @export var ball_scene: PackedScene
@@ -59,7 +59,6 @@ func _ready() -> void:
 		team.power_ended.connect(func(_kind: StringName) -> void: Audio.play(power_end_cue))
 	%LeftGoal.body_entered.connect(_on_goal_entered.bind(-1))
 	%RightGoal.body_entered.connect(_on_goal_entered.bind(1))
-	%ResultMenu.rematch.connect(get_tree().reload_current_scene)
 	_show_score()
 	_prepare_serve(-1.0 if randf() < 0.5 else 1.0, first_serve_wait)
 
@@ -130,11 +129,12 @@ func _connect_ball(ball: Ball) -> void:
 func _load_map() -> void:
 	var index := MatchSetup.map
 	if index == MatchSetup.RANDOM_MAP:
-		index = randi() % map_scenes.size()
+		index = randi() % maps.scenes.size()
+	Gate.next_leaves = maps.gate_of(index)
 	var map: Arena = %Map.get_child(0)
-	if map.scene_file_path != map_scenes[index].resource_path:
+	if map.scene_file_path != maps.scenes[index].resource_path:
 		map.free()
-		map = map_scenes[index].instantiate()
+		map = maps.scenes[index].instantiate()
 		%Map.add_child(map)
 	for team: Team in [%RedTeam, %BlueTeam]:
 		team.always_mirror = map.rails == Arena.Rails.TWO

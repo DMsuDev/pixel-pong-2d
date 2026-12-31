@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://bdlvg6snhrwto"]
+
+[ext_resource type="Script" uid="uid://cmmhh7a3tw3j4" path="res://scripts/gate/gate_leaves.gd" id="1_iavfu"]
+[ext_resource type="Texture2D" uid="uid://bu5nv0gmpi23u" path="res://assets/gate/castle_red.png" id="2_iavfu"]
+[ext_resource type="Texture2D" uid="uid://brryo31gq02lk" path="res://assets/gate/castle_blue.png" id="3_yq5is"]
+
+[node name="CastleLeaves" type="Node2D" unique_id=216106043]
+script = ExtResource("1_iavfu")
+travel = 506.0
+
+[node name="Red" type="Sprite2D" parent="." unique_id=2141942790]
+unique_name_in_owner = true
+texture_repeat = 2
+position = Vector2(0, -8)
+texture = ExtResource("2_iavfu")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, -8, 506, 556)
+
+[node name="Blue" type="Sprite2D" parent="." unique_id=315588735]
+unique_name_in_owner = true
+texture_repeat = 2
+position = Vector2(454, -8)
+texture = ExtResource("3_yq5is")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, -8, 506, 556)

@@ -1,0 +1,117 @@
+[gd_scene format=3 uid="uid://c3ipuk5glsod"]
+
+[ext_resource type="Script" uid="uid://dv64i22yn8dw7" path="res://scripts/gate/gate.gd" id="1_1uid1"]
+[ext_resource type="Resource" path="res://assets/audio/cues/gate_slam.tres" id="2_he30m"]
+[ext_resource type="PackedScene" uid="uid://nkk163u7xuqd" path="res://scenes/gate/leaves_tavern.tscn" id="2_vuijt"]
+[ext_resource type="Resource" path="res://assets/audio/cues/gate_open.tres" id="3_naff3"]
+[ext_resource type="PackedScene" uid="uid://dcjwi4aw5lyik" path="res://scenes/ball/flame.tscn" id="6_0xt4n"]
+[ext_resource type="Script" uid="uid://bne16p3fv5as3" path="res://scripts/ui/hanging_rig.gd" id="7_ttbmb"]
+[ext_resource type="Resource" path="res://assets/ui/hanging_motion.tres" id="8_0pnvj"]
+[ext_resource type="Texture2D" uid="uid://bip70l4wnh6lm" path="res://assets/ui/chain_link.png" id="9_colxh"]
+[ext_resource type="Resource" path="res://assets/audio/cues/sign_land.tres" id="10_n371y"]
+[ext_resource type="Resource" path="res://assets/audio/cues/sign_hoist.tres" id="11_yd00q"]
+[ext_resource type="Script" uid="uid://s3n4iu7xcqhd" path="res://scripts/ui/hanging_sign.gd" id="12_6f0dd"]
+[ext_resource type="Texture2D" uid="uid://igj1ewqdkvwc" path="res://assets/ui/board_small.png" id="13_vqb3x"]
+[ext_resource type="Theme" uid="uid://g47ogfvo3row" path="res://assets/ui/tavern_theme.tres" id="14_dphi3"]
+
+[node name="Gate" type="CanvasLayer" unique_id=70468975]
+process_mode = 3
+layer = 100
+script = ExtResource("1_1uid1")
+default_leaves = ExtResource("2_vuijt")
+slam_cue = ExtResource("2_he30m")
+open_cue = ExtResource("3_naff3")
+
+[node name="Leaves" type="Node2D" parent="." unique_id=1469868271]
+unique_name_in_owner = true
+
+[node name="TavernLeaves" parent="Leaves" unique_id=216106043 instance=ExtResource("2_vuijt")]
+
+[node name="Lock" type="Node2D" parent="." unique_id=116418357]
+unique_name_in_owner = true
+position = Vector2(480, 270)
+
+[node name="Fire" parent="Lock" unique_id=366266768 instance=ExtResource("6_0xt4n")]
+unique_name_in_owner = true
+birth_time = 0.3
+
+[node name="Dust" type="CPUParticles2D" parent="." unique_id=1199040521]
+unique_name_in_owner = true
+position = Vector2(480, 270)
+emitting = false
+amount = 70
+lifetime = 0.5
+one_shot = true
+explosiveness = 1.0
+emission_shape = 3
+emission_rect_extents = Vector2(8, 270)
+spread = 180.0
+gravity = Vector2(0, 120)
+initial_velocity_min = 40.0
+initial_velocity_max = 170.0
+damping_min = 200.0
+damping_max = 300.0
+scale_amount_min = 2.0
+scale_amount_max = 4.0
+color = Color(0.5921569, 0.54901963, 0.5764706, 1)
+
+[node name="Sparks" type="CPUParticles2D" parent="." unique_id=1892154225]
+unique_name_in_owner = true
+position = Vector2(480, 270)
+emitting = false
+amount = 36
+lifetime = 0.6
+one_shot = true
+explosiveness = 1.0
+emission_shape = 1
+emission_sphere_radius = 36.0
+spread = 180.0
+gravity = Vector2(0, 500)
+initial_velocity_min = 80.0
+initial_velocity_max = 280.0
+scale_amount_min = 2.0
+scale_amount_max = 3.0
+color = Color(0.9882353, 0.84705883, 0.40784314, 1)
+
+[node name="Board" type="Node2D" parent="." unique_id=462666058]
+unique_name_in_owner = true
+script = ExtResource("7_ttbmb")
+motion = ExtResource("8_0pnvj")
+chain_link = ExtResource("9_colxh")
+haste = 2.0
+land_cue = ExtResource("10_n371y")
+hoist_cue = ExtResource("11_yd00q")
+
+[node name="Sign" type="Node2D" parent="Board" unique_id=418783509]
+position = Vector2(480, 100)
+script = ExtResource("12_6f0dd")
+size = Vector2(320, 84)
+chain_spread = 120.0
+
+[node name="Wood" type="Sprite2D" parent="Board/Sign" unique_id=873892230]
+position = Vector2(0, 42)
+texture = ExtResource("13_vqb3x")
+
+[node name="Title" type="Label" parent="Board/Sign" unique_id=83226200]
+unique_name_in_owner = true
+offset_left = -140.0
+offset_top = 10.0
+offset_right = 140.0
+offset_bottom = 46.0
+theme = ExtResource("14_dphi3")
+theme_override_colors/font_color = Color(0.9882353, 0.84705883, 0.40784314, 1)
+theme_override_font_sizes/font_size = 32
+text = "Tavern"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Detail" type="Label" parent="Board/Sign" unique_id=779254538]
+unique_name_in_owner = true
+offset_left = -140.0
+offset_top = 48.0
+offset_right = 140.0
+offset_bottom = 72.0
+theme = ExtResource("14_dphi3")
+text = "First to 7"
+horizontal_alignment = 1
+vertical_alignment = 1

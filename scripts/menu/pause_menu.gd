@@ -2,6 +2,8 @@ extends CanvasLayer
 ## Stops the match. Works in any scene that contains it.
 
 @export_file("*.tscn") var menu_scene: String
+## Below 1, the gate closes slower than for a match.
+@export_range(0.5, 2.0, 0.05) var leave_haste := 0.8
 
 
 func _ready() -> void:
@@ -36,8 +38,7 @@ func _resume() -> void:
 
 
 func _open_settings() -> void:
-	%Menu.close()
-	await %Menu.hoisted
+	await %Menu.close_with_a_crash()
 	%SettingsScreen.open()
 	await %SettingsScreen.closed
 	%Menu.open(false)
@@ -45,6 +46,4 @@ func _open_settings() -> void:
 
 func _leave() -> void:
 	%Menu.close()
-	await %Menu.hoisted
-	get_tree().paused = false
-	get_tree().change_scene_to_file(menu_scene)
+	Gate.go_to(menu_scene, "", "", leave_haste)

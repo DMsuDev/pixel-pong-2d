@@ -51,6 +51,8 @@ func _test_main_menu() -> void:
 	_press("ui_cancel")
 	await _wait(1.2)
 	_expect(_focus_owner(), "Settings", "main menu: the focus comes back to the settings sign")
+	_expect(menu.get_node("%Menu").signs.any(func(sign: HangingSign) -> bool: return sign.is_cut), false,
+		"main menu: the signs that fell are back")
 	await _remove(menu)
 
 
@@ -107,7 +109,7 @@ func _test_setup() -> void:
 func _test_map_preview() -> void:
 	var backdrop: Node2D = await _add("res://scenes/menu/backdrop.tscn")
 	var game: Match = (load("res://scenes/match/match.tscn") as PackedScene).instantiate()
-	_expect(backdrop.map_scenes, game.map_scenes, "preview: the same maps as in the match")
+	_expect(backdrop.maps, game.maps, "preview: the same maps as in the match")
 	game.free()
 	var holder: Node2D = backdrop.get_node("%Map")
 	# Faster than the change of light: only the last one counts.
