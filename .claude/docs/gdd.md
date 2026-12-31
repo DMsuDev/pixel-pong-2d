@@ -45,16 +45,17 @@ Los valores con asterisco (*) son puntos de partida que hay que ajustar jugando.
 
 Pasa por la vía central en todos los mapas*, cada 12 a 20 segundos*. Una señal junto a la vía avisa 2 segundos antes*: es una campana que empieza a balancearse, y su brasa verde pasa a ser una llama naranja. Cuando el tren sale, vuelve a quedarse quieta. La pelota rebota en los lados de la locomotora y de los vagones. Si la locomotora la pilla en la vía, la aparta hacia un lado.
 
-Hay cuatro clases de tren, cada una con 4 vagones en un orden al azar*. Nunca pasan dos trenes seguidos de la misma clase, y el primero de la partida nunca es el de guerra.
+Hay cinco clases de tren, cada una con 4 vagones en un orden al azar*. Nunca pasan dos trenes seguidos de la misma clase, y el primero de la partida nunca es el de guerra ni el aleatorio.
 
 | Tren | Vagones* |
 |---|---|
 | De carga | 2 de carga, 1 blindado y 1 de premio |
 | De premios | 2 de premio, 1 de carga y 1 blindado |
 | De explosivos | 3 explosivos y 1 de carga |
-| De guerra | 2 armas distintas al azar, 1 blindado y 1 de premio. Sale el doble que cada uno de los otros* |
+| De guerra | 2 armas distintas al azar, 1 blindado y 1 de premio. Tiene el doble de posibilidades que cada una de las otras clases* |
+| Aleatorio | 4 cualesquiera, con armas o sin ellas. Todos los tipos de vagón tienen la misma probabilidad* |
 
-Cada clase es un recurso de `assets/train/kinds/`. En el editor se cambian sus vagones y con qué frecuencia sale.
+La frecuencia de cada clase se ajusta en el editor, en la lista `Kinds` de la escena `train.tscn`: una clase con un 2 tiene el doble de posibilidades en cada sorteo que una con un 1, y con un 0 no sale. Si solo queda una activa, se repite. Los vagones de cada clase están en su recurso, en `assets/train/kinds/`.
 
 | Vagón | Qué hace |
 |---|---|
