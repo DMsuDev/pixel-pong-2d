@@ -110,13 +110,15 @@ Los mapas se pintan en el editor con tiles. Ningún mapa es una imagen fija.
 - El muro de la caverna son rocas sueltas que se pierden en la oscuridad. No tiene contorno recto. Su cara es roca vertical en columnas, más oscura que el suelo y con sombra al pie. Nunca repite la forma de las losas del suelo.
 - El agua y la lava tienen 6 fotogramas. El bloque de 47 casos se repite de lado, una vez por fotograma.
 - Los power-ups son medallas con aro en relieve y un brillo que da la vuelta. El icono no lleva sombra, porque lo descentra a la vista.
-- La bola del título y la de los menús son un cometa como el del icono, con la cabeza en el centro del lienzo y sin contorno.
+- La O del título es un aro de hierro con ocho remaches de latón, como el del portón. Dentro arde una bola de fuego con el núcleo redondo y las llamas hacia arriba. Son dos sprites, `title_ring` y `title_ball`: el aro cae con el cartel y la bola llega cuando la lanza la vagoneta. El núcleo de la bola va en el centro de su lienzo.
+- La bola que marca la opción de los menús es un cometa pequeño, sin contorno.
+- El marcador de cada jugador es una bandera de su color, con ribete y borlas de latón, colgada de una barra de madera con topes de hierro. El número va en el centro de la tela, y nada más la adorna.
 - La pelota no tiene hoja: un shader dibuja su fuego en píxeles enteros y con los colores de Fuego. La cola sigue el camino real de la pelota, se dobla en los rebotes y crece con la velocidad. Antes del saque la pelota es una brasa sin cola, más caliente por el lado hacia el que va a salir. Al salir suelta chispas hacia atrás y la cola crece.
 - Las chispas de las ruedas son píxeles sueltos de 2x2 en `#fcd868`, cortas y lejos de la pelota.
 - Cada pelota nueva se forma con chispas que giran hacia dentro, se juntan y brillan un instante antes de quedar en brasa.
 - El escudo es una fila de ocho escudos altos del color del jugador. Salen del suelo uno tras otro, desde el centro, y se rompen desde el punto del golpe.
 - El portón tiene dos dibujos, `tavern_*` y `castle_*`, con una hoja roja y otra azul cada uno. El de la taberna es de tablones con marco de hierro, vigas cruzadas y faroles. El del castillo es un muro de bloques con musgo, y los del centro encajan como dientes al cerrar. En los dos, un estandarte lleva el escudo en la hoja roja y tres lanzas en la azul, y la bola de fuego va en el centro de un aro partido en dos. Llevan la luz ya pintada, así que son la excepción a los colores de la paleta, y no llevan mapa de normales. Si cambia el de la taberna, se vuelve a sacar la imagen de arranque con `tools/draw_boot.gd`.
-- El icono es la bola de fuego que choca en diagonal contra el escudo rojo, con dos lanzas azules enfrente. El fondo es de tela, mitad roja y mitad azul, y el marco es de hierro con filete y esquinas de latón. Los tamaños de 16, 24, 32, 48, 64 y 128 px se dibujan por separado, con menos detalle cuanto más pequeños. El de 256 es el de 128 al doble, y `tools/build_icon.gd` los junta en `icon.ico`.
+- El icono es un escudo de hierro, mitad rojo y mitad azul, que la bola de fuego parte al chocar en diagonal. No tiene fondo ni marco cuadrado. En la grieta asoma la madera, y las dos mitades se abren hacia fuera. Los tamaños de 16, 24, 32, 48, 64 y 128 px se dibujan por separado, con menos detalle cuanto más pequeños. El de 256 es el de 128 al doble, y `tools/build_icon.gd` los junta en `icon.ico`.
 - Cada hoja lleva al lado su mapa de normales, con la misma distribución. El fuego, el humo y los destellos no lo necesitan.
 
 ## Tamaños
@@ -129,6 +131,7 @@ La pantalla mide 960x540 y nada se escala ni se rota fuera de la rejilla de píx
 - Locomotora: 58x128. Vagones: 56x100, también los de las armas. Señal del tren: 44x56.
 - Pelota: cabeza de unos 24 px, con un núcleo claro de 12 px. La cola llega a unos 90 px a velocidad máxima. Bala de cañón: 16x16. Bomba: 20x20. Virote: 44x14.
 - Power-ups: 24x28, con su sombra. La medalla mide 23 px de ancho, para tener un píxel central, y su icono mide un número impar de píxeles y se centra en él. Cada escudo de la fila: 34x42, uno cada 40 px. Barriles y cajas: unos 20x22.
+- Marcador: 61x82, con un ancho impar para que el número tenga una columna central. El número mide 35 px de alto con una cifra y 28 con dos. Aro del título: 53 px de diámetro, la altura de las letras, a 8 px de la P y de la N, en un lienzo de 96x96.
 - Obstáculos: 56x48. Su sombra: 48x20. Polvo al aterrizar: 72x36.
 - Explosión y parry: 80x80. Impacto: 56x56. Fogonazo y recogida: 48x48. Diana: 40x36.
 - Humo del tren: lo dibuja un shader, con bolas de 14 a 35 px de ancho. Antorchas: 28x44. Llama: 16x24, con una versión pequeña para los faroles. Celda del calabozo: 84x40. Huesos: 26x16.
