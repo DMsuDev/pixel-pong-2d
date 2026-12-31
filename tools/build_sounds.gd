@@ -33,7 +33,9 @@ func _initialize() -> void:
 	var folder := "res://assets/audio" if OS.get_cmdline_user_args().is_empty() else OS.get_cmdline_user_args()[0]
 	var failed := false
 	for sound: String in ["ui_move", "ui_confirm", "ui_back", "ball_hit", "wall_hit", "parry", "goal",
-			"train_warning", "cannon_aim", "cannon_lock", "cannon_shot",
+			"train_warning", "cannon_aim", "cannon_lock", "cannon_shot", "shot_miss",
+			"explosion", "fuse", "cart_break", "cart_back", "obstacle_land", "obstacle_hit", "obstacle_break",
+			"crystal", "pickup", "power_end", "shield",
 			"sign_drop", "sign_land", "sign_hoist"]:
 		_random.seed = SEED
 		failed = not _save(call("_" + sound), folder.path_join("sfx/%s.wav" % sound), 0.8) or failed
@@ -148,6 +150,107 @@ func _cannon_shot() -> PackedFloat32Array:
 		sound[i] = tanh(2.2 * sin(phase)) * exp(-t * 5.5)
 	_mix(sound, _noise(0.9, 0.08, 0.2), 0.0, 1.4)
 	_mix(sound, _noise(0.05, 0.8, 0.01), 0.0, 0.7)
+	return sound
+
+
+## The shot buries itself in the floor.
+func _shot_miss() -> PackedFloat32Array:
+	var sound := _silence(0.35)
+	_mix(sound, _strike(95.0, WOOD, 0.3), 0.0, 1.0)
+	_mix(sound, _noise(0.3, 0.2, 0.06), 0.0, 0.9)
+	return sound
+
+
+func _explosion() -> PackedFloat32Array:
+	var sound := _silence(1.4)
+	var phase := 0.0
+	for i in sound.size():
+		var t := float(i) / RATE
+		phase += TAU * (30.0 + 80.0 * exp(-t * 12.0)) / RATE
+		sound[i] = tanh(3.0 * sin(phase)) * exp(-t * 4.0)
+	_mix(sound, _noise(1.3, 0.05, 0.35), 0.0, 1.8)
+	_mix(sound, _noise(0.12, 0.7, 0.03), 0.0, 0.8)
+	return sound
+
+
+func _fuse() -> PackedFloat32Array:
+	var sound := _silence(0.8)
+	for i in 26:
+		_mix(sound, _noise(0.05, 0.9, 0.008), _random.randf_range(0.0, 0.7), _random.randf_range(0.3, 0.9))
+	_mix(sound, _noise(0.8, 0.8, 1.2), 0.0, 0.25)
+	return sound
+
+
+## Boards and iron falling apart.
+func _cart_break() -> PackedFloat32Array:
+	var sound := _silence(1.1)
+	_mix(sound, _noise(0.6, 0.12, 0.12), 0.0, 1.6)
+	for i in 9:
+		var time := 0.02 + 0.07 * i + _random.randf_range(0.0, 0.03)
+		_mix(sound, _strike(_random.randf_range(160.0, 420.0), WOOD, 0.2), time, 1.0 - 0.08 * i)
+	_mix(sound, _strike(392.0, IRON, 0.8), 0.05, 0.35)
+	_mix(sound, _strike(587.0, IRON, 0.6), 0.32, 0.2)
+	return sound
+
+
+## Three hammer strokes, each one higher.
+func _cart_back() -> PackedFloat32Array:
+	var sound := _silence(0.8)
+	for i in 3:
+		_mix(sound, _strike(440.0 * pow(1.26, i), IRON, 0.4), 0.13 * i, 0.6)
+		_mix(sound, _strike(260.0, WOOD, 0.1), 0.13 * i, 0.5)
+	return sound
+
+
+func _obstacle_land() -> PackedFloat32Array:
+	var sound := _silence(0.22)
+	_mix(sound, _strike(130.0, WOOD, 0.22), 0.0, 1.0)
+	_mix(sound, _noise(0.12, 0.15, 0.03), 0.0, 0.6)
+	return sound
+
+
+func _obstacle_hit() -> PackedFloat32Array:
+	var sound := _silence(0.2)
+	_mix(sound, _strike(280.0, WOOD, 0.2), 0.0, 1.0)
+	_mix(sound, _noise(0.1, 0.5, 0.02), 0.0, 0.9)
+	return sound
+
+
+func _obstacle_break() -> PackedFloat32Array:
+	var sound := _silence(0.5)
+	_mix(sound, _noise(0.35, 0.25, 0.07), 0.0, 1.3)
+	for i in 5:
+		_mix(sound, _strike(_random.randf_range(220.0, 520.0), WOOD, 0.14), 0.045 * i, 0.9 - 0.12 * i)
+	return sound
+
+
+func _crystal() -> PackedFloat32Array:
+	var sound := _silence(0.9)
+	_mix(sound, _strike(1318.0, IRON, 0.9), 0.0, 0.7)
+	_mix(sound, _strike(1976.0, IRON, 0.7), 0.03, 0.4)
+	return sound
+
+
+func _pickup() -> PackedFloat32Array:
+	var sound := _silence(0.7)
+	var notes: Array[int] = [74, 78, 81, 86]
+	for i in notes.size():
+		_mix(sound, _pluck(notes[i], 0.4), 0.055 * i, 0.8)
+	return sound
+
+
+func _power_end() -> PackedFloat32Array:
+	var sound := _silence(0.45)
+	_mix(sound, _pluck(69, 0.25), 0.0, 0.7)
+	_mix(sound, _pluck(64, 0.35), 0.08, 0.7)
+	return sound
+
+
+func _shield() -> PackedFloat32Array:
+	var sound := _silence(0.9)
+	_mix(sound, _strike(262.0, IRON, 0.9), 0.0, 1.0)
+	_mix(sound, _strike(524.0, IRON, 0.6), 0.0, 0.5)
+	_mix(sound, _noise(0.08, 0.5, 0.02), 0.0, 0.5)
 	return sound
 
 
