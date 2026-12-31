@@ -2,11 +2,20 @@
 
 [ext_resource type="Texture2D" uid="uid://fbusk2sdcv61" path="res://assets/arena/props/crate.png" id="1_2bjme"]
 [ext_resource type="Texture2D" uid="uid://hc5fpokhimkr" path="res://assets/arena/props/crate_n.png" id="2_sm6bh"]
+[ext_resource type="PackedScene" uid="uid://crqjcv8cy268v" path="res://scenes/arena/props/ground.tscn" id="3_sm6bh"]
 
 [sub_resource type="CanvasTexture" id="CanvasTexture_4vfv4"]
 diffuse_texture = ExtResource("1_2bjme")
 normal_texture = ExtResource("2_sm6bh")
 
 [node name="Crate" type="Sprite2D" unique_id=1695429026]
+use_parent_material = true
 texture = SubResource("CanvasTexture_4vfv4")
 centered = false
+
+[node name="Shadow" parent="." unique_id=2047722727 instance=ExtResource("3_sm6bh")]
+show_behind_parent = true
+position = Vector2(-17, 4)
+
+[node name="Ground" parent="." unique_id=1828911946 instance=ExtResource("3_sm6bh")]
+position = Vector2(-17, 4)

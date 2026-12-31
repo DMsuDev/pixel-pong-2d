@@ -1,0 +1,7 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/effects/soft_outline.gdshader" id="1"]
+
+[resource]
+shader = ExtResource("1")
+shader_parameter/tone = Color(0.1647, 0.1451, 0.1882, 1)

@@ -1,12 +1,21 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://y5qyfrvmdw3p"]
 
-[ext_resource type="Texture2D" path="res://assets/arena/props/hay.png" id="1_rg3j8"]
-[ext_resource type="Texture2D" path="res://assets/arena/props/hay_n.png" id="2_kau31"]
+[ext_resource type="Texture2D" uid="uid://gv5aucvrkyi8" path="res://assets/arena/props/hay.png" id="1_rg3j8"]
+[ext_resource type="Texture2D" uid="uid://btsnbg47qo1ee" path="res://assets/arena/props/hay_n.png" id="2_kau31"]
+[ext_resource type="PackedScene" uid="uid://crqjcv8cy268v" path="res://scenes/arena/props/ground.tscn" id="3_kau31"]
 
 [sub_resource type="CanvasTexture" id="CanvasTexture_1patf"]
 diffuse_texture = ExtResource("1_rg3j8")
 normal_texture = ExtResource("2_kau31")
 
 [node name="Hay" type="Sprite2D" unique_id=169051156]
+use_parent_material = true
 texture = SubResource("CanvasTexture_1patf")
 centered = false
+
+[node name="Shadow" parent="." unique_id=2047722727 instance=ExtResource("3_kau31")]
+show_behind_parent = true
+position = Vector2(-16, -1)
+
+[node name="Ground" parent="." unique_id=1661686660 instance=ExtResource("3_kau31")]
+position = Vector2(-16, -1)

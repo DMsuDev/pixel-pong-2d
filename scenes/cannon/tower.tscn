@@ -10,9 +10,11 @@ diffuse_texture = ExtResource("2_cgs65")
 normal_texture = ExtResource("3_aysfx")
 
 [node name="Tower" type="Node2D" unique_id=2138973596]
+use_parent_material = true
 script = ExtResource("1_qvq24")
 
 [node name="Base" type="Sprite2D" parent="." unique_id=908873205]
+use_parent_material = true
 texture = SubResource("CanvasTexture_pswhm")
 
 [node name="Cannon" parent="." unique_id=905447072 instance=ExtResource("4_o8sis")]

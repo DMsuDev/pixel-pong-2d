@@ -8,5 +8,6 @@ diffuse_texture = ExtResource("1_2xbnf")
 normal_texture = ExtResource("2_a1mfi")
 
 [node name="BannerRed" type="Sprite2D" unique_id=1011331525]
+use_parent_material = true
 texture = SubResource("CanvasTexture_xfqgh")
 centered = false

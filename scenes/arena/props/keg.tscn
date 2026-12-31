@@ -8,5 +8,6 @@ diffuse_texture = ExtResource("1_lfiw4")
 normal_texture = ExtResource("2_brtl1")
 
 [node name="Keg" type="Sprite2D" unique_id=1444417337]
+use_parent_material = true
 texture = SubResource("CanvasTexture_2n4qa")
 centered = false

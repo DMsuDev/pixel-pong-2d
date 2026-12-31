@@ -1,12 +1,13 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://ckil7n6xgl0q3"]
 
-[ext_resource type="Texture2D" path="res://assets/arena/props/crater.png" id="1_xks16"]
-[ext_resource type="Texture2D" path="res://assets/arena/props/crater_n.png" id="2_xp5t8"]
+[ext_resource type="Texture2D" uid="uid://cedk0b8witmkm" path="res://assets/arena/props/crater.png" id="1_xks16"]
+[ext_resource type="Texture2D" uid="uid://cq2plbrdlvror" path="res://assets/arena/props/crater_n.png" id="2_xp5t8"]
 
 [sub_resource type="CanvasTexture" id="CanvasTexture_ajcep"]
 diffuse_texture = ExtResource("1_xks16")
 normal_texture = ExtResource("2_xp5t8")
 
 [node name="Crater" type="Sprite2D" unique_id=1814803580]
+use_parent_material = true
 texture = SubResource("CanvasTexture_ajcep")
 centered = false

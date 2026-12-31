@@ -2,11 +2,20 @@
 
 [ext_resource type="Texture2D" uid="uid://btln0j2nlk5nt" path="res://assets/arena/props/barrel.png" id="1_rwl7e"]
 [ext_resource type="Texture2D" uid="uid://dicvv2yltrm71" path="res://assets/arena/props/barrel_n.png" id="2_tjgtl"]
+[ext_resource type="PackedScene" uid="uid://crqjcv8cy268v" path="res://scenes/arena/props/ground.tscn" id="3_tjgtl"]
 
 [sub_resource type="CanvasTexture" id="CanvasTexture_083mi"]
 diffuse_texture = ExtResource("1_rwl7e")
 normal_texture = ExtResource("2_tjgtl")
 
 [node name="Barrel" type="Sprite2D" unique_id=1081971485]
+use_parent_material = true
 texture = SubResource("CanvasTexture_083mi")
 centered = false
+
+[node name="Shadow" parent="." unique_id=2047722727 instance=ExtResource("3_tjgtl")]
+show_behind_parent = true
+position = Vector2(-18, 5)
+
+[node name="Ground" parent="." unique_id=497372364 instance=ExtResource("3_tjgtl")]
+position = Vector2(-18, 5)
