@@ -7,7 +7,8 @@ const MAX_ENERGY := 1.0
 var _errors: Array[String] = []
 
 
-func run(_root: Node) -> Array[String]:
+func run(root: Node) -> Array[String]:
+	_check_living_light(root)
 	for folder in FOLDERS:
 		_check_folder(folder)
 	for path: String in ["res://scenes/match/match.tscn", "res://scenes/menu/backdrop.tscn"]:
@@ -36,6 +37,25 @@ func _check_folder(folder: String) -> void:
 			_expect(not (load(path) as Shader).code.contains("blend_add"), "%s: adds light" % path)
 	for child in DirAccess.get_directories_at(folder):
 		_check_folder(folder.path_join(child))
+
+
+## A light that trembles gets dimmer, never brighter than its energy.
+func _check_living_light(root: Node) -> void:
+	for tremble: float in [0.0, 1.0]:
+		var light := LivingLight.new()
+		light.energy = 0.8
+		light.depth = 0.3
+		light.tremble = tremble
+		root.add_child(light)
+		var lowest := 1.0
+		var highest := 0.0
+		for i in 600:
+			light._process(1.0 / 60.0)
+			lowest = minf(lowest, light.energy)
+			highest = maxf(highest, light.energy)
+		_expect(highest <= 0.801 and lowest >= 0.8 * 0.7 - 0.001, "living light: %.2f to %.2f" % [lowest, highest])
+		_expect(highest - lowest > 0.1, "living light: it moves")
+		light.free()
 
 
 func _check_node(node: Node, path: String) -> void:

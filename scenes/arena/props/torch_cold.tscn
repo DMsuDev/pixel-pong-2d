@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://mtw08mhtkp3d"]
+
+[ext_resource type="PackedScene" uid="uid://bjqvwo3wqpgo3" path="res://scenes/arena/props/torch.tscn" id="1_sibr0"]
+
+[node name="Torch" unique_id=572845710 instance=ExtResource("1_sibr0")]
+
+[node name="Flame" parent="." index="0" unique_id=108732785]
+animation = &"cold"
+autoplay = "cold"
+
+[node name="Light" parent="." index="1" unique_id=1937071211]
+color = Color(0.45, 0.78, 1, 1)

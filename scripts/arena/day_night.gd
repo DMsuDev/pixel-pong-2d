@@ -34,4 +34,10 @@ func _show_hour() -> void:
 		if ray is LightRay:
 			ray.show_light(cycle.rays.sample(hour), lerpf(-cycle.widest_tilt, cycle.widest_tilt, way))
 	for light: PointLight2D in get_tree().get_nodes_in_group(&"torch_lights"):
-		light.energy = cycle.torch_energy.sample(hour)
+		var energy := cycle.torch_energy.sample(hour)
+		light.texture_scale = cycle.torch_reach
+		# The torches only tremble in the game, so the editor shows their steady light.
+		if light is LivingLight and not Engine.is_editor_hint():
+			light.steady_energy = energy
+		else:
+			light.energy = energy

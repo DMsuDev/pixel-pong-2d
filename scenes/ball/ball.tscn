@@ -19,9 +19,10 @@ unique_name_in_owner = true
 
 [node name="Light" type="PointLight2D" parent="." unique_id=1974444551]
 unique_name_in_owner = true
-color = Color(0.972549, 0.64705884, 0.22745098, 1)
+color = Color(1, 0.68, 0.36, 1)
 texture = ExtResource("4_a81tc")
-height = 30.0
+texture_scale = 1.3
+height = 60.0
 
 [node name="Shape" type="CollisionShape2D" parent="." unique_id=1172957017]
 unique_name_in_owner = true

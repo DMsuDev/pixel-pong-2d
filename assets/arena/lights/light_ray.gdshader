@@ -3,9 +3,10 @@ render_mode unshaded;
 // Flat bands of light with the shadow of the bars, in whole pixels, and some dust in the air.
 
 uniform vec2 size = vec2(320.0, 230.0);
-uniform float top_width = 16.0;
-uniform float bottom_width = 76.0;
-uniform float bars = 4.0;
+instance uniform float top_width = 16.0;
+instance uniform float bottom_width = 76.0;
+/// Zero is a gap without a window: no bars, and soft edges.
+instance uniform float bars = 4.0;
 uniform float bands = 5.0;
 uniform float strength : hint_range(0.0, 1.0) = 0.5;
 uniform float dust_cell = 22.0;
@@ -24,8 +25,9 @@ void fragment() {
 	float across = (pixel.x - size.x * 0.5 - floor(pixel.y * tilt)) / width + 0.5;
 	float inside = step(0.0, across) * step(across, 1.0);
 	// The bars of the window leave darker lines.
-	float bar = step(0.22, fract(across * bars)) * 0.6 + 0.4;
-	float fade = ceil((1.0 - down) * bands) / bands;
+	float soft = ceil(clamp(min(across, 1.0 - across) * 4.0, 0.0, 1.0) * bands) / bands;
+	float bar = bars > 0.0 ? step(0.22, fract(across * bars)) * 0.6 + 0.4 : soft;
+	float fade = floor((1.0 - down) * bands + 0.3) / bands;
 	float glow = inside * bar * fade * strength;
 	vec2 moved = pixel + vec2(floor(TIME * dust_speed * 0.4), -floor(TIME * dust_speed));
 	vec2 cell = floor(moved / dust_cell);

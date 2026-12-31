@@ -8,5 +8,7 @@ extends Resource
 ## Light that comes in through the windows. Its alpha is its strength.
 @export var rays: Gradient
 @export var torch_energy: Curve
+## Size of the light of a torch. A short one leaves dark corners between them.
+@export_range(0.5, 4.0, 0.1) var torch_reach := 1.4
 ## How far to the side the light of the windows falls at sunrise and sunset, for each pixel down.
 @export_range(0.0, 1.0, 0.05) var widest_tilt := 0.45
