@@ -41,7 +41,9 @@ const PATTERNS: Array[Array] = [
 	[SOURCE_TILES, Vector2i(0, 20), Vector2i(3, 2)],  # wall face
 	[SOURCE_TILES, Vector2i(9, 20), Vector2i(2, 2)],  # door
 	[SOURCE_RAILS, Vector2i(0, 0), Vector2i(2, 1)],  # vertical rail
-	[SOURCE_RAILS, Vector2i(2, 0), Vector2i(2, 1)],  # worn vertical rail
+	[SOURCE_RAILS, Vector2i(2, 0), Vector2i(2, 1)],  # worn vertical rail: split, crooked and half gone
+	[SOURCE_RAILS, Vector2i(0, 6), Vector2i(2, 1)],
+	[SOURCE_RAILS, Vector2i(2, 6), Vector2i(2, 1)],
 	[SOURCE_RAILS, Vector2i(4, 0), Vector2i(2, 1)],  # top end
 	[SOURCE_RAILS, Vector2i(6, 0), Vector2i(2, 1)],  # bottom end
 	[SOURCE_RAILS, Vector2i(0, 1), Vector2i(1, 2)],  # horizontal rail
@@ -53,7 +55,9 @@ const PATTERNS: Array[Array] = [
 	[SOURCE_RAILS, Vector2i(6, 3), Vector2i(3, 3)],
 	[SOURCE_RAILS, Vector2i(9, 3), Vector2i(3, 3)],
 	[SOURCE_RAILS, Vector2i(8, 0), Vector2i(4, 1)],  # train track
-	[SOURCE_RAILS, Vector2i(8, 1), Vector2i(4, 1)],  # worn train track
+	[SOURCE_RAILS, Vector2i(8, 1), Vector2i(4, 1)],  # worn train track: the same three
+	[SOURCE_RAILS, Vector2i(4, 6), Vector2i(4, 1)],
+	[SOURCE_RAILS, Vector2i(8, 6), Vector2i(4, 1)],
 ]
 
 

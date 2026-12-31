@@ -144,7 +144,7 @@ Se pueden cambiar en los ajustes*.
 | Parry | D* | Flecha izquierda* |
 | Pausa | Esc* | Esc* |
 
-También se puede jugar con mando*: el stick o la cruceta mueven, el botón inferior hace el parry y Start pausa. Los botones se cambian en los ajustes, igual que las teclas, y el stick siempre mueve.
+También se puede jugar con mando*: el stick o la cruceta mueven, el botón inferior hace el parry y Start pausa. Los botones se cambian en los ajustes, igual que las teclas, y el stick siempre mueve. En los menús, cada empujón del stick es un paso; si se mantiene, repite tras una pausa corta.
 
 El juego sigue al último dispositivo usado. Los ajustes y la ayuda de la partida cambian solos entre teclas y botones, y en la partida cada jugador tiene el suyo.
 

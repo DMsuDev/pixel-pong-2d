@@ -57,7 +57,7 @@ func _input(event: InputEvent) -> void:
 		var action := _waiting.action
 		_stop_waiting()
 		Controls.rebind(action, event)
-	elif event.is_pressed() and not event is InputEventJoypadMotion and not event.is_echo():
+	elif event.is_pressed() and not (event is InputEventJoypadMotion or event is InputEventAction) and not event.is_echo():
 		_stop_waiting()
 	Controls.notice(event)
 
