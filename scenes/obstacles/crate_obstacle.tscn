@@ -6,8 +6,6 @@
 [ext_resource type="Resource" path="res://assets/audio/cues/obstacle_hit.tres" id="4_1rdir"]
 [ext_resource type="Resource" path="res://assets/audio/cues/obstacle_break.tres" id="5_mmgqm"]
 [ext_resource type="SpriteFrames" uid="uid://doylfaims22mv" path="res://assets/obstacles/crate.tres" id="6_dc6r5"]
-[ext_resource type="Material" path="res://assets/arena/lights/lit.tres" id="6_n0iti"]
-[ext_resource type="OccluderPolygon2D" path="res://assets/arena/props/blocker_medium.tres" id="7_m5sjm"]
 [ext_resource type="Texture2D" path="res://assets/obstacles/obstacle_shadow.png" id="shadow"]
 [ext_resource type="SpriteFrames" path="res://assets/obstacles/crate_rim.tres" id="rim"]
 [ext_resource type="Texture2D" uid="uid://cvxeo1pxqvgby" path="res://assets/arena/lights/light_bands.png" id="light"]
@@ -36,7 +34,6 @@ hframes = 3
 
 [node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=80627835]
 unique_name_in_owner = true
-material = ExtResource("6_n0iti")
 sprite_frames = ExtResource("6_dc6r5")
 animation = &"idle"
 
@@ -60,7 +57,3 @@ pulse_time = 1.0
 [node name="Shape" type="CollisionShape2D" parent="." unique_id=151795520]
 unique_name_in_owner = true
 shape = SubResource("RectangleShape2D_fmpbv")
-
-[node name="Blocker" type="LightOccluder2D" parent="." unique_id=1839595385]
-position = Vector2(-28, -10)
-occluder = ExtResource("7_m5sjm")

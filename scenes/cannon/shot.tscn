@@ -3,7 +3,6 @@
 [ext_resource type="Material" path="res://assets/effects/glow.tres" id="1_ycngt"]
 [ext_resource type="Script" uid="uid://c810n25qn880u" path="res://scripts/cannon/shot.gd" id="2_8vg1a"]
 [ext_resource type="SpriteFrames" uid="uid://ctpmendkwgrm5" path="res://assets/cannon/target.tres" id="3_yiwl8"]
-[ext_resource type="Material" path="res://assets/arena/lights/lit.tres" id="4_8vg1a"]
 [ext_resource type="SpriteFrames" uid="uid://becj1t35j7t8r" path="res://assets/cannon/shot.tres" id="4_r54rk"]
 
 [node name="Shot" type="Node2D" unique_id=921972741]
@@ -19,7 +18,6 @@ animation = &"left"
 [node name="Bullet" type="AnimatedSprite2D" parent="." unique_id=945360792]
 unique_name_in_owner = true
 visible = false
-material = ExtResource("4_8vg1a")
 sprite_frames = ExtResource("4_r54rk")
 animation = &"fly"
 autoplay = "fly"

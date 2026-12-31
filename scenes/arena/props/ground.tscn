@@ -1,17 +1,9 @@
 [gd_scene format=3 uid="uid://crqjcv8cy268v"]
 
 [ext_resource type="Script" uid="uid://c7lkytmw51mhd" path="res://scripts/arena/prop_ground.gd" id="1_m2q6x"]
-[ext_resource type="Material" path="res://assets/arena/lights/lit.tres" id="1_xos57"]
-[ext_resource type="OccluderPolygon2D" path="res://assets/arena/props/blocker_medium.tres" id="2_nfi2g"]
-[ext_resource type="OccluderPolygon2D" path="res://assets/arena/props/blocker_large.tres" id="3_xos57"]
 
 [node name="Ground" type="Sprite2D" unique_id=2047722727]
-material = ExtResource("1_xos57")
 centered = false
 hframes = 9
 vframes = 2
 script = ExtResource("1_m2q6x")
-blockers = Array[OccluderPolygon2D]([null, ExtResource("2_nfi2g"), ExtResource("3_xos57")])
-
-[node name="Blocker" type="LightOccluder2D" parent="." unique_id=1911735475]
-unique_name_in_owner = true

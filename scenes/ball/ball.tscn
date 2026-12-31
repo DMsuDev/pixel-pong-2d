@@ -20,8 +20,6 @@ unique_name_in_owner = true
 [node name="Light" type="PointLight2D" parent="." unique_id=1974444551]
 unique_name_in_owner = true
 color = Color(1, 0.68, 0.36, 1)
-shadow_enabled = true
-shadow_color = Color(0, 0, 0, 0.6)
 texture = ExtResource("4_a81tc")
 texture_scale = 1.3
 height = 60.0

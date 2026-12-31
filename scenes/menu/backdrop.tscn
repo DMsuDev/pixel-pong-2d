@@ -8,7 +8,6 @@
 [ext_resource type="PackedScene" uid="uid://cmbb55h8fpksd" path="res://scenes/train/train.tscn" id="5_pw1aq"]
 [ext_resource type="PackedScene" uid="uid://cnjt24aigc45i" path="res://scenes/arena/castle.tscn" id="6_hyhqs"]
 [ext_resource type="PackedScene" uid="uid://bf4srogcdygwx" path="res://scenes/arena/cavern.tscn" id="7_xrboi"]
-[ext_resource type="Material" path="res://assets/arena/lights/lit.tres" id="9_hyhqs"]
 [ext_resource type="SpriteFrames" uid="uid://ds75ui2f5q4ad" path="res://assets/carts/cart_red.tres" id="10_5qw7s"]
 [ext_resource type="Texture2D" uid="uid://cvxeo1pxqvgby" path="res://assets/arena/lights/light_bands.png" id="11_ob231"]
 [ext_resource type="Environment" uid="uid://c0xgekq1jq0rs" path="res://assets/arena/lights/world_environment.tres" id="11_p8o41"]
@@ -36,7 +35,6 @@ warning_cue = null
 
 [node name="CartRed" type="AnimatedSprite2D" parent="." unique_id=1349661238]
 unique_name_in_owner = true
-material = ExtResource("9_hyhqs")
 position = Vector2(120, 290)
 sprite_frames = ExtResource("10_5qw7s")
 animation = &"idle"
@@ -50,7 +48,6 @@ height = 50.0
 
 [node name="CartBlue" type="AnimatedSprite2D" parent="." unique_id=1067821864]
 unique_name_in_owner = true
-material = ExtResource("9_hyhqs")
 position = Vector2(840, 290)
 sprite_frames = ExtResource("11_vd8qv")
 animation = &"idle"

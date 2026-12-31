@@ -7,8 +7,6 @@
 [ext_resource type="Resource" path="res://assets/audio/cues/cart_back.tres" id="3_j13g3"]
 [ext_resource type="Material" path="res://assets/effects/glow.tres" id="4_itsqa"]
 [ext_resource type="SpriteFrames" uid="uid://rvm7ye02dy1p" path="res://assets/carts/cart_blue_big.tres" id="5_ntmqh"]
-[ext_resource type="Material" path="res://assets/arena/lights/lit.tres" id="6_ntmqh"]
-[ext_resource type="OccluderPolygon2D" path="res://assets/carts/blocker_cart.tres" id="8_j13g3"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2w1tk"]
 size = Vector2(54, 58)
@@ -34,7 +32,6 @@ big_shape = SubResource("RectangleShape2D_c33u2")
 
 [node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=347615553]
 unique_name_in_owner = true
-material = ExtResource("6_ntmqh")
 sprite_frames = ExtResource("2_itsqa")
 animation = &"idle"
 autoplay = "idle"
@@ -66,7 +63,3 @@ initial_velocity_max = 280.0
 scale_amount_min = 2.0
 scale_amount_max = 2.0
 color = Color(0.9882353, 0.84705883, 0.40784314, 1)
-
-[node name="Blocker" type="LightOccluder2D" parent="." unique_id=1022114777]
-unique_name_in_owner = true
-occluder = ExtResource("8_j13g3")

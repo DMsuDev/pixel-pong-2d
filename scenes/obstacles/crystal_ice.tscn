@@ -7,10 +7,8 @@
 [ext_resource type="Texture2D" uid="uid://cvxeo1pxqvgby" path="res://assets/arena/lights/light_bands.png" id="4_3j2db"]
 [ext_resource type="SpriteFrames" uid="uid://1d7xpyvp3tcv" path="res://assets/arena/props/crystal_ice_b.tres" id="4_cfk5q"]
 [ext_resource type="Script" uid="uid://dxod0pbvh6t3a" path="res://scripts/arena/living_light.gd" id="5_7yip5"]
-[ext_resource type="Material" path="res://assets/arena/lights/lit.tres" id="5_t6nqj"]
 [ext_resource type="Texture2D" uid="uid://cs3jag06ypkwh" path="res://assets/arena/props/crystal_bed_ice.png" id="5_y8qg2"]
 [ext_resource type="Texture2D" uid="uid://igfqbdglxihx" path="res://assets/arena/props/crystal_bed_ice_n.png" id="6_t6nqj"]
-[ext_resource type="OccluderPolygon2D" path="res://assets/obstacles/blocker_crystal.tres" id="10_y8qg2"]
 
 [sub_resource type="CanvasTexture" id="CanvasTexture_a3r06"]
 diffuse_texture = ExtResource("5_y8qg2")
@@ -32,7 +30,6 @@ looks = Array[SpriteFrames]([ExtResource("3_4unfd"), ExtResource("4_cfk5q")])
 
 [node name="Bed" type="Sprite2D" parent="." unique_id=2129814514]
 unique_name_in_owner = true
-material = ExtResource("5_t6nqj")
 position = Vector2(-42, -36)
 texture = SubResource("CanvasTexture_a3r06")
 centered = false
@@ -46,11 +43,9 @@ position = Vector2(0, -6)
 sprite_frames = ExtResource("3_4unfd")
 animation = &"shine"
 autoplay = "shine"
-frame_progress = 0.4264424
 
 [node name="Rubble" type="Sprite2D" parent="." unique_id=1502822406]
 unique_name_in_owner = true
-material = ExtResource("5_t6nqj")
 position = Vector2(-42, -36)
 texture = SubResource("CanvasTexture_j2nb1")
 centered = false
@@ -70,6 +65,3 @@ pulse_time = 3.1
 
 [node name="Shape" type="CollisionShape2D" parent="." unique_id=484311670]
 shape = SubResource("CircleShape2D_4unfd")
-
-[node name="Blocker" type="LightOccluder2D" parent="." unique_id=854543067]
-occluder = ExtResource("10_y8qg2")

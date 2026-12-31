@@ -3,8 +3,6 @@
 [ext_resource type="Script" uid="uid://de8lkgh4r3x32" path="res://scripts/train/train.gd" id="1_v58c7"]
 [ext_resource type="Resource" path="res://assets/audio/cues/train_warning.tres" id="3_nmy2o"]
 [ext_resource type="Script" uid="uid://bsfdllwv78ony" path="res://scripts/train/train_car.gd" id="4_dmmtq"]
-[ext_resource type="Material" path="res://assets/arena/lights/lit.tres" id="4_nm3wd"]
-[ext_resource type="OccluderPolygon2D" path="res://assets/train/blocker_car.tres" id="5_nmy2o"]
 [ext_resource type="PackedScene" uid="uid://db4nf5y1b5hu5" path="res://scenes/train/prize_car.tscn" id="6_er3av"]
 [ext_resource type="PackedScene" uid="uid://br21jpww1xvv6" path="res://scenes/train/tnt_car.tscn" id="7_nmy2o"]
 [ext_resource type="PackedScene" uid="uid://bnaqsdv6qc63j" path="res://scenes/train/cargo_car.tscn" id="8_dmmtq"]
@@ -29,17 +27,12 @@ sync_to_physics = false
 script = ExtResource("4_dmmtq")
 
 [node name="Sprite" type="AnimatedSprite2D" parent="Engine" unique_id=1437165160]
-material = ExtResource("4_nm3wd")
 sprite_frames = ExtResource("9_ty2mg")
 animation = &"run"
 autoplay = "run"
 
 [node name="Shape" type="CollisionShape2D" parent="Engine" unique_id=253742147]
 shape = SubResource("RectangleShape2D_8iy32")
-
-[node name="Blocker" type="LightOccluder2D" parent="Engine" unique_id=1258578040]
-scale = Vector2(1, 1.2)
-occluder = ExtResource("5_nmy2o")
 
 [node name="Prize" parent="." unique_id=896792948 instance=ExtResource("6_er3av")]
 position = Vector2(0, 50)

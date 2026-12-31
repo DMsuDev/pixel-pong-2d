@@ -6,7 +6,6 @@
 [ext_resource type="Resource" path="res://assets/audio/cues/obstacle_hit.tres" id="4_4qt7a"]
 [ext_resource type="Resource" path="res://assets/audio/cues/obstacle_break.tres" id="5_omwas"]
 [ext_resource type="SpriteFrames" uid="uid://bsxa05f0fhn4o" path="res://assets/obstacles/spikes.tres" id="6_botie"]
-[ext_resource type="Material" path="res://assets/arena/lights/lit.tres" id="6_fcgug"]
 [ext_resource type="Texture2D" path="res://assets/obstacles/obstacle_shadow.png" id="shadow"]
 [ext_resource type="SpriteFrames" path="res://assets/obstacles/spikes_rim.tres" id="rim"]
 [ext_resource type="Texture2D" uid="uid://cvxeo1pxqvgby" path="res://assets/arena/lights/light_bands.png" id="light"]
@@ -35,7 +34,6 @@ hframes = 3
 
 [node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=80627835]
 unique_name_in_owner = true
-material = ExtResource("6_fcgug")
 sprite_frames = ExtResource("6_botie")
 animation = &"idle"
 

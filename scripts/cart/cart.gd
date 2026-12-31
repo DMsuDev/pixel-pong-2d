@@ -213,15 +213,12 @@ func _on_animation_finished() -> void:
 
 func _update_collision() -> void:
 	%Shape.set_deferred(&"disabled", not is_working())
-	# A wreck is too low to throw a shadow.
-	%Blocker.visible = is_working()
 
 
 func _update_size() -> void:
 	if big_frames == null:
 		return
 	%Shape.set_deferred(&"shape", big_shape if is_big else shape)
-	%Blocker.scale = Vector2.ONE * (big_shape.size.y / shape.size.y if is_big else 1.0)
 	var wanted := big_frames if is_big else frames
 	if %Sprite.sprite_frames != wanted:
 		var animation: StringName = %Sprite.animation
