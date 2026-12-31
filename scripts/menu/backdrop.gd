@@ -1,7 +1,6 @@
 extends Node2D
 ## Scenery: the tavern with two carts that play alone and a train that gets in the way. It is not the real match.
 
-const BALL_DIRECTIONS := 32
 const COURT_TOP := 140.0
 const COURT_BOTTOM := 438.0
 const MIDDLE := Vector2(480, 290)
@@ -21,15 +20,11 @@ const MIDDLE := Vector2(480, 290)
 @export_custom(PROPERTY_HINT_NONE, "suffix:s") var train_wait := 13.0
 @export_custom(PROPERTY_HINT_NONE, "suffix:px") var train_length := 532.0
 
-@export_group("Shake")
-@export_custom(PROPERTY_HINT_NONE, "suffix:px/s") var shake_fade := 9.0
-
 var is_train_passing := false
 
 var _ball_velocity := Vector2.ZERO
 var _next_train := 0.0
 var _smoke := 0.0
-var _shake := 0.0
 
 
 func _ready() -> void:
@@ -42,12 +37,10 @@ func _process(delta: float) -> void:
 	_move_cart(%CartRed, -1.0, delta)
 	_move_cart(%CartBlue, 1.0, delta)
 	_move_train(delta)
-	_shake = move_toward(_shake, 0.0, shake_fade * delta)
-	%Camera.offset = (Vector2(randf_range(-1, 1), randf_range(-1, 1)) * _shake).round()
 
 
 func shake(pixels: float) -> void:
-	_shake = maxf(_shake, pixels * Settings.current.camera_shake)
+	%Camera.shake(pixels)
 
 
 ## The red cart throws the ball to a place of the screen. Returns when it arrives.
@@ -102,10 +95,8 @@ func _hit() -> void:
 		Audio.play(hit_cue)
 
 
-## The ball is drawn in 32 directions, so it is never rotated.
 func _turn_ball(direction: Vector2) -> void:
-	var index := posmod(roundi(direction.angle() / TAU * BALL_DIRECTIONS), BALL_DIRECTIONS)
-	%Ball.play("dir%02d" % index)
+	%Ball.play(Ball.animation_toward(direction))
 
 
 func _move_cart(cart: AnimatedSprite2D, side: float, delta: float) -> void:

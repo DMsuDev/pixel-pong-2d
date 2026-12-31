@@ -14,6 +14,7 @@
 [ext_resource type="SpriteFrames" uid="uid://n1gvorkfhns8" path="res://assets/carts/cart_blue.tres" id="11_vd8qv"]
 [ext_resource type="Material" path="res://assets/effects/glow.tres" id="12_uqdbr"]
 [ext_resource type="SpriteFrames" uid="uid://bo43bg80c4gaf" path="res://assets/ball/ball.tres" id="13_axnan"]
+[ext_resource type="Script" uid="uid://dxlm8kdeo1fov" path="res://scripts/arena/shake_camera.gd" id="cam"]
 
 [node name="Backdrop" type="Node2D" unique_id=255603808]
 script = ExtResource("1_384i2")
@@ -98,3 +99,4 @@ height = 30.0
 [node name="Camera" type="Camera2D" parent="." unique_id=1142334328]
 unique_name_in_owner = true
 position = Vector2(480, 270)
+script = ExtResource("cam")

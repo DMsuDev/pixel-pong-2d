@@ -1,0 +1,41 @@
+class_name SetupMenu
+extends HangingMenu
+## Choices before a match. The difficulty sign is only in the scene against the AI.
+
+signal started
+signal cancelled
+
+@export var versus_ai := false
+
+
+func _ready() -> void:
+	super()
+	_current = %Play
+	%Goals.index = maxi(%Goals.options.find(str(MatchSetup.goals)), 0)
+	if versus_ai:
+		%Difficulty.index = MatchSetup.difficulty
+	%Play.pressed.connect(_start)
+	%Back.pressed.connect(_cancel)
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if state == State.HANGING and event.is_action_pressed("ui_cancel"):
+		get_viewport().set_input_as_handled()
+		_cancel()
+
+
+func _start() -> void:
+	MatchSetup.versus_ai = versus_ai
+	MatchSetup.goals = int(%Goals.value())
+	if versus_ai:
+		MatchSetup.difficulty = %Difficulty.index
+	close_with_a_crash()
+	await hoisted
+	started.emit()
+
+
+func _cancel() -> void:
+	_current = %Play
+	close()
+	await hoisted
+	cancelled.emit()

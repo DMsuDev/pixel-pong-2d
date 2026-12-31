@@ -14,6 +14,7 @@ func run(root: Node) -> Array[String]:
 	_saved = FileAccess.get_file_as_bytes(SAVE_PATH)
 	Settings.reset()
 	await _test_main_menu()
+	await _test_setup()
 	await _test_settings()
 	await _test_keys()
 	await _test_confirm()
@@ -50,6 +51,46 @@ func _test_main_menu() -> void:
 	await _wait(1.2)
 	_expect(_focus_owner(), "Settings", "main menu: the focus comes back to the settings sign")
 	await _remove(menu)
+
+
+func _test_setup() -> void:
+	for path: String in ["two_players", "vs_ai"]:
+		var menu: SetupMenu = await _add("res://scenes/menu/setup_%s.tscn" % path)
+		menu.open(true)
+		menu.settle()
+		_expect(_focus_owner(), "Play", "%s: ready to play at once" % path)
+		await _press("ui_up")
+		_expect(_focus_owner(), "Goals", "%s: goals above" % path)
+		_expect(menu.get_node("%Goals").value(), "7", "%s: 7 goals at first" % path)
+		await _press("ui_right")
+		_expect(menu.get_node("%Goals").value(), "9", "%s: right changes the goals" % path)
+		await _press("ui_left")
+		await _press("ui_left")
+		_expect(menu.get_node("%Goals").value(), "5", "%s: left goes back" % path)
+		_expect(_focus_owner(), "Goals", "%s: the focus stays on the sign" % path)
+		if menu.versus_ai:
+			await _press("ui_up")
+			_expect(_focus_owner(), "Difficulty", "difficulty above")
+			_expect(menu.get_node("%Difficulty").value(), "Normal", "normal at first")
+			await _press("ui_accept")
+			_expect(menu.get_node("%Difficulty").value(), "Hard", "accept also changes it")
+		var ends: Array[String] = []
+		menu.started.connect(func() -> void: ends.append("started"))
+		menu.cancelled.connect(func() -> void: ends.append("cancelled"))
+		await _press("ui_cancel")
+		await _wait(1.5)
+		_expect(ends, ["cancelled"] as Array[String], "%s: cancel goes back" % path)
+		menu.open(true)
+		menu.settle()
+		await _press("ui_accept")
+		await _wait(2.0)
+		_expect(ends, ["cancelled", "started"] as Array[String], "%s: play starts" % path)
+		_expect([MatchSetup.versus_ai, MatchSetup.goals], [menu.versus_ai, 5], "%s: the match knows the choices" % path)
+		await _remove(menu)
+		MatchSetup.goals = 7
+	_expect(MatchSetup.difficulty, 2, "the match knows the difficulty")
+	MatchSetup.difficulty = 1
+	MatchSetup.versus_ai = false
 
 
 func _test_settings() -> void:

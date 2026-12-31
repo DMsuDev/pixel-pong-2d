@@ -4,11 +4,15 @@
 [ext_resource type="Script" uid="uid://cwaa0s5k6coec" path="res://scripts/menu/one_shot_effect.gd" id="2_tcwfu"]
 [ext_resource type="SpriteFrames" path="res://assets/effects/fx_impact.tres" id="impact"]
 [ext_resource type="SpriteFrames" path="res://assets/effects/fx_smoke.tres" id="smoke"]
+[ext_resource type="SpriteFrames" path="res://assets/effects/fx_parry.tres" id="parry"]
+[ext_resource type="SpriteFrames" path="res://assets/effects/fx_explosion.tres" id="explosion"]
 
 [node name="OneShotEffect" type="AnimatedSprite2D" unique_id=1263503191]
 material = ExtResource("1_g2by0")
 script = ExtResource("2_tcwfu")
 effects = Dictionary[StringName, SpriteFrames]({
+&"explosion": ExtResource("explosion"),
 &"impact": ExtResource("impact"),
+&"parry": ExtResource("parry"),
 &"smoke": ExtResource("smoke")
 })

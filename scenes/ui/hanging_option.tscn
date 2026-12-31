@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://geqhkylu83cj"]
+
+[ext_resource type="Script" uid="uid://dh7ouarx1ukfy" path="res://scripts/ui/hanging_option.gd" id="1_rd8du"]
+[ext_resource type="Theme" uid="uid://g47ogfvo3row" path="res://assets/ui/tavern_theme.tres" id="2_4ax4i"]
+
+[node name="HangingOption" type="Node2D" unique_id=82462200]
+script = ExtResource("1_rd8du")
+options = PackedStringArray()
+
+[node name="Button" type="Button" parent="." unique_id=678372894]
+unique_name_in_owner = true
+offset_left = -140.0
+offset_right = 140.0
+offset_bottom = 38.0
+mouse_default_cursor_shape = 2
+theme = ExtResource("2_4ax4i")

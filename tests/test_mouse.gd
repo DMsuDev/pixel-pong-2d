@@ -10,6 +10,7 @@ var _root: Window
 func run(root: Node) -> Array[String]:
 	_root = root as Window
 	await _test_main_menu()
+	await _test_setup()
 	await _test_settings()
 	await _test_confirm()
 	_test_small_window()
@@ -43,6 +44,21 @@ func _test_main_menu() -> void:
 	_click(menu.signs[3].at + Vector2(100, 20))
 	_expect(pressed, ["Settings"] as Array[String], "menu: a click presses the sign below it")
 	await _remove(scene)
+
+
+func _test_setup() -> void:
+	var menu: SetupMenu = await _add("res://scenes/menu/setup_vs_ai.tscn")
+	menu.set_process(false)
+	menu.open(true)
+	menu.settle()
+	_compare_areas(menu.buttons.map(func(sign: HangingButton) -> Control: return sign.get_node("%Button")), "setup")
+	var goals: HangingOption = menu.get_node("%Goals")
+	_click(goals.at + Vector2(100, 20))
+	_expect(goals.value(), "9", "setup: a click on the right half goes on")
+	_click(goals.at + Vector2(-100, 20))
+	_click(goals.at + Vector2(-100, 20))
+	_expect(goals.value(), "5", "setup: a click on the left half goes back")
+	await _remove(menu)
 
 
 func _test_settings() -> void:

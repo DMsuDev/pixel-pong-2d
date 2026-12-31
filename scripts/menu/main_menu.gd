@@ -19,8 +19,11 @@ func _ready() -> void:
 		Audio.play_music(music)
 	%TitleBall.hide()
 	%Menu.landed.connect(_on_landed)
-	%TwoPlayers.pressed.connect(_play)
-	%VsAi.pressed.connect(_play)
+	%TwoPlayers.pressed.connect(_open_setup.bind(%SetupTwoPlayers))
+	%VsAi.pressed.connect(_open_setup.bind(%SetupVsAi))
+	for setup: SetupMenu in [%SetupTwoPlayers, %SetupVsAi]:
+		setup.started.connect(get_tree().change_scene_to_file.bind(match_scene))
+		setup.cancelled.connect(%Menu.open.bind(false))
 	%Settings.pressed.connect(_open_settings)
 	%Quit.pressed.connect(_quit)
 	create_tween().tween_property(%Darkness, "color:a", 0.0, 0.6)
@@ -37,7 +40,8 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	if %Backdrop.is_train_passing:
-		%Menu.tremble(delta)
+		for menu: HangingRig in [%Menu, %SetupTwoPlayers, %SetupVsAi]:
+			menu.tremble(delta)
 
 
 func _on_landed(hanging: HangingSign, force: float) -> void:
@@ -45,11 +49,10 @@ func _on_landed(hanging: HangingSign, force: float) -> void:
 		%Backdrop.shake(shake * force)
 
 
-# Choosing the map and the difficulty comes with the first playable match.
-func _play() -> void:
-	%Menu.close_with_a_crash()
+func _open_setup(setup: SetupMenu) -> void:
+	%Menu.close()
 	await %Menu.hoisted
-	get_tree().change_scene_to_file(match_scene)
+	setup.open(true)
 
 
 func _open_settings() -> void:

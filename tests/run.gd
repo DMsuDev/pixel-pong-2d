@@ -3,7 +3,8 @@
 ## Names: tiles (terrains, liquid animation and painted cells), settings (saved values),
 ## input (actions and key changes), audio (sounds and music),
 ## signs (hanging signs), menus (menu, settings and pause),
-## mouse (areas that the mouse can press).
+## mouse (areas that the mouse can press), match (ball, carts, parry and goals),
+## ai (whole matches between two AIs).
 ## No name runs them all.
 extends SceneTree
 
@@ -15,6 +16,8 @@ const SUITES: Dictionary[String, String] = {
 	"signs": "res://tests/test_signs.gd",
 	"menus": "res://tests/test_menus.gd",
 	"mouse": "res://tests/test_mouse.gd",
+	"match": "res://tests/test_match.gd",
+	"ai": "res://tests/test_ai.gd",
 }
 
 
