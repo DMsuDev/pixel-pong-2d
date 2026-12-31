@@ -47,15 +47,20 @@ Los sprites se dibujan solo con estos colores, de la sombra a la luz. La ilumina
 - Nada de ruido ni manchas al azar: cada píxel suelto tiene que ser algo reconocible, como un clavo, una veta o musgo.
 - Barriles, cajas y antorchas comparten luz, sombra y contorno con la sala. No pueden parecer pegados encima.
 - Un detalle que no se distingue a tamaño real se quita.
-- El humo es claro y se deshace en trozos. No puede tapar la pelota ni el tren.
+- El humo es una columna de bolas con volumen, en bandas planas y opacas. Se queda atrás, crece y se deshace en trozos. No puede tapar la pelota ni el tren.
 
 ## Luz
 
 - Los sprites con volumen llevan un mapa de normales, para que la pelota, las antorchas y las explosiones los iluminen.
 - El fuego, el humo y los destellos no lo llevan, porque la luz no los sombrea.
+- Ninguna luz pasa de energía 1.0 y ningún color pasa de 1.0. Las zonas quemadas borran el dibujo.
+- Los efectos grandes, como los rayos de las ventanas, se mezclan con el fondo. No se suman a él.
+- El `WorldEnvironment` no usa ACES ni ningún otro filtro de color, para que la paleta se vea como está dibujada.
+- De noche, cada antorcha alumbra lejos y con poca energía (0.75). Si falta luz, se aumenta su alcance y no su energía.
+- Si algún día hay resplandor (glow), su intensidad queda por debajo de 0.3 y su umbral en 1.1 o más.
 - La luz cae en bandas de color planas, sin degradados suaves.
 - Los objetos altos proyectan sombra desde cada antorcha y desde la pelota.
-- Cada vagoneta lleva su propia luz, para que se distinga también de noche.
+- Cada vagoneta lleva una luz suave, de energía 0.4, para que se distinga también de noche.
 
 ## Día y noche
 
@@ -76,7 +81,7 @@ Los mapas se pintan en el editor con tiles. Ningún mapa es una imagen fija.
 - Los barriles, las antorchas, los estandartes y demás objetos son sprites sueltos, con fondo transparente.
 - Cada objeto tiene una hoja: una fila por animación y todos los fotogramas del mismo tamaño.
 - El agua y la lava tienen 6 fotogramas. El bloque de 47 casos se repite de lado, una vez por fotograma.
-- La pelota no tiene hoja: un shader dibuja su fuego en píxeles enteros y con los colores de Fuego. La cola sigue el camino real de la pelota, se dobla en los rebotes y crece con la velocidad.
+- La pelota no tiene hoja: un shader dibuja su fuego en píxeles enteros y con los colores de Fuego. La cola sigue el camino real de la pelota, se dobla en los rebotes y crece con la velocidad. Antes del saque la pelota es una brasa sin cola, más caliente por el lado hacia el que va a salir. Al salir suelta chispas hacia atrás y la cola crece.
 - Las chispas de las ruedas son píxeles sueltos de 2x2 en `#fcd868`, cortas y lejos de la pelota.
 - Cada hoja lleva al lado su mapa de normales, con la misma distribución. El fuego, el humo y los destellos no lo necesitan.
 
@@ -91,5 +96,5 @@ La pantalla mide 960x540 y nada se escala ni se rota fuera de la rejilla de píx
 - Pelota: cabeza de unos 24 px, con un núcleo claro de 12 px. La cola llega a unos 90 px a velocidad máxima. Bala de cañón: 16x16.
 - Power-ups: 24x28, con su sombra. Barriles y cajas: unos 20x22.
 - Explosión y parry: 80x80. Impacto: 56x56. Fogonazo y recogida: 48x48. Diana: 40x36.
-- Humo: 32x40. Llama de antorcha: 16x24.
+- Humo del tren: lo dibuja un shader, con bolas de 14 a 35 px de ancho. Llama de antorcha: 16x24.
 - Torre: 60x60. Cañón: 64x64, con 64 direcciones ya dibujadas. Cristal: 34x34.

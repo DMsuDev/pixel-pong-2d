@@ -126,6 +126,7 @@ También se puede jugar con mando*.
 - Los menús son carteles de madera colgados de cadenas. Caen al abrirse, se mecen, y un torno los sube al cerrarse.
 - Al empezar, el título cae sin la O. La vagoneta roja lanza la pelota y completa el nombre.
 - Detrás del menú principal las vagonetas juegan solas, y el tren hace temblar los carteles al pasar.
+- Al elegir el mapa, el fondo del menú cambia a ese mapa. Con la opción al azar, los mapas se van turnando.
 - Al elegir una opción, los carteles de debajo se sueltan y caen.
 - La pausa detiene todo y su cartel responde al momento, sin esperar a la animación.
 - Los ajustes se guardan solos: modo y tamaño de ventana, V-Sync, límite de FPS, volúmenes, vibración de cámara y controles.
