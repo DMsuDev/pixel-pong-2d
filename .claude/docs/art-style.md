@@ -101,7 +101,7 @@ Los mapas se pintan en el editor con tiles. Ningún mapa es una imagen fija.
 - Muro, bordillo, suelo roto y líquido tienen los 47 casos de bordes y esquinas, también las piezas de un solo tile.
 - Los suelos traen un bloque de 6x4 variantes que se repite sin costuras, y otro de 12x8 para piedras grandes e irregulares.
 - Los cuatro temas usan la misma posición para cada tile, así que un mapa cambia de tema al cambiar la textura.
-- La vía tiene tramos rectos, gastados, curvas, cruce y topes. La cadena y los engranajes del raíl espejo van en piezas aparte.
+- La vía tiene tramos rectos, gastados, curvas, cruce y topes. Los gastados son tres en cada vía: tablón partido, torcido y con un extremo perdido. El tablón roto conserva su grosor, para que no parezca un palo. La cadena y los engranajes del raíl espejo van en piezas aparte.
 - Los barriles, las antorchas, los estandartes y demás objetos son sprites sueltos, con fondo transparente.
 - Cada objeto tiene una hoja: una fila por animación y todos los fotogramas del mismo tamaño.
 - En la caverna, los tiles de muro, bordillo y líquido solo marcan dónde hay algo. Su mapa de normales guarda la distancia al borde, y un shader dibuja encima una orilla irregular que cruza los tiles. El material va en cada capa: `cave_wall`, `cave_face`, `cave_ledge`, `lava` y `pool`.
