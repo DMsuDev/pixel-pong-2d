@@ -125,14 +125,14 @@ func _load_map() -> void:
 		map = map_scenes[index].instantiate()
 		%Map.add_child(map)
 	for team: Team in [%RedTeam, %BlueTeam]:
-		team.always_mirror = map.mirror_rails
-	_has_mirror_rails = map.mirror_rails
+		team.always_mirror = map.rails == Arena.Rails.TWO
+	_has_mirror_rails = map.rails == Arena.Rails.TWO
 	map.start_clock(first_hour)
 
 
 func _show_mirror_rails() -> void:
-	%Map.get_child(0).mirror_rails = _has_mirror_rails \
-			or %RedTeam.has_power(&"mirror") or %BlueTeam.has_power(&"mirror")
+	var is_shown: bool = _has_mirror_rails or %RedTeam.has_power(&"mirror") or %BlueTeam.has_power(&"mirror")
+	%Map.get_child(0).rails = Arena.Rails.TWO if is_shown else Arena.Rails.ONE
 
 
 func _prepare_serve(side: float, wait: float) -> void:

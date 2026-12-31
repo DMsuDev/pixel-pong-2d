@@ -30,7 +30,7 @@ func _test_map(map_name: String) -> void:
 	_expect(_map().name, StringName(map_name), "%s: it is the chosen map" % map_name)
 	_expect(_game.get_node("%Map").get_child_count(), 1, "%s: it is the only one" % map_name)
 	var has_mirror := map_name == "Dungeon"
-	_expect(_map().mirror_rails, has_mirror, "%s: mirror rails" % map_name)
+	_expect(_map().rails == Arena.Rails.TWO, has_mirror, "%s: mirror rails" % map_name)
 	for team: Team in [_game.get_node("%RedTeam"), _game.get_node("%BlueTeam")]:
 		_expect(team.mirror_cart.is_working(), has_mirror, "%s: mirror cart" % map_name)
 	_expect(_map().find_children("*", "Tower").size(), 2 if map_name == "Castle" else 0, "%s: towers" % map_name)

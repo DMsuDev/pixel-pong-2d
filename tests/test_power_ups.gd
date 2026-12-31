@@ -127,11 +127,11 @@ func _test_multiball() -> void:
 
 func _test_mirror() -> void:
 	var map: Arena = _game.get_node("%Map").get_child(0)
-	_expect([_red.mirror_cart.is_working(), map.mirror_rails], [false, false], "mirror: the tavern has none")
+	_expect([_red.mirror_cart.is_working(), map.rails == Arena.Rails.TWO], [false, false], "mirror: the tavern has none")
 	_red.cart.position.y = 200.0
 	_red.start_power(&"mirror")
 	await _ticks(2)
-	_expect([_red.mirror_cart.is_working(), map.mirror_rails], [true, true], "mirror: the cart and its rails come")
+	_expect([_red.mirror_cart.is_working(), map.rails == Arena.Rails.TWO], [true, true], "mirror: the cart and its rails come")
 	_expect(_red.mirror_cart.position.y, 379.0, "mirror: opposite to the other one")
 	Input.action_press("p1_down")
 	await _ticks(20)
@@ -142,7 +142,7 @@ func _test_mirror() -> void:
 	await _ticks(20)
 	_expect(_ball.velocity.x > 0.0, true, "mirror: it hits the ball")
 	await _ticks(POWER_TICKS)
-	_expect([_red.mirror_cart.is_working(), map.mirror_rails], [false, false], "mirror: both leave")
+	_expect([_red.mirror_cart.is_working(), map.rails == Arena.Rails.TWO], [false, false], "mirror: both leave")
 
 
 func _test_mirror_break() -> void:

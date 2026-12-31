@@ -67,6 +67,6 @@ func _check_map(root: Node, path: String) -> void:
 		for cell in layer.get_used_cells():
 			_expect(layer.get_cell_tile_data(cell) != null, "%s: %s has no tile at %s" % [path, layer.name, cell])
 	for enabled: bool in [true, false]:
-		map.set("mirror_rails", enabled)
+		map.set("rails", int(enabled))
 		_expect(map.get_node("%MirrorRails").visible == enabled, "%s: the mirror rails switch fails" % path)
 	map.free()
