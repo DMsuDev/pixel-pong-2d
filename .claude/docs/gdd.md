@@ -110,7 +110,7 @@ Salen del vagón de premio. Los recoge la vagoneta al tocarlos, y se deslizan ha
 | Vagoneta grande | Cubre más portería |
 | Escudo | Levanta una fila de escudos detrás de la vagoneta. Para 1 gol o 1 ataque*, y después se rompe |
 | Congelar | El rival se mueve a la mitad de velocidad* |
-| Raíles espejo | Añade una segunda vagoneta que se mueve al revés |
+| Raíles espejo | Añade una segunda vagoneta que se mueve al revés. No sale en los mapas que ya tienen dos vías |
 
 Con varias pelotas en juego, cada una que entra suma un gol. El punto termina cuando sale la última*.
 
@@ -163,7 +163,7 @@ La primera vez que alguien juega, sus teclas aparecen alrededor de su vagoneta: 
 - Al elegir el mapa, el fondo del menú cambia a ese mapa. Con la opción al azar, los mapas se van turnando.
 - Al elegir una opción, la bola de fuego golpea su cartel y los de debajo se sueltan y caen. Los del menú siguiente bajan sin esperar.
 - Entre el menú y la partida se cierra un portón de dos hojas, una roja y otra azul, y detrás carga la pantalla siguiente. Al jugar muestra el mapa y los goles. En la revancha va más rápido, y al volver al menú va más despacio y sin cartel.
-- El portón es el de la taberna, salvo en el castillo y la caverna, que tienen un muro de piedra. Al salir de una partida se cierra el de su mapa. Con el mapa al azar se entra por el de la taberna.
+- El portón de madera es el de la taberna. El calabozo, el castillo y la caverna tienen un muro de piedra. Al salir de una partida se cierra el de su mapa. Con el mapa al azar se entra por el de la taberna.
 - El portón cerrado es también la pantalla de carga y la imagen de arranque. La bola de su cerradura crece mientras carga y se prende al terminar.
 - Mientras el portón está cerrado no responde ninguna tecla. Al empezar a abrirse, sí.
 - La pausa detiene todo y su cartel responde al momento, sin esperar a la animación.
