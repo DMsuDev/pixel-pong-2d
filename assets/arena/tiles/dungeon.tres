@@ -14,60 +14,66 @@ tile_data = PackedInt32Array(0, 0, -65520, 1, 65536, -65520, 2, 131072, -65520, 
 tile_data = PackedInt32Array(0, 393216, -65520, 1, 458752, -65520, 2, 524288, -65520, 3, 589824, -65520, 4, 655360, -65520, 5, 720896, -65520, 65536, 393216, -65519, 65537, 458752, -65519, 65538, 524288, -65519, 65539, 589824, -65519, 65540, 655360, -65519, 65541, 720896, -65519, 131072, 393216, -65518, 131073, 458752, -65518, 131074, 524288, -65518, 131075, 589824, -65518, 131076, 655360, -65518, 131077, 720896, -65518, 196608, 393216, -65517, 196609, 458752, -65517, 196610, 524288, -65517, 196611, 589824, -65517, 196612, 655360, -65517, 196613, 720896, -65517)
 
 [sub_resource type="TileMapPattern" id="TileMapPattern_y2e0c"]
-tile_data = PackedInt32Array(0, 131074, -65535, 65536, 131074, -65534)
-
-[sub_resource type="TileMapPattern" id="TileMapPattern_ai27m"]
-tile_data = PackedInt32Array(0, 196610, -65535, 1, 262146, -65535, 65536, 196610, -65534, 65537, 262146, -65534)
-
-[sub_resource type="TileMapPattern" id="TileMapPattern_4g7kv"]
-tile_data = PackedInt32Array(0, 2, -65533, 1, 65538, -65533, 2, 131074, -65533, 65536, 2, -65532, 65537, 65538, -65532, 65538, 131074, -65532, 131072, 2, -65531, 131073, 65538, -65531, 131074, 131074, -65531)
-
-[sub_resource type="TileMapPattern" id="TileMapPattern_6nrhv"]
-tile_data = PackedInt32Array(0, 196610, -65533, 1, 262146, -65533, 2, 327682, -65533, 65536, 196610, -65532, 65537, 262146, -65532, 65538, 327682, -65532, 131072, 196610, -65531, 131073, 262146, -65531, 131074, 327682, -65531)
-
-[sub_resource type="TileMapPattern" id="TileMapPattern_velhv"]
-tile_data = PackedInt32Array(0, 393218, -65533, 1, 458754, -65533, 2, 524290, -65533, 65536, 393218, -65532, 65537, 458754, -65532, 65538, 524290, -65532, 131072, 393218, -65531, 131073, 458754, -65531, 131074, 524290, -65531)
-
-[sub_resource type="TileMapPattern" id="TileMapPattern_w13fi"]
-tile_data = PackedInt32Array(0, 589826, -65533, 1, 655362, -65533, 2, 720898, -65533, 65536, 589826, -65532, 65537, 655362, -65532, 65538, 720898, -65532, 131072, 589826, -65531, 131073, 655362, -65531, 131074, 720898, -65531)
-
-[sub_resource type="TileMapPattern" id="TileMapPattern_j4fvd"]
-tile_data = PackedInt32Array(0, 524290, -65536, 1, 589826, -65536, 2, 655362, -65536, 3, 720898, -65536)
-
-[sub_resource type="TileMapPattern" id="TileMapPattern_4n0gl"]
-tile_data = PackedInt32Array(0, 524290, -65535, 1, 589826, -65535, 2, 655362, -65535, 3, 720898, -65535)
-
-[sub_resource type="TileMapPattern" id="TileMapPattern_pt030"]
-tile_data = PackedInt32Array(0, 0, -65516, 1, 65536, -65516, 2, 131072, -65516, 65536, 0, -65515, 65537, 65536, -65515, 65538, 131072, -65515)
-
-[sub_resource type="TileMapPattern" id="TileMapPattern_uli0w"]
-tile_data = PackedInt32Array(0, 589824, -65516, 1, 655360, -65516, 65536, 589824, -65515, 65537, 655360, -65515)
-
-[sub_resource type="TileMapPattern" id="TileMapPattern_fxq5t"]
-tile_data = PackedInt32Array(0, 2, -65536, 1, 65538, -65536)
-
-[sub_resource type="TileMapPattern" id="TileMapPattern_f8ns7"]
-tile_data = PackedInt32Array(0, 131074, -65536, 1, 196610, -65536)
-
-[sub_resource type="TileMapPattern" id="TileMapPattern_5wmxe"]
-tile_data = PackedInt32Array(0, 262146, -65536, 1, 327682, -65536)
-
-[sub_resource type="TileMapPattern" id="TileMapPattern_oj3re"]
-tile_data = PackedInt32Array(0, 393218, -65536, 1, 458754, -65536)
-
-[sub_resource type="TileMapPattern" id="TileMapPattern_n4cc5"]
 tile_data = PackedInt32Array(0, 2, -65535, 65536, 2, -65534)
 
-[sub_resource type="TileMapPattern" id="TileMapPattern_btitc"]
+[sub_resource type="TileMapPattern" id="TileMapPattern_ai27m"]
 tile_data = PackedInt32Array(0, 65538, -65535, 65536, 65538, -65534)
 
-[sub_resource type="CanvasTexture" id="CanvasTexture_33fca"]
+[sub_resource type="TileMapPattern" id="TileMapPattern_4g7kv"]
+tile_data = PackedInt32Array(0, 131074, -65535, 65536, 131074, -65534)
+
+[sub_resource type="TileMapPattern" id="TileMapPattern_6nrhv"]
+tile_data = PackedInt32Array(0, 196610, -65535, 1, 262146, -65535, 65536, 196610, -65534, 65537, 262146, -65534)
+
+[sub_resource type="TileMapPattern" id="TileMapPattern_velhv"]
+tile_data = PackedInt32Array(0, 2, -65533, 1, 65538, -65533, 2, 131074, -65533, 65536, 2, -65532, 65537, 65538, -65532, 65538, 131074, -65532, 131072, 2, -65531, 131073, 65538, -65531, 131074, 131074, -65531)
+
+[sub_resource type="TileMapPattern" id="TileMapPattern_w13fi"]
+tile_data = PackedInt32Array(0, 196610, -65533, 1, 262146, -65533, 2, 327682, -65533, 65536, 196610, -65532, 65537, 262146, -65532, 65538, 327682, -65532, 131072, 196610, -65531, 131073, 262146, -65531, 131074, 327682, -65531)
+
+[sub_resource type="TileMapPattern" id="TileMapPattern_j4fvd"]
+tile_data = PackedInt32Array(0, 393218, -65533, 1, 458754, -65533, 2, 524290, -65533, 65536, 393218, -65532, 65537, 458754, -65532, 65538, 524290, -65532, 131072, 393218, -65531, 131073, 458754, -65531, 131074, 524290, -65531)
+
+[sub_resource type="TileMapPattern" id="TileMapPattern_4n0gl"]
+tile_data = PackedInt32Array(0, 589826, -65533, 1, 655362, -65533, 2, 720898, -65533, 65536, 589826, -65532, 65537, 655362, -65532, 65538, 720898, -65532, 131072, 589826, -65531, 131073, 655362, -65531, 131074, 720898, -65531)
+
+[sub_resource type="TileMapPattern" id="TileMapPattern_pt030"]
+tile_data = PackedInt32Array(0, 524290, -65536, 1, 589826, -65536, 2, 655362, -65536, 3, 720898, -65536)
+
+[sub_resource type="TileMapPattern" id="TileMapPattern_uli0w"]
+tile_data = PackedInt32Array(0, 524290, -65535, 1, 589826, -65535, 2, 655362, -65535, 3, 720898, -65535)
+
+[sub_resource type="TileMapPattern" id="TileMapPattern_fxq5t"]
+tile_data = PackedInt32Array(0, 0, -65513, 1, 65536, -65513, 2, 131072, -65513, 3, 196608, -65513, 4, 262144, -65513, 5, 327680, -65513, 6, 393216, -65513, 7, 458752, -65513, 8, 524288, -65513, 9, 589824, -65513, 10, 655360, -65513, 11, 720896, -65513, 65536, 0, -65512, 65537, 65536, -65512, 65538, 131072, -65512, 65539, 196608, -65512, 65540, 262144, -65512, 65541, 327680, -65512, 65542, 393216, -65512, 65543, 458752, -65512, 65544, 524288, -65512, 65545, 589824, -65512, 65546, 655360, -65512, 65547, 720896, -65512, 131072, 0, -65511, 131073, 65536, -65511, 131074, 131072, -65511, 131075, 196608, -65511, 131076, 262144, -65511, 131077, 327680, -65511, 131078, 393216, -65511, 131079, 458752, -65511, 131080, 524288, -65511, 131081, 589824, -65511, 131082, 655360, -65511, 131083, 720896, -65511, 196608, 0, -65510, 196609, 65536, -65510, 196610, 131072, -65510, 196611, 196608, -65510, 196612, 262144, -65510, 196613, 327680, -65510, 196614, 393216, -65510, 196615, 458752, -65510, 196616, 524288, -65510, 196617, 589824, -65510, 196618, 655360, -65510, 196619, 720896, -65510, 262144, 0, -65509, 262145, 65536, -65509, 262146, 131072, -65509, 262147, 196608, -65509, 262148, 262144, -65509, 262149, 327680, -65509, 262150, 393216, -65509, 262151, 458752, -65509, 262152, 524288, -65509, 262153, 589824, -65509, 262154, 655360, -65509, 262155, 720896, -65509, 327680, 0, -65508, 327681, 65536, -65508, 327682, 131072, -65508, 327683, 196608, -65508, 327684, 262144, -65508, 327685, 327680, -65508, 327686, 393216, -65508, 327687, 458752, -65508, 327688, 524288, -65508, 327689, 589824, -65508, 327690, 655360, -65508, 327691, 720896, -65508, 393216, 0, -65507, 393217, 65536, -65507, 393218, 131072, -65507, 393219, 196608, -65507, 393220, 262144, -65507, 393221, 327680, -65507, 393222, 393216, -65507, 393223, 458752, -65507, 393224, 524288, -65507, 393225, 589824, -65507, 393226, 655360, -65507, 393227, 720896, -65507, 458752, 0, -65506, 458753, 65536, -65506, 458754, 131072, -65506, 458755, 196608, -65506, 458756, 262144, -65506, 458757, 327680, -65506, 458758, 393216, -65506, 458759, 458752, -65506, 458760, 524288, -65506, 458761, 589824, -65506, 458762, 655360, -65506, 458763, 720896, -65506)
+
+[sub_resource type="TileMapPattern" id="TileMapPattern_f8ns7"]
+tile_data = PackedInt32Array(0, 0, -65505, 1, 65536, -65505, 2, 131072, -65505, 3, 196608, -65505, 4, 262144, -65505, 5, 327680, -65505, 6, 393216, -65505, 7, 458752, -65505, 8, 524288, -65505, 9, 589824, -65505, 10, 655360, -65505, 11, 720896, -65505, 65536, 0, -65504, 65537, 65536, -65504, 65538, 131072, -65504, 65539, 196608, -65504, 65540, 262144, -65504, 65541, 327680, -65504, 65542, 393216, -65504, 65543, 458752, -65504, 65544, 524288, -65504, 65545, 589824, -65504, 65546, 655360, -65504, 65547, 720896, -65504, 131072, 0, -65503, 131073, 65536, -65503, 131074, 131072, -65503, 131075, 196608, -65503, 131076, 262144, -65503, 131077, 327680, -65503, 131078, 393216, -65503, 131079, 458752, -65503, 131080, 524288, -65503, 131081, 589824, -65503, 131082, 655360, -65503, 131083, 720896, -65503, 196608, 0, -65502, 196609, 65536, -65502, 196610, 131072, -65502, 196611, 196608, -65502, 196612, 262144, -65502, 196613, 327680, -65502, 196614, 393216, -65502, 196615, 458752, -65502, 196616, 524288, -65502, 196617, 589824, -65502, 196618, 655360, -65502, 196619, 720896, -65502, 262144, 0, -65501, 262145, 65536, -65501, 262146, 131072, -65501, 262147, 196608, -65501, 262148, 262144, -65501, 262149, 327680, -65501, 262150, 393216, -65501, 262151, 458752, -65501, 262152, 524288, -65501, 262153, 589824, -65501, 262154, 655360, -65501, 262155, 720896, -65501, 327680, 0, -65500, 327681, 65536, -65500, 327682, 131072, -65500, 327683, 196608, -65500, 327684, 262144, -65500, 327685, 327680, -65500, 327686, 393216, -65500, 327687, 458752, -65500, 327688, 524288, -65500, 327689, 589824, -65500, 327690, 655360, -65500, 327691, 720896, -65500, 393216, 0, -65499, 393217, 65536, -65499, 393218, 131072, -65499, 393219, 196608, -65499, 393220, 262144, -65499, 393221, 327680, -65499, 393222, 393216, -65499, 393223, 458752, -65499, 393224, 524288, -65499, 393225, 589824, -65499, 393226, 655360, -65499, 393227, 720896, -65499, 458752, 0, -65498, 458753, 65536, -65498, 458754, 131072, -65498, 458755, 196608, -65498, 458756, 262144, -65498, 458757, 327680, -65498, 458758, 393216, -65498, 458759, 458752, -65498, 458760, 524288, -65498, 458761, 589824, -65498, 458762, 655360, -65498, 458763, 720896, -65498)
+
+[sub_resource type="TileMapPattern" id="TileMapPattern_5wmxe"]
+tile_data = PackedInt32Array(0, 0, -65516, 1, 65536, -65516, 2, 131072, -65516, 65536, 0, -65515, 65537, 65536, -65515, 65538, 131072, -65515)
+
+[sub_resource type="TileMapPattern" id="TileMapPattern_oj3re"]
+tile_data = PackedInt32Array(0, 589824, -65516, 1, 655360, -65516, 65536, 589824, -65515, 65537, 655360, -65515)
+
+[sub_resource type="TileMapPattern" id="TileMapPattern_n4cc5"]
+tile_data = PackedInt32Array(0, 2, -65536, 1, 65538, -65536)
+
+[sub_resource type="TileMapPattern" id="TileMapPattern_btitc"]
+tile_data = PackedInt32Array(0, 131074, -65536, 1, 196610, -65536)
+
+[sub_resource type="TileMapPattern" id="TileMapPattern_33fca"]
+tile_data = PackedInt32Array(0, 262146, -65536, 1, 327682, -65536)
+
+[sub_resource type="TileMapPattern" id="TileMapPattern_xi7oq"]
+tile_data = PackedInt32Array(0, 393218, -65536, 1, 458754, -65536)
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_ngp70"]
 diffuse_texture = ExtResource("1_75d53")
 normal_texture = ExtResource("2_1bdl4")
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_xi7oq"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_yqp0i"]
 resource_name = "dungeon"
-texture = SubResource("CanvasTexture_33fca")
+texture = SubResource("CanvasTexture_ngp70")
 texture_region_size = Vector2i(20, 20)
 0:0/0 = 0
 0:0/0/terrain_set = 0
@@ -1138,14 +1144,206 @@ texture_region_size = Vector2i(20, 20)
 9:22/0 = 0
 10:22/0 = 0
 11:22/0 = 0
+0:23/0 = 0
+1:23/0 = 0
+2:23/0 = 0
+3:23/0 = 0
+4:23/0 = 0
+5:23/0 = 0
+6:23/0 = 0
+7:23/0 = 0
+8:23/0 = 0
+9:23/0 = 0
+10:23/0 = 0
+11:23/0 = 0
+0:24/0 = 0
+1:24/0 = 0
+2:24/0 = 0
+3:24/0 = 0
+4:24/0 = 0
+5:24/0 = 0
+6:24/0 = 0
+7:24/0 = 0
+8:24/0 = 0
+9:24/0 = 0
+10:24/0 = 0
+11:24/0 = 0
+0:25/0 = 0
+1:25/0 = 0
+2:25/0 = 0
+3:25/0 = 0
+4:25/0 = 0
+5:25/0 = 0
+6:25/0 = 0
+7:25/0 = 0
+8:25/0 = 0
+9:25/0 = 0
+10:25/0 = 0
+11:25/0 = 0
+0:26/0 = 0
+1:26/0 = 0
+2:26/0 = 0
+3:26/0 = 0
+4:26/0 = 0
+5:26/0 = 0
+6:26/0 = 0
+7:26/0 = 0
+8:26/0 = 0
+9:26/0 = 0
+10:26/0 = 0
+11:26/0 = 0
+0:27/0 = 0
+1:27/0 = 0
+2:27/0 = 0
+3:27/0 = 0
+4:27/0 = 0
+5:27/0 = 0
+6:27/0 = 0
+7:27/0 = 0
+8:27/0 = 0
+9:27/0 = 0
+10:27/0 = 0
+11:27/0 = 0
+0:28/0 = 0
+1:28/0 = 0
+2:28/0 = 0
+3:28/0 = 0
+4:28/0 = 0
+5:28/0 = 0
+6:28/0 = 0
+7:28/0 = 0
+8:28/0 = 0
+9:28/0 = 0
+10:28/0 = 0
+11:28/0 = 0
+0:29/0 = 0
+1:29/0 = 0
+2:29/0 = 0
+3:29/0 = 0
+4:29/0 = 0
+5:29/0 = 0
+6:29/0 = 0
+7:29/0 = 0
+8:29/0 = 0
+9:29/0 = 0
+10:29/0 = 0
+11:29/0 = 0
+0:30/0 = 0
+1:30/0 = 0
+2:30/0 = 0
+3:30/0 = 0
+4:30/0 = 0
+5:30/0 = 0
+6:30/0 = 0
+7:30/0 = 0
+8:30/0 = 0
+9:30/0 = 0
+10:30/0 = 0
+11:30/0 = 0
+0:31/0 = 0
+1:31/0 = 0
+2:31/0 = 0
+3:31/0 = 0
+4:31/0 = 0
+5:31/0 = 0
+6:31/0 = 0
+7:31/0 = 0
+8:31/0 = 0
+9:31/0 = 0
+10:31/0 = 0
+11:31/0 = 0
+0:32/0 = 0
+1:32/0 = 0
+2:32/0 = 0
+3:32/0 = 0
+4:32/0 = 0
+5:32/0 = 0
+6:32/0 = 0
+7:32/0 = 0
+8:32/0 = 0
+9:32/0 = 0
+10:32/0 = 0
+11:32/0 = 0
+0:33/0 = 0
+1:33/0 = 0
+2:33/0 = 0
+3:33/0 = 0
+4:33/0 = 0
+5:33/0 = 0
+6:33/0 = 0
+7:33/0 = 0
+8:33/0 = 0
+9:33/0 = 0
+10:33/0 = 0
+11:33/0 = 0
+0:34/0 = 0
+1:34/0 = 0
+2:34/0 = 0
+3:34/0 = 0
+4:34/0 = 0
+5:34/0 = 0
+6:34/0 = 0
+7:34/0 = 0
+8:34/0 = 0
+9:34/0 = 0
+10:34/0 = 0
+11:34/0 = 0
+0:35/0 = 0
+1:35/0 = 0
+2:35/0 = 0
+3:35/0 = 0
+4:35/0 = 0
+5:35/0 = 0
+6:35/0 = 0
+7:35/0 = 0
+8:35/0 = 0
+9:35/0 = 0
+10:35/0 = 0
+11:35/0 = 0
+0:36/0 = 0
+1:36/0 = 0
+2:36/0 = 0
+3:36/0 = 0
+4:36/0 = 0
+5:36/0 = 0
+6:36/0 = 0
+7:36/0 = 0
+8:36/0 = 0
+9:36/0 = 0
+10:36/0 = 0
+11:36/0 = 0
+0:37/0 = 0
+1:37/0 = 0
+2:37/0 = 0
+3:37/0 = 0
+4:37/0 = 0
+5:37/0 = 0
+6:37/0 = 0
+7:37/0 = 0
+8:37/0 = 0
+9:37/0 = 0
+10:37/0 = 0
+11:37/0 = 0
+0:38/0 = 0
+1:38/0 = 0
+2:38/0 = 0
+3:38/0 = 0
+4:38/0 = 0
+5:38/0 = 0
+6:38/0 = 0
+7:38/0 = 0
+8:38/0 = 0
+9:38/0 = 0
+10:38/0 = 0
+11:38/0 = 0
 
-[sub_resource type="CanvasTexture" id="CanvasTexture_ngp70"]
+[sub_resource type="CanvasTexture" id="CanvasTexture_ddv2r"]
 diffuse_texture = ExtResource("3_fh5ao")
 normal_texture = ExtResource("4_1bjtb")
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_yqp0i"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_nycf8"]
 resource_name = "dungeon_liquid"
-texture = SubResource("CanvasTexture_ngp70")
+texture = SubResource("CanvasTexture_ddv2r")
 texture_region_size = Vector2i(20, 20)
 0:0/animation_separation = Vector2i(11, 0)
 0:0/animation_frame_0/duration = 0.15
@@ -1806,13 +2004,13 @@ texture_region_size = Vector2i(20, 20)
 10:3/0/terrains_peering_bit/top_side = 0
 10:3/0/terrains_peering_bit/top_right_corner = 0
 
-[sub_resource type="CanvasTexture" id="CanvasTexture_ddv2r"]
+[sub_resource type="CanvasTexture" id="CanvasTexture_yi76f"]
 diffuse_texture = ExtResource("5_gsq4m")
 normal_texture = ExtResource("6_pidg3")
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_nycf8"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_xqsbl"]
 resource_name = "rails"
-texture = SubResource("CanvasTexture_ddv2r")
+texture = SubResource("CanvasTexture_yi76f")
 texture_region_size = Vector2i(20, 20)
 0:0/0 = 0
 1:0/0 = 0
@@ -1894,19 +2092,19 @@ terrain_set_2/terrain_0/color = Color(0.2901961, 0.24313726, 0.27450982, 1)
 terrain_set_3/mode = 0
 terrain_set_3/terrain_0/name = "Liquid"
 terrain_set_3/terrain_0/color = Color(0.24705882, 0.5411765, 0.5882353, 1)
-sources/0 = SubResource("TileSetAtlasSource_xi7oq")
-sources/1 = SubResource("TileSetAtlasSource_yqp0i")
-sources/2 = SubResource("TileSetAtlasSource_nycf8")
+sources/0 = SubResource("TileSetAtlasSource_yqp0i")
+sources/1 = SubResource("TileSetAtlasSource_nycf8")
+sources/2 = SubResource("TileSetAtlasSource_xqsbl")
 pattern_0 = SubResource("TileMapPattern_p5i6a")
 pattern_1 = SubResource("TileMapPattern_xjomr")
-pattern_2 = SubResource("TileMapPattern_pt030")
-pattern_3 = SubResource("TileMapPattern_uli0w")
-pattern_4 = SubResource("TileMapPattern_fxq5t")
-pattern_5 = SubResource("TileMapPattern_f8ns7")
-pattern_6 = SubResource("TileMapPattern_5wmxe")
-pattern_7 = SubResource("TileMapPattern_oj3re")
-pattern_8 = SubResource("TileMapPattern_n4cc5")
-pattern_9 = SubResource("TileMapPattern_btitc")
+pattern_2 = SubResource("TileMapPattern_fxq5t")
+pattern_3 = SubResource("TileMapPattern_f8ns7")
+pattern_4 = SubResource("TileMapPattern_5wmxe")
+pattern_5 = SubResource("TileMapPattern_oj3re")
+pattern_6 = SubResource("TileMapPattern_n4cc5")
+pattern_7 = SubResource("TileMapPattern_btitc")
+pattern_8 = SubResource("TileMapPattern_33fca")
+pattern_9 = SubResource("TileMapPattern_xi7oq")
 pattern_10 = SubResource("TileMapPattern_y2e0c")
 pattern_11 = SubResource("TileMapPattern_ai27m")
 pattern_12 = SubResource("TileMapPattern_4g7kv")
@@ -1915,3 +2113,5 @@ pattern_14 = SubResource("TileMapPattern_velhv")
 pattern_15 = SubResource("TileMapPattern_w13fi")
 pattern_16 = SubResource("TileMapPattern_j4fvd")
 pattern_17 = SubResource("TileMapPattern_4n0gl")
+pattern_18 = SubResource("TileMapPattern_pt030")
+pattern_19 = SubResource("TileMapPattern_uli0w")
