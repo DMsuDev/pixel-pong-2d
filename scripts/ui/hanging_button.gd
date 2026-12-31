@@ -12,6 +12,9 @@ signal pressed
 			%Button.text = text
 
 
+var _is_active := false
+
+
 func _ready() -> void:
 	%Button.text = text
 	if not Engine.is_editor_hint():
@@ -27,5 +30,17 @@ func _on_button_input(event: InputEvent) -> void:
 
 ## A sign that is leaving no longer answers.
 func set_active(active: bool) -> void:
+	_is_active = active
 	%Button.focus_mode = Control.FOCUS_ALL if active else Control.FOCUS_NONE
-	%Button.mouse_filter = Control.MOUSE_FILTER_STOP if active else Control.MOUSE_FILTER_IGNORE
+	_update_mouse()
+
+
+func show_motion() -> void:
+	super()
+	_update_mouse()
+
+
+## The mouse only reaches a sign that can be seen.
+func _update_mouse() -> void:
+	var reachable := _is_active and not folded and not is_cut
+	%Button.mouse_filter = Control.MOUSE_FILTER_STOP if reachable else Control.MOUSE_FILTER_IGNORE

@@ -2,7 +2,8 @@
 ## Usage: godot --headless --path . --script tests/run.gd -- <name>
 ## Names: tiles (terrains, liquid animation and painted cells), settings (saved values),
 ## input (actions and key changes), audio (sounds and music),
-## signs (hanging signs), menus (menu, settings and pause).
+## signs (hanging signs), menus (menu, settings and pause),
+## mouse (areas that the mouse can press).
 ## No name runs them all.
 extends SceneTree
 
@@ -13,6 +14,7 @@ const SUITES: Dictionary[String, String] = {
 	"audio": "res://tests/test_audio.gd",
 	"signs": "res://tests/test_signs.gd",
 	"menus": "res://tests/test_menus.gd",
+	"mouse": "res://tests/test_mouse.gd",
 }
 
 

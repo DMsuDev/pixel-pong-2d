@@ -58,6 +58,7 @@ theme_override_constants/separation = 16
 [node name="DisplayTab" type="Button" parent="Board/Content/Tabs" unique_id=1051339528]
 layout_mode = 2
 size_flags_horizontal = 3
+mouse_default_cursor_shape = 2
 theme_type_variation = &"TabButton"
 toggle_mode = true
 button_group = ExtResource("5_0sqcc")
@@ -66,6 +67,7 @@ text = "Display"
 [node name="AudioTab" type="Button" parent="Board/Content/Tabs" unique_id=2101472988]
 layout_mode = 2
 size_flags_horizontal = 3
+mouse_default_cursor_shape = 2
 theme_type_variation = &"TabButton"
 toggle_mode = true
 button_group = ExtResource("5_0sqcc")
@@ -74,6 +76,7 @@ text = "Audio"
 [node name="ControlsTab" type="Button" parent="Board/Content/Tabs" unique_id=1851644380]
 layout_mode = 2
 size_flags_horizontal = 3
+mouse_default_cursor_shape = 2
 theme_type_variation = &"TabButton"
 toggle_mode = true
 button_group = ExtResource("5_0sqcc")
@@ -206,6 +209,7 @@ offset_left = 130.0
 offset_top = 388.0
 offset_right = 320.0
 offset_bottom = 422.0
+mouse_default_cursor_shape = 2
 theme_type_variation = &"SmallButton"
 text = "Reset"
 
@@ -216,6 +220,7 @@ offset_left = 360.0
 offset_top = 388.0
 offset_right = 550.0
 offset_bottom = 422.0
+mouse_default_cursor_shape = 2
 theme_type_variation = &"SmallButton"
 text = "Back"
 

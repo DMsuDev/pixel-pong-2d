@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://lru8fm3mh6q4"]
 
 [ext_resource type="Script" uid="uid://ma0xts33khnq" path="res://scripts/ui/hanging_button.gd" id="1_rd8du"]
-[ext_resource type="Theme" path="res://assets/ui/tavern_theme.tres" id="2_4ax4i"]
+[ext_resource type="Theme" uid="uid://g47ogfvo3row" path="res://assets/ui/tavern_theme.tres" id="2_4ax4i"]
 
 [node name="HangingButton" type="Node2D" unique_id=1338291378]
 script = ExtResource("1_rd8du")
@@ -11,4 +11,5 @@ unique_name_in_owner = true
 offset_left = -140.0
 offset_right = 140.0
 offset_bottom = 38.0
+mouse_default_cursor_shape = 2
 theme = ExtResource("2_4ax4i")

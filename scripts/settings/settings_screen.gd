@@ -31,6 +31,8 @@ func _ready() -> void:
 		key.pressed.connect(_wait_for_key.bind(key))
 	for i in %Tabs.get_child_count():
 		%Tabs.get_child(i).pressed.connect(show_page.bind(i))
+	for button: Button in %Tabs.get_children() + [%Reset, %Back]:
+		button.gui_input.connect(_on_button_input.bind(button))
 	%Reset.pressed.connect(_reset)
 	%Back.pressed.connect(close)
 	_set_active(false)
@@ -163,6 +165,11 @@ func _ask(question: String, seconds: float = 0.0) -> bool:
 	if focused != null:
 		focused.grab_focus()
 	return yes
+
+
+func _on_button_input(event: InputEvent, button: Button) -> void:
+	if event is InputEventMouseMotion and event.relative and not button.has_focus():
+		button.grab_focus()
 
 
 func _wait_for_key(key: KeyButton) -> void:

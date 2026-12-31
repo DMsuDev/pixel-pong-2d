@@ -64,6 +64,9 @@ func _test_apply(root: Node) -> void:
 	var window := root.get_window()
 	var old_fps := Engine.max_fps
 	var old_stretch := window.content_scale_stretch
+	var old_size := window.size
+	# A window smaller than the game is never pixel perfect.
+	window.size = Vector2i(960, 540)
 	var old_volumes: Array[float] = []
 	for bus in AudioServer.bus_count:
 		old_volumes.append(AudioServer.get_bus_volume_linear(bus))
@@ -101,6 +104,7 @@ func _test_apply(root: Node) -> void:
 	manager.free()
 
 	Engine.max_fps = old_fps
+	window.size = old_size
 	window.content_scale_stretch = old_stretch
 	for bus in old_volumes.size():
 		AudioServer.set_bus_mute(bus, false)

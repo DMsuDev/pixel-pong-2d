@@ -22,7 +22,13 @@ func _ready() -> void:
 
 
 func _input(event: InputEvent) -> void:
-	if state == State.HANGING and not is_unfolded() and event.is_pressed() and event.is_action_type():
+	if state != State.HANGING or is_unfolded() or not event.is_pressed():
+		return
+	if event is InputEventMouseButton:
+		# The player clicked on what was there before, not on the sign that settles under the mouse.
+		settle()
+		get_viewport().set_input_as_handled()
+	elif event.is_action_type():
 		settle()
 
 

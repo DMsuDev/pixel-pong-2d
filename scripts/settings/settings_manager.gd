@@ -19,6 +19,7 @@ func _ready() -> void:
 	current = _copy_defaults()
 	current.load_from(save_path)
 	apply()
+	get_tree().root.size_changed.connect(_fit_picture)
 
 
 func apply() -> void:
@@ -57,6 +58,14 @@ func largest_scale() -> int:
 	return fitting_scale(GameSettings.MAX_WINDOW_SCALE, DisplayServer.screen_get_usable_rect(screen).size)
 
 
+## Pixel perfect cannot go below the size of the viewport: it would cut the picture.
+static func stretch_for(scaling: GameSettings.Scaling, window_size: Vector2i) -> Window.ContentScaleStretch:
+	var base := _viewport_size()
+	if scaling == GameSettings.Scaling.FILL or window_size.x < base.x or window_size.y < base.y:
+		return Window.CONTENT_SCALE_STRETCH_FRACTIONAL
+	return Window.CONTENT_SCALE_STRETCH_INTEGER
+
+
 static func _viewport_size() -> Vector2i:
 	return Vector2i(
 		ProjectSettings.get_setting("display/window/size/viewport_width"),
@@ -69,9 +78,7 @@ func _copy_defaults() -> GameSettings:
 
 func _apply_window() -> void:
 	var window := get_tree().root
-	window.content_scale_stretch = (
-		Window.CONTENT_SCALE_STRETCH_FRACTIONAL if current.scaling == GameSettings.Scaling.FILL
-		else Window.CONTENT_SCALE_STRETCH_INTEGER)
+	_fit_picture()
 	# The editor owns the window of an embedded game.
 	if DisplayServer.get_name() == "headless" or Engine.is_embedded_in_editor():
 		return
@@ -87,6 +94,13 @@ func _apply_window() -> void:
 		if window.size != size:
 			window.size = size
 			window.position = usable.position + (usable.size - size) / 2
+
+
+func _fit_picture() -> void:
+	var window := get_tree().root
+	var stretch := stretch_for(current.scaling, window.size)
+	if window.content_scale_stretch != stretch:
+		window.content_scale_stretch = stretch
 
 
 func _set_volume(bus_name: StringName, volume: float) -> void:
