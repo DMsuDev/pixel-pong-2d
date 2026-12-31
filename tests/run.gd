@@ -10,7 +10,8 @@
 ## cars (what each car does, obstacles and crystals), cannon (aim, shots, parry and broken carts),
 ## room (the test room for development),
 ## weapons (sorts of trains, mortar, ballista and dragon),
-## power_ups (the seven of them), maps (every map and the choice in the menu).
+## power_ups (the seven of them), maps (every map and the choice in the menu),
+## gate (every change of screen).
 ## No name runs them all.
 extends SceneTree
 
@@ -35,6 +36,7 @@ const SUITES: Dictionary[String, String] = {
 	"weapons": "res://tests/test_weapons.gd",
 	"power_ups": "res://tests/test_power_ups.gd",
 	"maps": "res://tests/test_maps.gd",
+	"gate": "res://tests/test_gate.gd",
 }
 
 

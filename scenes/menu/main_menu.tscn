@@ -115,10 +115,10 @@ text = "Quit"
 [node name="Ember" parent="Interface/Menu" unique_id=1440175533 instance=ExtResource("19_co4ci")]
 unique_name_in_owner = true
 
-[node name="SetupTwoPlayers" parent="Interface" instance=ExtResource("set2")]
+[node name="SetupTwoPlayers" parent="Interface" unique_id=1330740311 instance=ExtResource("set2")]
 unique_name_in_owner = true
 
-[node name="SetupVsAi" parent="Interface" instance=ExtResource("setai")]
+[node name="SetupVsAi" parent="Interface" unique_id=2146048606 instance=ExtResource("setai")]
 unique_name_in_owner = true
 
 [node name="SettingsScreen" parent="Interface" unique_id=1926614781 instance=ExtResource("20_d66xx")]
@@ -130,4 +130,4 @@ z_index = 100
 offset_right = 960.0
 offset_bottom = 540.0
 mouse_filter = 2
-color = Color(0.043137256, 0.03529412, 0.06666667, 1)
+color = Color(0.043137256, 0.03529412, 0.06666667, 0)

@@ -36,7 +36,7 @@ func _initialize() -> void:
 			"train_warning", "cannon_aim", "cannon_lock", "cannon_shot", "shot_miss", "bolt_shot", "fire_breath",
 			"explosion", "fuse", "cart_break", "cart_back", "obstacle_land", "obstacle_hit", "obstacle_break",
 			"crystal", "pickup", "power_end", "shield",
-			"sign_drop", "sign_land", "sign_hoist"]:
+			"sign_drop", "sign_land", "sign_hoist", "gate_slam", "gate_open"]:
 		_random.seed = SEED
 		failed = not _save(call("_" + sound), folder.path_join("sfx/%s.wav" % sound), 0.8) or failed
 	_random.seed = SEED
@@ -300,6 +300,32 @@ func _sign_hoist() -> PackedFloat32Array:
 	for i in 9:
 		_mix(sound, _strike(700.0 + 45.0 * i, WOOD, 0.05), 0.045 * i, 0.8)
 		_mix(sound, _strike(1700.0 + 60.0 * i, IRON, 0.05), 0.045 * i, 0.3)
+	return sound
+
+
+## Two heavy leaves meet: a deep hit, the wood and the iron that keeps ringing.
+func _gate_slam() -> PackedFloat32Array:
+	var sound := _silence(1.0)
+	var phase := 0.0
+	for i in sound.size():
+		var t := float(i) / RATE
+		phase += TAU * (45.0 + 70.0 * exp(-t * 18.0)) / RATE
+		sound[i] = tanh(2.0 * sin(phase)) * exp(-t * 9.0)
+	_mix(sound, _strike(95.0, WOOD, 0.4), 0.0, 1.0)
+	_mix(sound, _strike(330.0, IRON, 0.9), 0.0, 0.3)
+	_mix(sound, _strike(110.0, WOOD, 0.3), 0.09, 0.5)
+	_mix(sound, _noise(0.25, 0.12, 0.05), 0.0, 1.2)
+	return sound
+
+
+## The lock jumps and the hinges run.
+func _gate_open() -> PackedFloat32Array:
+	var sound := _silence(0.7)
+	_mix(sound, _strike(620.0, IRON, 0.4), 0.0, 0.5)
+	_mix(sound, _strike(210.0, WOOD, 0.2), 0.02, 0.8)
+	_mix(sound, _noise(0.6, 0.06, 0.2), 0.03, 1.4)
+	for i in 6:
+		_mix(sound, _strike(240.0 - 14.0 * i, WOOD, 0.06), 0.08 + 0.07 * i, 0.4)
 	return sound
 
 

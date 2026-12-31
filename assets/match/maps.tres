@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="MapList" format=3]
+
+[ext_resource type="PackedScene" uid="uid://0lrhxyaduqcq" path="res://scenes/arena/tavern.tscn" id="1_tavern"]
+[ext_resource type="PackedScene" uid="uid://co4houfi4l4wt" path="res://scenes/arena/dungeon.tscn" id="2_dungeon"]
+[ext_resource type="PackedScene" uid="uid://cnjt24aigc45i" path="res://scenes/arena/castle.tscn" id="3_castle"]
+[ext_resource type="PackedScene" uid="uid://bf4srogcdygwx" path="res://scenes/arena/cavern.tscn" id="4_cavern"]
+[ext_resource type="PackedScene" uid="uid://bdlvg6snhrwto" path="res://scenes/gate/leaves_castle.tscn" id="5_gate"]
+[ext_resource type="Script" path="res://scripts/match/map_list.gd" id="6_script"]
+
+[resource]
+script = ExtResource("6_script")
+scenes = Array[PackedScene]([ExtResource("1_tavern"), ExtResource("2_dungeon"), ExtResource("3_castle"), ExtResource("4_cavern")])
+gates = Array[PackedScene]([null, null, ExtResource("5_gate"), ExtResource("5_gate")])

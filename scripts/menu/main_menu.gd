@@ -22,13 +22,14 @@ func _ready() -> void:
 	%TwoPlayers.pressed.connect(_open_setup.bind(%SetupTwoPlayers))
 	%VsAi.pressed.connect(_open_setup.bind(%SetupVsAi))
 	for setup: SetupMenu in [%SetupTwoPlayers, %SetupVsAi]:
-		setup.started.connect(get_tree().change_scene_to_file.bind(match_scene))
+		setup.started.connect(_play.bind(setup))
 		setup.cancelled.connect(%Menu.open.bind(false))
 		setup.cancelled.connect(%Backdrop.keep_map)
 		setup.map_changed.connect(%Backdrop.show_map)
 	%Settings.pressed.connect(_open_settings)
 	%Quit.pressed.connect(_quit)
-	create_tween().tween_property(%Darkness, "color:a", 0.0, 0.6)
+	if get_tree().current_scene == self:
+		Gate.start_closed()
 	await get_tree().create_timer(wait_before_fall).timeout
 	%Menu.open(true)
 	await get_tree().create_timer(wait_before_ball).timeout
@@ -64,6 +65,11 @@ func _open_settings() -> void:
 	%SettingsScreen.open()
 	await %SettingsScreen.closed
 	%Menu.open(false)
+
+
+func _play(setup: SetupMenu) -> void:
+	Gate.next_leaves = %Backdrop.maps.gate_of(MatchSetup.map)
+	Gate.go_to(match_scene, setup.map_name(), "First to %d" % MatchSetup.goals)
 
 
 func _quit() -> void:

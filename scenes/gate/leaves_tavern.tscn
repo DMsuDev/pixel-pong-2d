@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://nkk163u7xuqd"]
+
+[ext_resource type="Script" uid="uid://cmmhh7a3tw3j4" path="res://scripts/gate/gate_leaves.gd" id="1_nebae"]
+[ext_resource type="Texture2D" uid="uid://blyp8ckxo0nhv" path="res://assets/gate/tavern_red.png" id="2_s6unh"]
+[ext_resource type="Texture2D" uid="uid://b6oyl1je5ne1m" path="res://assets/gate/tavern_blue.png" id="3_rnf8b"]
+
+[node name="TavernLeaves" type="Node2D" unique_id=216106043]
+script = ExtResource("1_nebae")
+
+[node name="Red" type="Sprite2D" parent="." unique_id=2141942790]
+unique_name_in_owner = true
+texture_repeat = 2
+position = Vector2(0, -8)
+texture = ExtResource("2_s6unh")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, -8, 480, 556)
+
+[node name="Blue" type="Sprite2D" parent="." unique_id=315588735]
+unique_name_in_owner = true
+texture_repeat = 2
+position = Vector2(480, -8)
+texture = ExtResource("3_rnf8b")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, -8, 480, 556)
