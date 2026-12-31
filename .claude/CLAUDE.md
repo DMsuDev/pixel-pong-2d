@@ -12,6 +12,19 @@ Godot is not on `PATH`: `D:\INSTALLERS\GAME_ENGINES\Godot\Godot_v4.8-stable_win6
 - The lines of `project.godot` that enable `godot_ai` (`[editor_plugins]` and the `_mcp_game_helper` autoload)
   stay uncommitted: without the plugin a clone would fail.
 
+## Working in Godot
+
+Work as a developer would in the editor, so the user can open any scene and change it without reading code.
+
+- Build the screens and objects of the game as `.tscn` scenes, with their nodes placed through Godot AI, one reusable
+  scene per thing (ball, paddle, scoreboard). Do not create in code a node that can live in a scene.
+- Make every value someone would tune (speed, size, bounce, colors, timings) an `@export` variable, grouped with
+  `@export_group`. Use a custom `Resource` when several scenes share the values. No magic numbers.
+- Reference nodes with `@export` or unique names (`%Name`), not long paths. Communicate upward with signals.
+- Define controls as named actions in the Input Map.
+- One folder per feature, mirrored in `scenes/`, `scripts/` and `assets/`. Files in snake_case, classes and nodes in
+  PascalCase, one responsibility per script, typed GDScript.
+
 ## Documents
 
 Everything written about the project lives in `.claude/`, with English file names.
@@ -22,6 +35,7 @@ Everything written about the project lives in `.claude/`, with English file name
 - `.claude/docs/specs/` and `.claude/docs/plans/`: superpowers specs and plans (instead of `docs/superpowers/`).
 - `.claude/previews/`: every preview picture made for the user. Not versioned.
 - Only `gdd.md` and `art-style.md` are in Spanish. Every other document is in English.
+- Run every document through the `humanizer` skill before showing or committing it, Spanish ones included.
 
 ## Language
 
@@ -70,6 +84,8 @@ Always work with the `godot-ai` MCP server.
   ask the user to open it.
 - Other projects' editors can be connected to the same server, and one of them may be the active session.
   Before any call that writes or runs, activate the session whose `project_path` is this folder.
+- The server ports are an editor setting shared by all Godot projects. If the editor is open but missing from the
+  list, compare its ports with `claude mcp get godot-ai`, then ask the user to reconnect with `/mcp`.
 - Edit scenes, nodes and resources through its tools, and play the game with `project_run`, `game_manage`,
   `editor_manage` `game_eval`, `editor_screenshot` and `logs_read`. Stop the run when done.
 - A `game_eval` call is cut at 8 seconds: split long scenarios.
@@ -77,9 +93,13 @@ Always work with the `godot-ai` MCP server.
 
 ## Skills
 
-For any game-development task, load the `router` skill first and follow the skill it points to.
+Before each task, check the skills in `.claude/skills/` and the installed ones, and use every one that applies.
+Tell the user which.
 
-- Open the skill `router` points to before writing code, and tell the user which one.
-- Before any new mechanic, feature or design change, run `/superpowers:brainstorming` as a prior audit:
-  what exists, what it touches, the options and their cost. Write no code until the user approves.
-- The game skills come from `gamedev-skills/awesome-gamedev-agent-skills`.
+- Game development: load `router` first and open the skill it points to before writing code. These skills come
+  from `gamedev-skills/awesome-gamedev-agent-skills`.
+- Any new mechanic, feature or design change: run `superpowers:brainstorming` first, as an audit of what exists,
+  what it touches, the options and their cost. Write no code until the user approves.
+- Multi-step work: `superpowers:writing-plans`. Bugs: `superpowers:systematic-debugging`. Before saying something
+  works: `superpowers:verification-before-completion`.
+- Documents: `humanizer`.
