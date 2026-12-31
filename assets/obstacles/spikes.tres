@@ -1,0 +1,35 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://bsxa05f0fhn4o"]
+
+[ext_resource type="Texture2D" uid="uid://bwnr0hnjaocwa" path="res://assets/obstacles/spikes.png" id="1_b0yb2"]
+[ext_resource type="Texture2D" uid="uid://cgofw6biiwews" path="res://assets/obstacles/spikes_n.png" id="2_4so88"]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_31ig8"]
+diffuse_texture = ExtResource("1_b0yb2")
+normal_texture = ExtResource("2_4so88")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_of8uv"]
+atlas = SubResource("CanvasTexture_31ig8")
+region = Rect2(0, 31, 40, 31)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_svjm8"]
+atlas = SubResource("CanvasTexture_31ig8")
+region = Rect2(0, 0, 40, 31)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_of8uv")
+}],
+"loop": 1,
+"name": &"cracked",
+"speed": 2.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_svjm8")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 2.0
+}]
