@@ -74,6 +74,11 @@ func _test_setup() -> void:
 			_expect(menu.get_node("%Difficulty").value(), "Normal", "normal at first")
 			await _press("ui_accept")
 			_expect(menu.get_node("%Difficulty").value(), "Hard", "accept also changes it")
+		await _press("ui_up")
+		_expect(_focus_owner(), "Map", "%s: map above" % path)
+		_expect(menu.get_node("%Map").value(), "Tavern", "%s: the tavern at first" % path)
+		await _press("ui_left")
+		_expect(menu.get_node("%Map").value(), "Random", "%s: random is the last map" % path)
 		var ends: Array[String] = []
 		menu.started.connect(func() -> void: ends.append("started"))
 		menu.cancelled.connect(func() -> void: ends.append("cancelled"))
@@ -86,8 +91,10 @@ func _test_setup() -> void:
 		await _wait(2.0)
 		_expect(ends, ["cancelled", "started"] as Array[String], "%s: play starts" % path)
 		_expect([MatchSetup.versus_ai, MatchSetup.goals], [menu.versus_ai, 5], "%s: the match knows the choices" % path)
+		_expect(MatchSetup.map, MatchSetup.RANDOM_MAP, "%s: the match knows the map" % path)
 		await _remove(menu)
 		MatchSetup.goals = 7
+		MatchSetup.map = 0
 	_expect(MatchSetup.difficulty, 2, "the match knows the difficulty")
 	MatchSetup.difficulty = 1
 	MatchSetup.versus_ai = false

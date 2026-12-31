@@ -48,9 +48,16 @@ text = "2 Players"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Goals" parent="." unique_id=544992510 instance=ExtResource("opt")]
+[node name="Map" parent="." unique_id=82462200 instance=ExtResource("opt")]
 unique_name_in_owner = true
 position = Vector2(480, 226)
+label = "Map"
+options = PackedStringArray("Tavern", "Dungeon", "Castle", "Cavern", "Random")
+text = "<  Map Tavern  >"
+
+[node name="Goals" parent="." unique_id=544992510 instance=ExtResource("opt")]
+unique_name_in_owner = true
+position = Vector2(480, 288)
 label = "Goals"
 options = PackedStringArray("3", "5", "7", "9", "11")
 index = 2
@@ -58,12 +65,12 @@ text = "<  Goals 7  >"
 
 [node name="Play" parent="." unique_id=1466837742 instance=ExtResource("13_qlhde")]
 unique_name_in_owner = true
-position = Vector2(480, 288)
+position = Vector2(480, 350)
 text = "Play"
 
 [node name="Back" parent="." unique_id=405214050 instance=ExtResource("13_qlhde")]
 unique_name_in_owner = true
-position = Vector2(480, 350)
+position = Vector2(480, 412)
 text = "Back"
 
 [node name="Ember" parent="." unique_id=1094513618 instance=ExtResource("14_q8eax")]

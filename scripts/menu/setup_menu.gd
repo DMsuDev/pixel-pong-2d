@@ -12,6 +12,7 @@ func _ready() -> void:
 	super()
 	_current = %Play
 	%Goals.index = maxi(%Goals.options.find(str(MatchSetup.goals)), 0)
+	%Map.index = MatchSetup.map if MatchSetup.map != MatchSetup.RANDOM_MAP else %Map.options.size() - 1
 	if versus_ai:
 		%Difficulty.index = MatchSetup.difficulty
 	%Play.pressed.connect(_start)
@@ -27,6 +28,8 @@ func _unhandled_input(event: InputEvent) -> void:
 func _start() -> void:
 	MatchSetup.versus_ai = versus_ai
 	MatchSetup.goals = int(%Goals.value())
+	# Random is always the last one.
+	MatchSetup.map = %Map.index if %Map.index < %Map.options.size() - 1 else MatchSetup.RANDOM_MAP
 	if versus_ai:
 		MatchSetup.difficulty = %Difficulty.index
 	close_with_a_crash()
