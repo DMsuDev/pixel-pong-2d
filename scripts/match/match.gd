@@ -105,7 +105,7 @@ func _release(ball: Ball, at: Vector2, velocity: Vector2, last_side: int) -> voi
 	ball.speed = velocity.length()
 	ball.last_side = last_side
 	ball.deflect(velocity)
-	ball.straighten()
+	ball.ignite()
 	ball.set_physics_process(true)
 
 

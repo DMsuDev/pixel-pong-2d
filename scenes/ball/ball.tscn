@@ -18,8 +18,8 @@ script = ExtResource("1_xotqv")
 unique_name_in_owner = true
 
 [node name="Light" type="PointLight2D" parent="." unique_id=1974444551]
+unique_name_in_owner = true
 color = Color(0.972549, 0.64705884, 0.22745098, 1)
-energy = 1.4
 texture = ExtResource("4_a81tc")
 height = 30.0
 

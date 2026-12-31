@@ -30,17 +30,23 @@ const TRAIN := 4
 @export_range(0.0, 89.0, 1.0, "radians_as_degrees") var steepest := deg_to_rad(65.0)
 
 @export_group("Fire")
-## Leans the fire of a waiting ball away from the side it will go to.
-@export_custom(PROPERTY_HINT_NONE, "suffix:px/s") var waiting_lean := 130.0
-@export_custom(PROPERTY_HINT_NONE, "suffix:s") var straighten_time := 0.15
+## Light of a waiting ball. When it burns it has the energy of its node.
+@export_range(0.0, 1.0, 0.05) var ember_energy := 0.45
 
 var speed := 0.0
 ## Side of the last cart that touched it, or 0 after a serve.
 var last_side := 0
 
+var _fire_energy := 0.0
+
 
 func _ready() -> void:
+	_fire_energy = %Light.energy
 	set_physics_process(false)
+
+
+func _process(_delta: float) -> void:
+	%Light.energy = lerpf(ember_energy, _fire_energy, %Flame.fire)
 
 
 func _physics_process(delta: float) -> void:
@@ -58,7 +64,7 @@ func _physics_process(delta: float) -> void:
 		motion = velocity.normalized() * collision.get_remainder().length()
 
 
-## Leaves the ball still, with its fire showing the side it will go to: -1 is left, 1 is right.
+## Leaves the ball still, as an ember that is hotter on the side it will go to: -1 is left, 1 is right.
 func place(at: Vector2, side: float) -> void:
 	set_physics_process(false)
 	position = at
@@ -66,21 +72,20 @@ func place(at: Vector2, side: float) -> void:
 	last_side = 0
 	show()
 	velocity = Vector2(side, 0.0)
-	%Flame.lean = Vector2(-side * waiting_lean, 0.0)
-	%Flame.restart()
+	%Flame.rest(velocity)
 
 
 func serve() -> void:
 	velocity = Vector2.from_angle(randf_range(-serve_angle, serve_angle)) * Vector2(signf(velocity.x), 1.0) * speed
 	# It can leave from the top of a passing train.
 	set_collision_mask_value(TRAIN, false)
-	straighten()
+	ignite()
 	set_physics_process(true)
 
 
-## The fire stops leaning, because now the movement shows where the ball goes.
-func straighten() -> void:
-	create_tween().tween_property(%Flame, "lean", Vector2.ZERO, straighten_time)
+## The ball starts to burn, because now it moves.
+func ignite() -> void:
+	%Flame.ignite(velocity.normalized())
 
 
 ## Out of the court until the next serve.

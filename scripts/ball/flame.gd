@@ -8,20 +8,31 @@ const POINTS := 16
 @export_group("Tail")
 ## How long the fire lives behind the ball. A faster ball leaves a longer tail.
 @export_custom(PROPERTY_HINT_NONE, "suffix:s") var tail_time := 0.11
-## Speed at which the fire goes up, so that a still ball also burns.
-@export_custom(PROPERTY_HINT_NONE, "suffix:px/s") var rise := 130.0
+## Speed of the flames along the tail.
+@export_custom(PROPERTY_HINT_NONE, "suffix:px/s") var flame_speed := 90.0
 ## Half of the side of the square where the fire is drawn.
 @export_custom(PROPERTY_HINT_NONE, "suffix:px") var reach := 128.0
 ## Room left for the width of the fire inside that square.
 @export_custom(PROPERTY_HINT_NONE, "suffix:px") var margin := 18.0
 
-## Extra push on the fire, to show where a still ball will go.
-var lean := Vector2.ZERO
+@export_group("Ember")
+## Time that the tail needs to reach its whole length after the ball starts.
+@export_custom(PROPERTY_HINT_NONE, "suffix:s") var ignite_time := 0.35
+## Glows of a waiting ball in each second.
+@export_custom(PROPERTY_HINT_NONE, "suffix:Hz") var breath_rate := 1.4
 
+## From 0, an ember without fire, to 1, the whole tail.
+var fire := 1.0
+
+## Where a waiting ball will go. Its hottest spot is on that side.
+var _aim := Vector2.ZERO
+var _breath := 0.0
+var _burning: Tween
 var _places := PackedVector2Array()
 ## Age of each place, from the newest to the oldest.
 var _ages := PackedFloat32Array()
-var _clock := 0.0
+## How far the flames have gone.
+var _drift := Vector2.ZERO
 
 
 func _ready() -> void:
@@ -29,7 +40,6 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
-	_clock += delta
 	for i in _ages.size():
 		_ages[i] += delta
 	_places.insert(0, global_position)
@@ -38,6 +48,8 @@ func _process(delta: float) -> void:
 	while _ages.size() > 2 and _ages[-2] >= tail_time:
 		_ages.remove_at(_ages.size() - 1)
 		_places.remove_at(_places.size() - 1)
+	_breath = fposmod(_breath + delta * breath_rate, 1.0)
+	_drift += _places[0].direction_to(trail()[-1]) * flame_speed * delta
 	_send()
 
 
@@ -52,28 +64,49 @@ func restart() -> void:
 	_send()
 
 
+## The fire goes out and only an ember stays, for a ball that waits.
+func rest(aim: Vector2) -> void:
+	if _burning != null:
+		_burning.kill()
+	fire = 0.0
+	_aim = aim
+	_breath = 0.0
+	%Embers.emitting = false
+	restart()
+
+
+## The ball leaves and strikes its fire: sparks fly back and the tail grows.
+func ignite(way: Vector2) -> void:
+	%Embers.emitting = true
+	%Sparks.direction = -way
+	%Sparks.restart()
+	_burning = create_tween()
+	_burning.tween_property(self, "fire", 1.0, ignite_time)
+
+
 ## Middle of the fire, from the ball to the end of the tail.
 func trail() -> PackedVector2Array:
 	var points := PackedVector2Array()
 	var next := 1
 	for i in POINTS:
-		var age := tail_time * i / (POINTS - 1)
+		var age := tail_time * fire * i / (POINTS - 1)
 		while next < _ages.size() - 1 and _ages[next] < age:
 			next += 1
 		var place := _places[0]
 		if next < _ages.size():
 			var weight := clampf(inverse_lerp(_ages[next - 1], _ages[next], age), 0.0, 1.0)
 			place = _places[next - 1].lerp(_places[next], weight)
-		place += (lean + Vector2.UP * rise) * age
 		points.append(global_position + (place - global_position).limit_length(reach - margin))
 	return points
 
 
 func _send() -> void:
-	var fire := material as ShaderMaterial
+	var shader := material as ShaderMaterial
 	var path := trail()
 	for i in path.size():
 		path[i] -= global_position
-	fire.set_shader_parameter("path", path)
-	# Its own clock instead of TIME, so the pause also stops the fire.
-	fire.set_shader_parameter("clock", _clock)
+	shader.set_shader_parameter("path", path)
+	shader.set_shader_parameter("drift", _drift)
+	shader.set_shader_parameter("is_ember", is_zero_approx(fire))
+	shader.set_shader_parameter("aim", _aim)
+	shader.set_shader_parameter("breath", 0.5 - 0.5 * cos(_breath * TAU))
