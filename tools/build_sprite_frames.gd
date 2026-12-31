@@ -7,6 +7,8 @@ const CART := {
 	"wreck": [500], "respawn": [80, 80, 80, 60, 60],
 }
 const RUN: Array[int] = [70, 70, 70, 70]
+const PARRY: Array[int] = [45, 45, 45, 45, 45, 45]
+const EXPLOSION: Array[int] = [50, 50, 50, 50, 50, 50, 50, 50, 50, 50]
 const LOOPS: Array[String] = ["idle", "wreck", "run", "full", "empty", "lit", "burnt", "broken"]
 const BALL_DIRECTIONS := 32
 
@@ -20,6 +22,8 @@ var _sheets := {
 	"train/train_armor": [Vector2i(56, 100), {"idle": RUN, "broken": RUN}],
 	"train/train_cargo": [Vector2i(56, 100), {"full": RUN, "broken": RUN}],
 	"effects/fx_impact": [Vector2i(56, 56), {"play": [40, 40, 40, 40, 40, 40]}],
+	"effects/fx_parry": [Vector2i(80, 80), {"play": PARRY}],
+	"effects/fx_explosion": [Vector2i(80, 80), {"play": EXPLOSION}],
 	"effects/fx_smoke": [Vector2i(32, 40), {"play": [90, 90, 90, 90, 90, 90, 90, 90]}],
 }
 
