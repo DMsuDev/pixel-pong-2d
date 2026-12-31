@@ -54,7 +54,7 @@ Cada viaje lleva 4 vagones distintos de los 5*, en un orden al azar.
 | Blindado | Devuelve la pelota un 10 % más rápida* |
 | Cañón | Lleva dos cañones, uno para cada jugador, y cada uno dispara una vez por viaje |
 
-Los obstáculos que deja el tren aguantan 2 golpes*. Nunca caen sobre los raíles de los jugadores*.
+Los obstáculos que deja el tren aguantan 2 golpes*. Mientras caen, una sombra crece en el sitio donde van a aterrizar. Un borde dorado que late los distingue del decorado. Nunca caen sobre los raíles de los jugadores*.
 
 ### Balas de cañón
 

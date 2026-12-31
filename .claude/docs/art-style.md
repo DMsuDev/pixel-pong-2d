@@ -49,6 +49,9 @@ Los sprites se dibujan solo con estos colores, de la sombra a la luz. La ilumina
 - Nada de ruido ni manchas al azar: cada píxel suelto tiene que ser algo reconocible, como un clavo, una veta o musgo.
 - Barriles, cajas y antorchas comparten luz, sombra y contorno con la sala. No pueden parecer pegados encima.
 - Un detalle que no se distingue a tamaño real se quita.
+- Los obstáculos del tren son una caja con marco de hierro y candado, una roca con pepitas de oro y una barrera de estacas con punta de hierro. Se distinguen del decorado por un borde dorado de 1 px que late por fuera de su contorno y por una luz suave de energía 0.5. Nada del decorado lleva ese borde.
+- Mientras un obstáculo cae, su sombra crece en el suelo. Al aterrizar levanta un anillo de polvo con los tonos de Humo.
+- En la franja de la cancha donde caen los obstáculos no hay agujeros, cráteres ni escombros. En el resto de la cancha son pocos.
 - La señal del tren es un semáforo de hierro negro y latón, con el brazo a rayas. En reposo tiene el brazo levantado y la luz verde. Con el aviso, el brazo baja hacia la vía y la luz parpadea en naranja.
 - El humo es una columna de bolas con volumen, en bandas planas y opacas. Se queda atrás, crece y se deshace en trozos. No puede tapar la pelota ni el tren.
 
@@ -108,6 +111,7 @@ La pantalla mide 960x540 y nada se escala ni se rota fuera de la rejilla de píx
 - Locomotora: 58x128. Vagones: 56x100, también el del cañón. Señal del tren: 44x56.
 - Pelota: cabeza de unos 24 px, con un núcleo claro de 12 px. La cola llega a unos 90 px a velocidad máxima. Bala de cañón: 16x16.
 - Power-ups: 24x28, con su sombra. Barriles y cajas: unos 20x22.
+- Obstáculos: 56x48, con su borde. Su sombra: 48x20. Polvo al aterrizar: 72x36.
 - Explosión y parry: 80x80. Impacto: 56x56. Fogonazo y recogida: 48x48. Diana: 40x36.
 - Humo del tren: lo dibuja un shader, con bolas de 14 a 35 px de ancho. Antorchas: 28x44. Llama: 16x24, con una versión pequeña para los faroles. Celda del calabozo: 84x40. Huesos: 26x16.
 - Torre: plataforma de 92x78, con el cañón en el centro, y frente de 92x46. Cañón: 80x80, con 64 direcciones ya dibujadas. Contrafuerte del castillo: 28x104.
