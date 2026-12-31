@@ -45,7 +45,16 @@ Los valores con asterisco (*) son puntos de partida que hay que ajustar jugando.
 
 Pasa por la vía central en todos los mapas*, cada 12 a 20 segundos*. Una señal junto a la vía avisa 2 segundos antes*: es una campana que empieza a balancearse, y su brasa verde pasa a ser una llama naranja. Cuando el tren sale, vuelve a quedarse quieta. La pelota rebota en los lados de la locomotora y de los vagones. Si la locomotora la pilla en la vía, la aparta hacia un lado.
 
-Cada viaje lleva 4 vagones distintos de los 5*, en un orden al azar.
+Hay cuatro clases de tren, cada una con 4 vagones en un orden al azar*. Nunca pasan dos trenes seguidos de la misma clase, y el primero de la partida nunca es el de guerra.
+
+| Tren | Vagones* |
+|---|---|
+| De carga | 2 de carga, 1 blindado y 1 de premio |
+| De premios | 2 de premio, 1 de carga y 1 blindado |
+| De explosivos | 3 explosivos y 1 de carga |
+| De guerra | 2 armas distintas al azar, 1 blindado y 1 de premio. Sale el doble que cada uno de los otros* |
+
+Cada clase es un recurso de `assets/train/kinds/`. En el editor se cambian sus vagones y con qué frecuencia sale.
 
 | Vagón | Qué hace |
 |---|---|
@@ -54,6 +63,9 @@ Cada viaje lleva 4 vagones distintos de los 5*, en un orden al azar.
 | Carga | Deja 3 cajas, rocas o pinchos* al pasar. Nunca hay más de 6 en la cancha* |
 | Blindado | Devuelve la pelota un 10 % más rápida* |
 | Cañón | Lleva dos cañones, uno para cada jugador, y cada uno dispara una vez por viaje. Tiene prioridad sobre las torres del castillo, y si su objetivo se rompe vuelve a intentarlo |
+| Mortero | Lanza 3 bombas* a sitios marcados de la vía del jugador |
+| Ballesta | Dispara un virote recto y rápido a la altura marcada |
+| Dragón | Prende fuego a un tramo de la vía durante 2 segundos* |
 
 Los obstáculos que deja el tren aguantan 2 golpes*. Mientras caen, una sombra crece en el sitio donde van a aterrizar. Un borde dorado que late los distingue del decorado. Nunca caen sobre los raíles de los jugadores*.
 
@@ -74,6 +86,16 @@ Todo disparo, del tren o de una torre, avisa de dónde va a caer con tiempo para
 - Las balas pasan por encima de la pelota sin moverla.
 - Una bala puede apuntar a cualquiera de las dos vagonetas del jugador.
 - Si una bala encuentra un obstáculo, lo rompe y desaparece. El jugador puede cubrirse detrás.
+
+### Armas del tren
+
+En el tren de guerra, cada arma empieza por un jugador distinto. Si le da tiempo, después ataca también al otro. Todas avisan con las dianas y los puntos de los cañones, en el color del jugador amenazado, y cumplen las mismas reglas que las balas salvo en lo que sigue.
+
+| Arma | Aviso | Defensa |
+|---|---|---|
+| Mortero | Tres dianas en la vía, la primera donde está la vagoneta. La primera bomba sale a los 0,6 segundos*, las otras cada 0,5* y cada una tarda 0,95* en caer | Moverse entre las dianas o hacer parry. Los obstáculos no protegen, porque las bombas pasan por encima |
+| Ballesta | Una línea recta a la altura donde está la vagoneta, al menos 1 segundo* antes. El virote sale cuando el vagón llega a esa altura | Moverse, hacer parry o cubrirse detrás de un obstáculo |
+| Dragón | Una línea y dos dianas, una en cada punta del tramo, 1 segundo* antes | No entrar en el tramo. Un parry protege mientras dura, pero no devuelve nada. El escudo apaga el fuego |
 
 ## Power-ups
 
@@ -108,7 +130,7 @@ Cada mapa cabe entero en la pantalla. Se elige uno o se juega al azar.
 ## Modos
 
 - 2 jugadores en el mismo equipo.
-- 1 jugador contra la IA, en fácil, normal o difícil. Cambian el tiempo de reacción, el error al calcular la pelota, el acierto en el parry y la rapidez para esquivar las balas. La IA cumple las mismas reglas que el jugador.
+- 1 jugador contra la IA, en fácil, normal o difícil. Cambian el tiempo de reacción, el error al calcular la pelota, el acierto en el parry y la rapidez para esquivar las balas, las armas del tren y el fuego. La IA cumple las mismas reglas que el jugador.
 - Un modo estilo Arkanoid llegará mucho más adelante y no forma parte de esta versión.
 
 ## Controles

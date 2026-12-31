@@ -53,6 +53,9 @@ Los sprites se dibujan solo con estos colores, de la sombra a la luz. La ilumina
 - Mientras un obstáculo cae, su sombra crece en el suelo. Al aterrizar levanta un anillo de polvo con los tonos de Humo.
 - En la franja de la cancha donde caen los obstáculos no hay agujeros, cráteres ni escombros. En el resto de la cancha son pocos.
 - La señal del tren es una campana de latón en un marco de madera, con un brasero al pie. En reposo cuelga quieta sobre una brasa verde. Con el aviso se balancea y el brasero arde en naranja. Lleva el contorno y los restos de suelo del mapa, como un barril. El semáforo antiguo se conserva en `train_signal.*`, sin usar.
+- Las armas del tren van sobre la plataforma de tablones del cañón, una para cada lado: el mortero es un caldero de hierro con boca de latón, la ballesta es de madera con herrajes de latón y el dragón es una cabeza de hierro negro con cuernos de hueso.
+- El fuego del dragón lo dibuja un shader, `fire`, en píxeles enteros y con los colores de Fuego. Sale estrecho de la boca y se abre al llegar a la vía. No lleva contorno.
+- Todas las armas avisan con la misma línea de puntos y la misma diana. No se inventan marcas nuevas.
 - El humo es una columna de bolas con volumen, en bandas planas y opacas. Se queda atrás, crece y se deshace en trozos. No puede tapar la pelota ni el tren.
 - Las explosiones del gol y de las balas las dibuja un shader, `blast`, como el humo del tren: bolas de fuego que se vuelven humo, tablones, hierros, brasas y una onda en el suelo. No llevan contorno y son iguales en todos los mapas. La del gol se abre hacia la cancha.
 - Una bala que falla deja un cráter con el borde al rojo, que se enfría y desaparece en 3 segundos. Va debajo de las vagonetas y del tren.
@@ -111,13 +114,14 @@ La pantalla mide 960x540 y nada se escala ni se rota fuera de la rejilla de píx
 - Tile: 20x20. Un mapa que llena la pantalla mide 48x27 tiles.
 - Vagoneta: 96x84, con sitio para el parry y los restos.
 - Vagoneta grande: 128x112. Vagoneta del raíl espejo: 80x70.
-- Locomotora: 58x128. Vagones: 56x100, también el del cañón. Señal del tren: 44x56.
-- Pelota: cabeza de unos 24 px, con un núcleo claro de 12 px. La cola llega a unos 90 px a velocidad máxima. Bala de cañón: 16x16.
+- Locomotora: 58x128. Vagones: 56x100, también los de las armas. Señal del tren: 44x56.
+- Pelota: cabeza de unos 24 px, con un núcleo claro de 12 px. La cola llega a unos 90 px a velocidad máxima. Bala de cañón: 16x16. Bomba: 20x20. Virote: 44x14.
 - Power-ups: 24x28, con su sombra. Cada escudo de la fila: 34x42, uno cada 40 px. Barriles y cajas: unos 20x22.
 - Obstáculos: 56x48, con su borde. Su sombra: 48x20. Polvo al aterrizar: 72x36.
 - Explosión y parry: 80x80. Impacto: 56x56. Fogonazo y recogida: 48x48. Diana: 40x36.
 - Humo del tren: lo dibuja un shader, con bolas de 14 a 35 px de ancho. Antorchas: 28x44. Llama: 16x24, con una versión pequeña para los faroles. Celda del calabozo: 84x40. Huesos: 26x16.
 - Torre: plataforma de 92x78, con el cañón en el centro, y frente de 92x46. Cañón: 80x80, con 64 direcciones ya dibujadas. Contrafuerte del castillo: 28x104.
+- Mortero: 36x36. Ballesta: 56x48. Cabeza de dragón: 56x44. Tramo de vía en llamas: 92 px de largo.
 - Cristal en el que rebota la pelota: 50x44, con facetas de un solo tono. Cristal de adorno: 36x30. Losa rota de cada uno: 84x60 y 64x46. Setas: 44x36.
 - Los cristales de la caverna salen de una losa rota: grieta oscura detrás, trozos de piedra delante del pie y vetas en las grietas. El borde de esas piedras usa los tonos de las juntas del suelo, nunca negro. El pie del cristal es más oscuro que la punta. No hay dos iguales juntos.
 - Las setas, las estalagmitas y las piedras de la caverna llevan su sombra de contacto en el sprite. Las setas llevan además una mancha de musgo.
