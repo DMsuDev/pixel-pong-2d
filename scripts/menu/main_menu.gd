@@ -2,6 +2,7 @@ extends Node2D
 ## The title falls without its O, the red cart throws the ball and completes the name.
 
 @export_file("*.tscn") var match_scene: String
+## Leave it empty for a menu without music.
 @export var music: AudioStream
 @export var title_cue: SoundCue
 
@@ -14,7 +15,8 @@ extends Node2D
 
 
 func _ready() -> void:
-	Audio.play_music(music)
+	if music != null:
+		Audio.play_music(music)
 	%TitleBall.hide()
 	%Menu.landed.connect(_on_landed)
 	%TwoPlayers.pressed.connect(_play)
