@@ -1,0 +1,67 @@
+# Estilo de arte
+
+Pixel art medieval de taberna desgastada, visto desde arriba. La piedra es fría, y la madera y el fuego son cálidos.
+Las imágenes de referencia son `.claude/previews/21_F_day.png` y `.claude/previews/21_F_night.png`.
+
+## Paleta
+
+Los sprites se dibujan solo con estos colores, de la sombra a la luz. La iluminación puede teñirlos en pantalla. Las sombras van hacia violeta o azul y las luces hacia dorado.
+
+- Piedra: `#1f1a2b` `#332c42` `#4a4258` `#645b6c` `#82777f` `#a59a94` `#cbbfa9`
+- Madera: `#2e1a2b` `#4b2a34` `#6e3f3a` `#935a42` `#b5784b` `#d49a5c` `#eec07c`
+- Hierro: `#20203a` `#383c5c` `#586484` `#8494a8` `#b6c4c8` `#eef0dc`
+- Hierro negro, locomotora: `#0f0d13` `#1c1a20` `#2c2a30` `#444147` `#6f6a6c` `#b0a89c`
+- Tierra bajo las vías y las tablas rotas: `#17131f` `#241d2b` `#352b38` `#4a3e46` `#625458`
+- Musgo: `#16242a` `#223a34` `#35573d` `#527a45`
+- Rojo, jugador 1: `#4a1236` `#84203f` `#c03a42` `#e8664c` `#f9a06c`
+- Azul, jugador 2: `#1e2058` `#2b438c` `#3b74bc` `#58a8d8` `#a0dce4`
+- Fuego: `#6e1c34` `#b43a2c` `#e86a28` `#f8a53a` `#fcd868` `#fff6cc`
+- Verde: `#1c4040` `#2f7048` `#64a84c` `#b4d868` `#ecf6b0`
+- Tonos intermedios para suelos y ladrillos: `#574e62` `#7f4c3e` `#a2684a` `#ab704a` `#c3884f`
+
+## Reglas
+
+- Cada material se sombrea con su propia familia. Una sombra de madera nunca usa grises de piedra.
+- La luz viene de arriba a la izquierda.
+- Todo lo que se mueve o se puede golpear lleva un contorno de 1 px en `#1f1a2b`. Los suelos no lo llevan.
+- El blanco cálido `#fff6cc` se reserva para lo importante: el núcleo de la pelota, el parry, los golpes y los iconos.
+- La trama de puntos solo une dos bandas de color. No se rellena un área entera con ella, salvo al reaparecer.
+- Rojo y azul identifican a los jugadores. El decorado no los usa en piezas grandes cerca de la cancha.
+- La pelota tiene que ser lo más visible de la pantalla, también sobre la madera clara.
+
+## Volumen y materiales
+
+- Ninguna pieza es un rectángulo de color liso. Cada una tiene altura: biseles, curvas y sombras de unas partes sobre otras.
+- Los objetos se ven desde arriba y un poco de frente, así que enseñan la tapa y la cara delantera.
+- Madera: tablones separados, vetas y tono distinto en cada tabla.
+- Hierro: canto claro arriba y remaches.
+- Tela: pliegues verticales, ribete de latón y emblema.
+- Piedra: bloques con junta oscura y bisel, cada uno de un solo tono. Gemas y cristal: un brillo pequeño arriba a la izquierda.
+- Nada de ruido ni manchas al azar: cada píxel suelto tiene que ser algo reconocible, como un clavo, una veta o musgo.
+- Barriles, cajas y antorchas comparten luz, sombra y contorno con la sala. No pueden parecer pegados encima.
+- Un detalle que no se distingue a tamaño real se quita.
+- El humo es claro y se deshace en trozos. No puede tapar la pelota ni el tren.
+
+## Luz
+
+- Los sprites con volumen llevan un mapa de normales, para que la pelota, las antorchas y las explosiones los iluminen.
+- El fuego, el humo y los destellos no lo llevan, porque la luz no los sombrea.
+- La luz cae en bandas de color planas, sin degradados suaves.
+- Los objetos altos proyectan sombra desde cada antorcha y desde la pelota.
+- Cada vagoneta lleva su propia luz, para que se distinga también de noche.
+
+## Día y noche
+
+- La partida pasa por amanecer, día, atardecer y noche, y vuelve a empezar. La duración del ciclo es ajustable.
+- El sol y la luna entran por las mismas ventanas con rejas. Los rayos giran con la hora y llevan polvo.
+- De día la luz es cálida y las antorchas alumbran poco. De noche todo se enfría y mandan las antorchas y la luna.
+- El cambio es gradual. La pelota, las vagonetas y los marcadores se leen igual de bien a cualquier hora.
+
+## Tamaños
+
+La pantalla mide 640x360 y nada se escala ni se rota fuera de la rejilla de píxeles. Son tamaños de lienzo.
+
+- Vagoneta: 76x66, con sitio para el parry y los restos.
+- Locomotora: 56x126. Vagones: 56x100. Vagón cañón: 112x100.
+- Power-ups: 24x24. Barriles y cajas: unos 20x22.
+- Explosión y parry: 80x80. Humo: 64x64. Impacto: 56x56. Estela: 36x72.
