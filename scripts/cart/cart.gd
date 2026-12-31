@@ -136,6 +136,10 @@ func can_parry() -> bool:
 	return is_working() and (_window_left <= 0.0 or _has_parried) and _wait_left <= 0.0
 
 
+func is_parrying() -> bool:
+	return _window_left > 0.0
+
+
 func is_working() -> bool:
 	return is_present and not is_broken
 

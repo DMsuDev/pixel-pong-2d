@@ -28,6 +28,9 @@ extends Node2D
 ## Nobody aims when the match is over.
 var is_open := true
 
+## Last tick in which a weapon of the train wanted to attack each player.
+var _claims: Dictionary[int, int] = {}
+
 
 func team_of(side: int) -> Team:
 	return left_team if side < 0 else right_team
@@ -38,7 +41,7 @@ func aim(side: int) -> Shot:
 	var carts := team_of(side).working_carts()
 	if not is_open or carts.is_empty():
 		return null
-	return _add(carts.pick_random())
+	return add_shot(shot_scene, carts.pick_random())
 
 
 ## Ends every shot, for the end of the match.
@@ -46,14 +49,22 @@ func close() -> void:
 	is_open = false
 	for shot: Shot in find_children("*", "Shot", false, false):
 		shot.queue_free()
+	for fire: FireZone in find_children("*", "FireZone", false, false):
+		fire.put_out()
 
 
 ## Only one locked or flying shot for each player. The train is only here for a moment, so it goes before the towers.
 func can_lock(shot: Shot) -> bool:
-	if danger(shot.cart.side) != null:
+	if not _is_quiet(shot.cart.side):
 		return false
-	return shot.goes_first or not find_children("*", "Shot", false, false).any(func(other: Shot) -> bool:
+	return shot.goes_first or not _is_claimed(shot.cart.side) and not find_children("*", "Shot", false, false).any(func(other: Shot) -> bool:
 		return other.goes_first and other.stage == Shot.Stage.AIMING and other.cart.side == shot.cart.side)
+
+
+## A weapon of the train asks for its turn against a player. While it waits, the towers wait too.
+func claim(side: int) -> bool:
+	_claims[side] = Engine.get_physics_frames()
+	return is_open and _is_quiet(side) and not team_of(side).working_carts().is_empty()
 
 
 ## The next cannon ball that a player has to avoid, or null.
@@ -93,13 +104,48 @@ func on_fired(shot: Shot) -> void:
 	camera.shake(shot_shake)
 
 
-func _add(cart: Cart) -> Shot:
-	var shot: Shot = shot_scene.instantiate()
+## Fire that closes the stretch of rail where a cart is.
+func add_fire(scene: PackedScene, cart: Cart) -> FireZone:
+	var fire: FireZone = scene.instantiate()
+	fire.cart = cart
+	fire.position = Vector2(cart.global_position.x, cart.global_position.y).round()
+	fire.touched.connect(_on_fire_touched)
+	add_child(fire)
+	return fire
+
+
+func add_shot(scene: PackedScene, cart: Cart) -> Shot:
+	var shot: Shot = scene.instantiate()
+	shot.scene = scene
 	shot.cart = cart
 	shot.arrived.connect(_on_arrived)
 	shot.blocked.connect(_on_blocked)
 	add_child(shot)
 	return shot
+
+
+## Nothing is on its way to this player, so another attack can start.
+func _is_quiet(side: int) -> bool:
+	return danger(side) == null and not find_children("*", "FireZone", false, false).any(func(fire: FireZone) -> bool:
+		return fire.cart.side == side and fire.is_opening())
+
+
+func _is_claimed(side: int) -> bool:
+	return Engine.get_physics_frames() - _claims.get(side, -10) <= 1
+
+
+func _on_fire_touched(fire: FireZone) -> void:
+	var cart := fire.cart
+	if cart.is_parrying():
+		# It protects, but it gives nothing back, so nobody lives in the fire with one parry after another.
+		return
+	if team_of(cart.side).use_shield(cart.global_position.y):
+		add_effect(&"parry", cart.global_position)
+		Audio.play(shield_cue)
+		fire.put_out()
+	elif cart.take_shot() == Cart.ShotResult.BROKEN:
+		_add_blast(hit_blast, cart.global_position)
+		camera.shake(break_shake)
 
 
 func _on_arrived(shot: Shot) -> void:
@@ -143,11 +189,11 @@ func _send_back(shot: Shot) -> void:
 	for other: Shot in find_children("*", "Shot", false, false):
 		if other.cart.side != rival or other.is_queued_for_deletion():
 			continue
-		if other.stage == Shot.Stage.LOCKED:
+		if other.stage == Shot.Stage.LOCKED and other.can_wait:
 			# This one is already coming, so the cannon has to wait.
 			other.stage = Shot.Stage.AIMING
 		elif other.stage == Shot.Stage.FLYING:
 			last = maxf(last, other.time_left)
-	var back := _add(carts.pick_random())
+	var back := add_shot(shot.scene, carts.pick_random())
 	back.aim(Vector2(shot.cart.front(), shot.cart.global_position.y))
 	back.fire(last + gap if last > 0.0 else 0.0)

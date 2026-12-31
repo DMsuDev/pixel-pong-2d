@@ -8,6 +8,7 @@
 ## lights (no light burns the picture), smoke (of the train),
 ## train (warning, and the ball against it),
 ## cars (what each car does, obstacles and crystals), cannon (aim, shots, parry and broken carts),
+## weapons (sorts of trains, mortar, ballista and dragon),
 ## power_ups (the seven of them), maps (every map and the choice in the menu).
 ## No name runs them all.
 extends SceneTree
@@ -29,6 +30,7 @@ const SUITES: Dictionary[String, String] = {
 	"train": "res://tests/test_train.gd",
 	"cars": "res://tests/test_cars.gd",
 	"cannon": "res://tests/test_cannon.gd",
+	"weapons": "res://tests/test_weapons.gd",
 	"power_ups": "res://tests/test_power_ups.gd",
 	"maps": "res://tests/test_maps.gd",
 }

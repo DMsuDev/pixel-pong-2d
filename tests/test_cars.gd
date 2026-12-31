@@ -20,13 +20,13 @@ func _play() -> void:
 
 func _test_choice() -> void:
 	var seen: Dictionary[StringName, bool] = {}
-	for i in 30:
+	for i in 60:
 		_train._wait()
 		var visible_cars := _train.cars.filter(func(car: TrainCar) -> bool: return car.visible)
 		_expect(visible_cars.size(), 4, "choice: four cars behind the engine")
 		for car: TrainCar in visible_cars:
 			seen[car.name] = true
-	_expect(seen.size(), 5, "choice: every car comes sooner or later")
+	_expect(seen.size(), _train.cars.size(), "choice: every car comes sooner or later")
 
 
 func _test_prize() -> void:

@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://ngrt56t8aw2r"]
+
+[ext_resource type="Script" uid="uid://dgcbteucouxkg" path="res://scripts/cannon/fire_zone.gd" id="1"]
+[ext_resource type="Shader" uid="uid://c101bepir1d4" path="res://assets/cannon/fire.gdshader" id="2"]
+[ext_resource type="Material" path="res://assets/effects/glow.tres" id="3"]
+[ext_resource type="Texture2D" uid="uid://cvxeo1pxqvgby" path="res://assets/arena/lights/light_bands.png" id="4"]
+[ext_resource type="SpriteFrames" uid="uid://ctpmendkwgrm5" path="res://assets/cannon/target.tres" id="5"]
+
+[sub_resource type="ShaderMaterial" id="Paint"]
+resource_local_to_scene = true
+shader = ExtResource("2")
+shader_parameter/mouth = Vector2(100, 0)
+shader_parameter/jet = 0.0
+shader_parameter/jet_length = 1.0
+shader_parameter/half_length = 46.0
+shader_parameter/strength = 1.0
+shader_parameter/clock = 0.0
+shader_parameter/wall_radius = 21.0
+shader_parameter/mouth_radius = 6.0
+shader_parameter/jet_radius = 19.0
+shader_parameter/flame_size = 9.0
+shader_parameter/rise_speed = 70.0
+shader_parameter/smoulder = Color(0.431, 0.11, 0.204, 1)
+shader_parameter/red = Color(0.706, 0.227, 0.173, 1)
+shader_parameter/orange = Color(0.91, 0.416, 0.157, 1)
+shader_parameter/amber = Color(0.973, 0.647, 0.227, 1)
+shader_parameter/yellow = Color(0.988, 0.847, 0.408, 1)
+shader_parameter/core = Color(1, 0.965, 0.8, 1)
+
+[node name="FireZone" type="Node2D" unique_id=1193047667 groups=["fires"]]
+material = SubResource("Paint")
+script = ExtResource("1")
+
+[node name="Marks" type="Node2D" parent="." unique_id=1499755506]
+unique_name_in_owner = true
+material = ExtResource("3")
+
+[node name="Top" type="AnimatedSprite2D" parent="Marks" unique_id=567072543]
+unique_name_in_owner = true
+material = ExtResource("3")
+sprite_frames = ExtResource("5")
+animation = &"left"
+
+[node name="Bottom" type="AnimatedSprite2D" parent="Marks" unique_id=307600157]
+unique_name_in_owner = true
+material = ExtResource("3")
+sprite_frames = ExtResource("5")
+animation = &"left"
+
+[node name="Light" type="PointLight2D" parent="." unique_id=1577204506]
+unique_name_in_owner = true
+color = Color(1, 0.68, 0.36, 1)
+energy = 0.6
+texture = ExtResource("4")
+texture_scale = 1.6
+height = 60.0

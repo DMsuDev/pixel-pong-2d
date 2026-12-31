@@ -61,7 +61,7 @@ func _test_sides() -> void:
 	# What the cargo car left would also turn the ball.
 	for obstacle in _root.get_tree().get_nodes_in_group(&"obstacles"):
 		obstacle.free()
-	_train.load_cars(_train.cars.filter(func(car: TrainCar) -> bool: return not car is CargoCar))
+	_train.load_cars(_train.cars.filter(func(car: TrainCar) -> bool: return not car is CargoCar).slice(0, 4))
 	for side: float in [-1.0, 1.0]:
 		for speed: float in [380.0, 800.0]:
 			for degrees: float in [-55.0, 0.0, 55.0]:
@@ -79,7 +79,7 @@ func _test_sides() -> void:
 		_train.speed = 0.0
 		_launch(Vector2(420, _train.position.y + car.position.y), Vector2(400, 0))
 		await _ticks(12)
-		_expect(is_equal_approx(_ball.speed, 440.0 if car.name == &"Armor" else 400.0), true, "%s: speed after it, got %.1f" % [car.name, _ball.speed])
+		_expect(is_equal_approx(_ball.speed, 440.0 if car.type == TrainCar.Type.ARMOR else 400.0), true, "%s: speed after it, got %.1f" % [car.name, _ball.speed])
 		_train.speed = 300.0
 
 

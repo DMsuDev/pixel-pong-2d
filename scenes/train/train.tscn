@@ -10,13 +10,22 @@
 [ext_resource type="SpriteFrames" uid="uid://chi2pgbw1ib3j" path="res://assets/train/train_engine.tres" id="9_ty2mg"]
 [ext_resource type="PackedScene" uid="uid://chuvehwsn7f4e" path="res://scenes/train/smoke.tscn" id="10_er3av"]
 [ext_resource type="PackedScene" uid="uid://d4g0na1veefhj" path="res://scenes/train/armor_car.tscn" id="10_n5jb8"]
+[ext_resource type="PackedScene" uid="uid://biy1otltcmoxs" path="res://scenes/train/ballista_car.tscn" id="c_ballista"]
+[ext_resource type="PackedScene" uid="uid://besx3u54uwvn" path="res://scenes/train/dragon_car.tscn" id="c_dragon"]
+[ext_resource type="PackedScene" uid="uid://c1eq7m2k2ia1u" path="res://scenes/train/mortar_car.tscn" id="c_mortar"]
+[ext_resource type="Script" uid="uid://2yu36et0qblm" path="res://scripts/train/train_kind.gd" id="kind"]
+[ext_resource type="Resource" path="res://assets/train/kinds/cargo.tres" id="k_cargo"]
+[ext_resource type="Resource" path="res://assets/train/kinds/prize.tres" id="k_prize"]
+[ext_resource type="Resource" path="res://assets/train/kinds/tnt.tres" id="k_tnt"]
+[ext_resource type="Resource" path="res://assets/train/kinds/war.tres" id="k_war"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8iy32"]
 size = Vector2(54, 128)
 
 [node name="Train" type="Node2D" unique_id=628492452 node_paths=PackedStringArray("cars")]
 script = ExtResource("1_v58c7")
-cars = [NodePath("Prize"), NodePath("Tnt"), NodePath("Armor"), NodePath("Cargo"), NodePath("Cannon")]
+kinds = Array[ExtResource("kind")]([ExtResource("k_cargo"), ExtResource("k_prize"), ExtResource("k_tnt"), ExtResource("k_war")])
+cars = [NodePath("Prize"), NodePath("Prize2"), NodePath("Tnt"), NodePath("Tnt2"), NodePath("Tnt3"), NodePath("Cargo"), NodePath("Cargo2"), NodePath("Armor"), NodePath("Armor2"), NodePath("Cannon"), NodePath("Mortar"), NodePath("Ballista"), NodePath("Dragon")]
 warning_cue = ExtResource("3_nmy2o")
 
 [node name="Engine" type="AnimatableBody2D" parent="." unique_id=189812319]
@@ -48,6 +57,30 @@ position = Vector2(0, 353)
 
 [node name="Armor" parent="." unique_id=1714771325 instance=ExtResource("10_n5jb8")]
 position = Vector2(0, -51)
+
+[node name="Prize2" parent="." unique_id=2123157149 instance=ExtResource("6_er3av")]
+position = Vector2(0, -152)
+
+[node name="Tnt2" parent="." unique_id=1342487199 instance=ExtResource("7_nmy2o")]
+position = Vector2(0, -253)
+
+[node name="Tnt3" parent="." unique_id=1049724851 instance=ExtResource("7_nmy2o")]
+position = Vector2(0, -354)
+
+[node name="Cargo2" parent="." unique_id=1389241630 instance=ExtResource("8_dmmtq")]
+position = Vector2(0, -455)
+
+[node name="Armor2" parent="." unique_id=907768263 instance=ExtResource("10_n5jb8")]
+position = Vector2(0, -556)
+
+[node name="Mortar" parent="." unique_id=1345789791 instance=ExtResource("c_mortar")]
+position = Vector2(0, -657)
+
+[node name="Ballista" parent="." unique_id=1888796709 instance=ExtResource("c_ballista")]
+position = Vector2(0, -758)
+
+[node name="Dragon" parent="." unique_id=869416138 instance=ExtResource("c_dragon")]
+position = Vector2(0, -859)
 
 [node name="Smoke" parent="." unique_id=4144741 instance=ExtResource("10_er3av")]
 unique_name_in_owner = true

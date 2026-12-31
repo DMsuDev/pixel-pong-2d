@@ -13,6 +13,11 @@ enum Stage { AIMING, LOCKED, FLYING }
 @export_custom(PROPERTY_HINT_NONE, "suffix:s") var shortest_flight := 0.7
 @export_custom(PROPERTY_HINT_NONE, "suffix:px") var radius := 7.0
 
+## How high it flies over the floor. A bomb goes over the obstacles, and a straight shot stays at 0.
+@export_custom(PROPERTY_HINT_NONE, "suffix:px") var arc := 0.0
+## It never goes up or down: it flies along the height from where it leaves.
+@export var is_level := false
+
 @export_group("Warning")
 ## Colors of the player in danger, the left one first.
 @export var colors: Array[Color] = [Color("e8664c"), Color("58a8d8")]
@@ -28,8 +33,11 @@ enum Stage { AIMING, LOCKED, FLYING }
 @export_group("Trail")
 @export var trail_colors: Array[Color] = [Color("978c93"), Color("756b78"), Color("574e62"), Color("332c42")]
 @export_custom(PROPERTY_HINT_NONE, "suffix:px") var trail_distance := 9.0
+@export var shadow_color := Color("1f1a2b")
 
 var stage := Stage.AIMING
+## Scene that it comes from, to send back another one like it.
+var scene: PackedScene
 var cart: Cart
 var from := Vector2.ZERO
 var to := Vector2.ZERO
@@ -37,6 +45,8 @@ var to := Vector2.ZERO
 var time_left := INF
 ## The other cannons wait until this one has shot.
 var goes_first := false
+## Whether it can go back to aiming when another shot comes first.
+var can_wait := true
 
 var _flight_time := 0.0
 var _clock := 0.0
@@ -50,7 +60,8 @@ func _physics_process(delta: float) -> void:
 	_clock += delta
 	if stage == Stage.FLYING:
 		time_left -= delta
-		_meet_obstacles()
+		if arc <= 0.0:
+			_meet_obstacles()
 		if time_left <= 0.0 and is_physics_processing():
 			set_physics_process(false)
 			arrived.emit(self)
@@ -58,14 +69,15 @@ func _physics_process(delta: float) -> void:
 	%Target.visible = is_on
 	%Target.position = to.round()
 	%Bullet.visible = stage == Stage.FLYING
-	%Bullet.position = bullet().round()
+	%Bullet.position = (bullet() - Vector2(0.0, height())).round()
+	%Bullet.flip_h = is_level and to.x < from.x
 	queue_redraw()
 
 
 func _draw() -> void:
 	var color := colors[0 if cart.side < 0 else 1]
 	var way := to - from
-	if %Target.visible:
+	if %Target.visible and arc <= 0.0:
 		var step := way.normalized()
 		var place := fmod(_clock * dot_speed, dot_distance)
 		if stage == Stage.FLYING:
@@ -75,7 +87,11 @@ func _draw() -> void:
 			place += dot_distance
 	if stage != Stage.FLYING:
 		return
-	for i in trail_colors.size():
+	if arc > 0.0:
+		# Its shadow on the floor, smaller when it is high.
+		var size := lerpf(16.0, 8.0, height() / arc)
+		draw_rect(Rect2((bullet() - Vector2(size, size / 2.0) / 2.0).round(), Vector2(size, size / 2.0).round()), shadow_color)
+	for i in trail_colors.size() if arc <= 0.0 else 0:
 		var behind := bullet() - way.normalized() * trail_distance * (i + 1)
 		if from.distance_to(bullet()) > trail_distance * (i + 1):
 			_dot(behind, 6.0 - i, trail_colors[i])
@@ -86,7 +102,9 @@ func _draw() -> void:
 
 func aim(at: Vector2) -> void:
 	from = at
-	to = Vector2(cart.front(), cart.global_position.y)
+	to = Vector2(cart.front(), at.y if is_level else cart.global_position.y)
+	if arc > 0.0:
+		to = cart.global_position
 
 
 func fire(least_time := 0.0) -> void:
@@ -99,6 +117,13 @@ func bullet() -> Vector2:
 	if stage != Stage.FLYING:
 		return from
 	return to.lerp(from, clampf(time_left / _flight_time, 0.0, 1.0))
+
+
+## How high it is over the floor now.
+func height() -> float:
+	if stage != Stage.FLYING:
+		return 0.0
+	return sin(clampf(time_left / _flight_time, 0.0, 1.0) * PI) * arc
 
 
 ## Whether the cart is still where the ball lands.

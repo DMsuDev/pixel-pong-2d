@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://c1eq7m2k2ia1u"]
+
+[ext_resource type="Script" uid="uid://88dq13muwjhf" path="res://scripts/train/mortar_car.gd" id="1"]
+[ext_resource type="SpriteFrames" path="res://assets/train/train_mortar.tres" id="2"]
+[ext_resource type="SpriteFrames" path="res://assets/cannon/mortar.tres" id="3"]
+[ext_resource type="PackedScene" uid="uid://d0ffs6uoa5wsq" path="res://scenes/cannon/bomb.tscn" id="4"]
+[ext_resource type="Resource" path="res://assets/audio/cues/cannon_aim.tres" id="5"]
+[ext_resource type="Resource" path="res://assets/audio/cues/cannon_shot.tres" id="6"]
+
+[sub_resource type="RectangleShape2D" id="Box"]
+size = Vector2(50, 102)
+
+[node name="MortarCar" type="AnimatableBody2D" unique_id=974664392]
+collision_layer = 8
+collision_mask = 0
+sync_to_physics = false
+script = ExtResource("1")
+bomb_scene = ExtResource("4")
+aim_cue = ExtResource("5")
+shot_cue = ExtResource("6")
+aim_from = -150.0
+aim_until = 120.0
+type = 5
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=849920677]
+unique_name_in_owner = true
+sprite_frames = ExtResource("2")
+animation = &"idle"
+
+[node name="Shape" type="CollisionShape2D" parent="." unique_id=1294115627]
+shape = SubResource("Box")
+
+[node name="LeftGun" type="AnimatedSprite2D" parent="." unique_id=2113314999]
+unique_name_in_owner = true
+position = Vector2(0, -24)
+sprite_frames = ExtResource("3")
+animation = &"idle"
+
+[node name="RightGun" type="AnimatedSprite2D" parent="." unique_id=776675024]
+unique_name_in_owner = true
+position = Vector2(0, 15)
+sprite_frames = ExtResource("3")
+animation = &"idle"
