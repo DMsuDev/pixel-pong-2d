@@ -62,7 +62,7 @@ Los sprites se dibujan solo con estos colores, de la sombra a la luz. La ilumina
 - Las antorchas azules (`torch_cold`) son del calabozo y van junto a las ventanas y las celdas.
 - Si algún día hay resplandor (glow), su intensidad queda por debajo de 0.3 y su umbral en 1.1 o más.
 - La luz cae en bandas de color planas, sin degradados suaves.
-- Los objetos altos proyectan sombra desde cada antorcha y desde la pelota.
+- Los objetos altos proyectan sombra desde cada antorcha y desde la pelota. La sombra empieza detrás del objeto, que sigue iluminado, y quita el 60 % de esa luz. Su silueta está en los recursos `blocker_*`. Las setas, los taburetes, las calaveras, los pinchos y las vagonetas rotas son bajos y no dan sombra.
 - Las luces fijas nunca están quietas: la antorcha tiembla, la lava respira despacio y cada cristal late a su ritmo. Solo bajan desde su energía, nunca la superan, y no hay destellos bruscos.
 - Un bloque de tiles recibe 16 luces como mucho. Si un mapa tiene más, se baja el `Rendering Quadrant Size` de sus capas para que ninguna se pierda.
 - Cada vagoneta lleva una luz suave, de energía 0.4, para que se distinga también de noche.
