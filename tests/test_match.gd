@@ -26,6 +26,7 @@ func run(root: Node) -> Array[String]:
 
 func _play() -> void:
 	await _test_cart()
+	await _test_turning_back()
 	await _test_angles()
 	await _test_side_hit()
 	await _test_limits()
@@ -37,18 +38,55 @@ func _play() -> void:
 func _test_cart() -> void:
 	await _start(false)
 	var cart: Cart = _game.get_node("%CartRed")
+	cart.position.y = cart.rail_top
 	Input.action_press("p1_down")
 	var from := cart.position.y
-	await _ticks(24)
-	_expect(cart.position.y - from > 60.0, true, "cart: reaches its speed at once")
-	await _ticks(120)
-	_expect(cart.position.y, cart.rail_bottom, "cart: stops at the end of the rail")
+	await _ticks(12)
+	_expect(cart.position.y - from < 15.0, true, "cart: has weight when it starts")
+	await _ticks(30)
+	Input.action_release("p1_down")
+	from = cart.position.y
+	await _ticks(60)
+	_expect(absf(cart.position.y - from - 63.0) < 6.0, true, "cart: rolls about 60 px, got %.1f" % (cart.position.y - from))
+	_expect(cart.is_skidding, false, "cart: rolling makes no sparks")
+	Input.action_press("p1_down")
+	await _ticks(200)
+	_expect(cart.position.y, cart.rail_bottom, "cart: rests at the end of the rail")
 	Input.action_release("p1_down")
 	Input.action_press("p1_up")
 	await _ticks(200)
-	_expect(cart.position.y, cart.rail_top, "cart: stops at the top of the rail")
+	_expect(cart.position.y, cart.rail_top, "cart: rests at the top of the rail")
 	Input.action_release("p1_up")
 	_expect(_game.get_node("%CartBlue").position.y, 290.0, "cart: the other player does not move")
+	await _stop()
+
+
+func _test_turning_back() -> void:
+	await _start(false)
+	var cart: Cart = _game.get_node("%CartRed")
+	for run_up: int in [8, 40]:
+		cart.position.y = cart.rail_top
+		Input.action_press("p1_down")
+		await _ticks(run_up)
+		Input.action_release("p1_down")
+		Input.action_press("p1_up")
+		await _ticks(3)
+		_expect(cart.get_node("%Sparks").emitting, run_up == 40, "turn: sparks only when it is fast, %d ticks" % run_up)
+		var from := cart.position.y
+		await _ticks(20)
+		_expect(cart.get_node("%Sparks").emitting, false, "turn: the sparks end")
+		if run_up == 40:
+			_expect(cart.position.y > from, true, "turn: slides before it goes back")
+		Input.action_release("p1_up")
+		await _ticks(60)
+	# Released before the end, it bounces a little and never leaves the rail.
+	cart.position.y = cart.rail_bottom - 80.0
+	Input.action_press("p1_down")
+	await _until(func() -> bool: return cart.position.y == cart.rail_bottom, 100)
+	Input.action_release("p1_down")
+	await _ticks(8)
+	var back := cart.rail_bottom - cart.position.y
+	_expect(back > 1.0 and back < 10.0, true, "end: a short bounce, got %.1f" % back)
 	await _stop()
 
 
@@ -80,7 +118,7 @@ func _test_side_hit() -> void:
 			var way := 1.0 if from == cart.rail_top else -1.0
 			cart.position.y = 290.0 - way * 60.0
 			Input.action_press("p1_down" if way > 0 else "p1_up")
-			await _ticks(10)
+			await _ticks(30)
 			_launch(Vector2(x, cart.position.y + way * 41.0), Vector2(-380.0, 0.0))
 			await _ticks(20)
 			_expect(ball.velocity.x > 0.0, true, "side hit at %s, way %s: the ball goes back" % [x, way])

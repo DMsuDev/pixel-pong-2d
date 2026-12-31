@@ -26,7 +26,9 @@ Los valores con asterisco (*) son puntos de partida que hay que ajustar jugando.
 
 ## Vagoneta
 
-- Sube y baja por su raíl a 420 px/s*, con arranque y frenada muy cortos.
+- Sube y baja por su raíl a 420 px/s*, con el peso de un vagón: tarda 0,3 segundos* en alcanzar esa velocidad y rueda unos 60 px* al soltar la tecla.
+- Al cambiar de sentido, primero frena. Si iba rápido, las ruedas sueltan chispas.
+- En los extremos del raíl da un rebote corto.
 - Tiene dos estados: entera y rota. Cuando se rompe, la portería queda expuesta hasta que reaparece, a los 3 segundos*.
 - Al reaparecer, ningún ataque la puede romper durante 1 segundo*.
 

@@ -14,8 +14,6 @@ extends Node
 @export_group("Style")
 ## Hits away from the middle of the cart on purpose, to send the ball up or down.
 @export_custom(PROPERTY_HINT_NONE, "suffix:px") var aim := 20.0
-## Distance at which it starts to brake.
-@export_custom(PROPERTY_HINT_NONE, "suffix:px") var brake_distance := 20.0
 
 var _heading := Vector2.ZERO
 var _time_to_react := 0.0
@@ -37,7 +35,7 @@ func _physics_process(delta: float) -> void:
 		_time_to_react -= delta
 		if _time_to_react <= 0.0:
 			_decide()
-	cart.steering = (_target - cart.position.y) / brake_distance
+	cart.steering = cart.steering_to(_target)
 	if _will_parry and _time_to_arrive() < cart.parry_window / 2.0:
 		_will_parry = false
 		cart.parry()
