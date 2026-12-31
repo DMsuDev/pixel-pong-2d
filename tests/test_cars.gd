@@ -91,7 +91,7 @@ func _test_obstacle() -> void:
 		if degrees == 0.0:
 			_expect(_ball.velocity.x < 0.0, true, "obstacle: the ball goes back")
 			_expect(obstacle.get_node("%Sprite").animation, &"cracked", "obstacle: cracks first")
-			_expect(obstacle.get_node("%Rim").animation, &"cracked", "obstacle: its border cracks too")
+			_expect(obstacle.get_node("%Glint").animation, &"cracked", "obstacle: its reflection takes the cracked shape")
 	await _ticks(2)
 	_expect(is_instance_valid(obstacle), false, "obstacle: breaks with the second hit")
 

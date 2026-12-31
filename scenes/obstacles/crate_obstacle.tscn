@@ -6,13 +6,10 @@
 [ext_resource type="Resource" path="res://assets/audio/cues/obstacle_hit.tres" id="4_1rdir"]
 [ext_resource type="Resource" path="res://assets/audio/cues/obstacle_break.tres" id="5_mmgqm"]
 [ext_resource type="SpriteFrames" uid="uid://doylfaims22mv" path="res://assets/obstacles/crate.tres" id="6_dc6r5"]
-[ext_resource type="Texture2D" path="res://assets/obstacles/obstacle_shadow.png" id="shadow"]
-[ext_resource type="SpriteFrames" path="res://assets/obstacles/crate_rim.tres" id="rim"]
+[ext_resource type="Material" path="res://assets/obstacles/glint.tres" id="8_mmgqm"]
 [ext_resource type="Texture2D" uid="uid://cvxeo1pxqvgby" path="res://assets/arena/lights/light_bands.png" id="light"]
 [ext_resource type="Script" uid="uid://dxod0pbvh6t3a" path="res://scripts/arena/living_light.gd" id="living"]
-
-[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_rim"]
-light_mode = 1
+[ext_resource type="Texture2D" uid="uid://bm4c1gwofyvmu" path="res://assets/obstacles/obstacle_shadow.png" id="shadow"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fmpbv"]
 size = Vector2(28, 28)
@@ -26,7 +23,7 @@ land_cue = ExtResource("3_n0iti")
 hit_cue = ExtResource("4_1rdir")
 break_cue = ExtResource("5_mmgqm")
 
-[node name="Shadow" type="Sprite2D" parent="."]
+[node name="Shadow" type="Sprite2D" parent="." unique_id=469216514]
 unique_name_in_owner = true
 position = Vector2(0, 13)
 texture = ExtResource("shadow")
@@ -37,14 +34,14 @@ unique_name_in_owner = true
 sprite_frames = ExtResource("6_dc6r5")
 animation = &"idle"
 
-[node name="Rim" type="AnimatedSprite2D" parent="Sprite"]
+[node name="Glint" type="AnimatedSprite2D" parent="Sprite" unique_id=143869289]
 unique_name_in_owner = true
-material = SubResource("CanvasItemMaterial_rim")
-sprite_frames = ExtResource("rim")
+material = ExtResource("8_mmgqm")
+sprite_frames = ExtResource("6_dc6r5")
 animation = &"idle"
 autoplay = "idle"
 
-[node name="Light" type="PointLight2D" parent="."]
+[node name="Light" type="PointLight2D" parent="." unique_id=1121841803]
 color = Color(1, 0.8392157, 0.52156866, 1)
 energy = 0.5
 texture = ExtResource("light")
