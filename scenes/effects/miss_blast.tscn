@@ -1,0 +1,36 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/effects/blast.gd" id="1"]
+[ext_resource type="Shader" path="res://assets/effects/blast.gdshader" id="2"]
+[ext_resource type="Texture2D" path="res://assets/arena/lights/light_bands.png" id="3"]
+
+[sub_resource type="ShaderMaterial" id="Paint"]
+resource_local_to_scene = true
+shader = ExtResource("2")
+shader_parameter/burning = 0.22
+
+[node name="MissBlast" type="Node2D"]
+material = SubResource("Paint")
+script = ExtResource("1")
+life = 0.75
+puffs = 8
+reach = 18.0
+small_puff = 6.0
+big_puff = 11.0
+embers = 5
+planks = 0
+irons = 0
+stones = 9
+piece_reach = 44.0
+jump = 20.0
+wave_reach = 30.0
+wave_time = 0.22
+
+[node name="Light" type="PointLight2D" parent="."]
+unique_name_in_owner = true
+visible = false
+color = Color(1, 0.68, 0.36, 1)
+energy = 0.0
+texture = ExtResource("3")
+texture_scale = 2.0
+height = 60.0

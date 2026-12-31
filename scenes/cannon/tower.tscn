@@ -3,15 +3,27 @@
 [ext_resource type="Script" uid="uid://b0a7b664nhaui" path="res://scripts/cannon/tower.gd" id="1_qvq24"]
 [ext_resource type="Texture2D" uid="uid://nywuntcq3pnx" path="res://assets/cannon/tower.png" id="2_cgs65"]
 [ext_resource type="Texture2D" uid="uid://by1x3akru1k53" path="res://assets/cannon/tower_n.png" id="3_aysfx"]
+[ext_resource type="Texture2D" path="res://assets/cannon/tower_front.png" id="5_front"]
+[ext_resource type="Texture2D" path="res://assets/cannon/tower_front_n.png" id="6_front"]
 [ext_resource type="PackedScene" uid="uid://dpexe8xxy1pc0" path="res://scenes/cannon/cannon.tscn" id="4_o8sis"]
 
 [sub_resource type="CanvasTexture" id="CanvasTexture_pswhm"]
 diffuse_texture = ExtResource("2_cgs65")
 normal_texture = ExtResource("3_aysfx")
 
+[sub_resource type="CanvasTexture" id="CanvasTexture_front"]
+diffuse_texture = ExtResource("5_front")
+normal_texture = ExtResource("6_front")
+
 [node name="Tower" type="Node2D" unique_id=2138973596]
 use_parent_material = true
 script = ExtResource("1_qvq24")
+
+[node name="Front" type="Sprite2D" parent="."]
+unique_name_in_owner = true
+use_parent_material = true
+position = Vector2(0, 58)
+texture = SubResource("CanvasTexture_front")
 
 [node name="Base" type="Sprite2D" parent="." unique_id=908873205]
 use_parent_material = true

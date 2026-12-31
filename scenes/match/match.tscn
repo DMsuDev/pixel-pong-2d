@@ -1,5 +1,12 @@
 [gd_scene format=3 uid="uid://dd7b3utyc0b5c"]
 
+[ext_resource type="PackedScene" path="res://scenes/match/shield_wall_red.tscn" id="wall_red"]
+[ext_resource type="PackedScene" path="res://scenes/match/shield_wall_blue.tscn" id="wall_blue"]
+[ext_resource type="PackedScene" path="res://scenes/effects/goal_blast.tscn" id="goal_blast"]
+[ext_resource type="PackedScene" path="res://scenes/effects/hit_blast.tscn" id="hit_blast"]
+[ext_resource type="PackedScene" path="res://scenes/effects/miss_blast.tscn" id="miss_blast"]
+[ext_resource type="PackedScene" path="res://scenes/effects/crater.tscn" id="crater"]
+[ext_resource type="Script" path="res://scripts/arena/prop_group.gd" id="prop_group"]
 [ext_resource type="Script" uid="uid://fv4jasqriwgq" path="res://scripts/match/ai_level.gd" id="3_xtdla"]
 [ext_resource type="PackedScene" uid="uid://co4houfi4l4wt" path="res://scenes/arena/dungeon.tscn" id="8_jck11"]
 [ext_resource type="PackedScene" uid="uid://cnjt24aigc45i" path="res://scenes/arena/castle.tscn" id="9_f283n"]
@@ -19,8 +26,6 @@
 [ext_resource type="Script" uid="uid://y6fh7j52427n" path="res://scripts/match/team.gd" id="33_kyeld"]
 [ext_resource type="SpriteFrames" uid="uid://d3xnks0bo73dr" path="res://assets/carts/cart_red_small.tres" id="34_acp8w"]
 [ext_resource type="SpriteFrames" uid="uid://ds75ui2f5q4ad" path="res://assets/carts/cart_red.tres" id="35_xbydy"]
-[ext_resource type="Material" path="res://assets/effects/glow.tres" id="36_j12iq"]
-[ext_resource type="SpriteFrames" uid="uid://bonrbncb7o8f1" path="res://assets/power_ups/shield_wall.tres" id="37_5yo2d"]
 [ext_resource type="SpriteFrames" uid="uid://1g4ele41fukf" path="res://assets/carts/cart_blue_small.tres" id="38_02r5n"]
 [ext_resource type="SpriteFrames" uid="uid://n1gvorkfhns8" path="res://assets/carts/cart_blue.tres" id="39_275j6"]
 [ext_resource type="Script" uid="uid://cs4dv45e5fe51" path="res://scripts/cannon/shots.gd" id="40_3pf0p"]
@@ -69,6 +74,7 @@ size = Vector2(54, 58)
 [node name="Match" type="Node2D" unique_id=2028581257]
 script = ExtResource("match")
 effect_scene = ExtResource("fx")
+goal_blast = ExtResource("goal_blast")
 ai_levels = Array[ExtResource("3_xtdla")]([ExtResource("easy"), ExtResource("normal"), ExtResource("hard")])
 map_scenes = Array[PackedScene]([ExtResource("tavern"), ExtResource("8_jck11"), ExtResource("9_f283n"), ExtResource("10_ik8nd")])
 ball_scene = ExtResource("ball")
@@ -140,21 +146,24 @@ position = Vector2(480, -532)
 
 [node name="Signals" type="Node2D" parent="." unique_id=1418341618]
 unique_name_in_owner = true
+script = ExtResource("prop_group")
 
 [node name="TopLeft" parent="Signals" unique_id=2130609007 node_paths=PackedStringArray("train") instance=ExtResource("13_8xhb3")]
-position = Vector2(434, 112)
+position = Vector2(434, 118)
 train = NodePath("../../Train")
 
 [node name="TopRight" parent="Signals" unique_id=1825186495 node_paths=PackedStringArray("train") instance=ExtResource("13_8xhb3")]
-position = Vector2(526, 112)
+position = Vector2(526, 118)
+flip_h = true
 train = NodePath("../../Train")
 
 [node name="BottomLeft" parent="Signals" unique_id=1498136655 node_paths=PackedStringArray("train") instance=ExtResource("13_8xhb3")]
-position = Vector2(434, 472)
+position = Vector2(434, 466)
 train = NodePath("../../Train")
 
 [node name="BottomRight" parent="Signals" unique_id=1381663735 node_paths=PackedStringArray("train") instance=ExtResource("13_8xhb3")]
-position = Vector2(526, 472)
+position = Vector2(526, 466)
+flip_h = true
 train = NodePath("../../Train")
 
 [node name="PlayerOne" type="Node" parent="." unique_id=76079579 node_paths=PackedStringArray("team")]
@@ -235,12 +244,8 @@ shape = SubResource("RectangleShape2D_5gud3")
 big_frames = ExtResource("35_xbydy")
 big_shape = SubResource("RectangleShape2D_we2j4")
 
-[node name="ShieldWall" type="AnimatedSprite2D" parent="RedTeam" unique_id=1133626798]
-material = ExtResource("36_j12iq")
+[node name="ShieldWall" parent="RedTeam" unique_id=1133626798 instance=ExtResource("wall_red")]
 position = Vector2(72, 290)
-sprite_frames = ExtResource("37_5yo2d")
-animation = &"idle"
-autoplay = "idle"
 
 [node name="BlueTeam" type="Node2D" parent="." unique_id=1823694590 node_paths=PackedStringArray("cart", "mirror_cart", "shield_wall")]
 unique_name_in_owner = true
@@ -256,17 +261,13 @@ shape = SubResource("RectangleShape2D_rj6x8")
 big_frames = ExtResource("39_275j6")
 big_shape = SubResource("RectangleShape2D_1tkxk")
 
-[node name="ShieldWall" type="AnimatedSprite2D" parent="BlueTeam" unique_id=1495315504]
-material = ExtResource("36_j12iq")
+[node name="ShieldWall" parent="BlueTeam" unique_id=1495315504 instance=ExtResource("wall_blue")]
 position = Vector2(888, 290)
-sprite_frames = ExtResource("37_5yo2d")
-animation = &"idle"
-autoplay = "idle"
 
 [node name="Balls" type="Node2D" parent="." unique_id=925607446]
 unique_name_in_owner = true
 
-[node name="Shots" type="Node2D" parent="." unique_id=170113708 node_paths=PackedStringArray("left_team", "right_team", "camera") groups=["shots"]]
+[node name="Shots" type="Node2D" parent="." unique_id=170113708 node_paths=PackedStringArray("floor_layer", "left_team", "right_team", "camera") groups=["shots"]]
 unique_name_in_owner = true
 z_index = 2
 script = ExtResource("40_3pf0p")
@@ -274,6 +275,10 @@ left_team = NodePath("../RedTeam")
 right_team = NodePath("../BlueTeam")
 shot_scene = ExtResource("41_6pkwk")
 effect_scene = ExtResource("fx")
+hit_blast = ExtResource("hit_blast")
+miss_blast = ExtResource("miss_blast")
+crater_scene = ExtResource("crater")
+floor_layer = NodePath("../Items")
 camera = NodePath("../Camera")
 parry_cue = ExtResource("parry")
 shield_cue = ExtResource("13_tdk84")

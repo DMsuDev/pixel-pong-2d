@@ -1,5 +1,6 @@
 [gd_scene format=4 uid="uid://bf4srogcdygwx"]
 
+[ext_resource type="Material" path="res://assets/arena/tiles/rail.tres" id="rail"]
 [ext_resource type="Script" uid="uid://be3q8i0blqkd4" path="res://scripts/arena/arena.gd" id="1_i1a81"]
 [ext_resource type="TileSet" uid="uid://cwdhctf63rffj" path="res://assets/arena/tiles/cavern.tres" id="2_llgrx"]
 [ext_resource type="Material" path="res://assets/arena/tiles/cave_face.tres" id="3_8m4h7"]
@@ -10,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://w6yx1v48xr3m" path="res://scenes/arena/props/pickaxe.tscn" id="5_kql4j"]
 [ext_resource type="Material" path="res://assets/arena/tiles/cave_ledge.tres" id="6_78p6k"]
 [ext_resource type="PackedScene" uid="uid://ppymideme702" path="res://scenes/arena/props/crate.tscn" id="6_ki1q8"]
+[ext_resource type="Material" path="res://assets/arena/tiles/chains.tres" id="7_42rke"]
 [ext_resource type="Material" path="res://assets/arena/tiles/cave_wall.tres" id="7_eyixf"]
 [ext_resource type="PackedScene" uid="uid://cvrt6u8rwntfi" path="res://scenes/arena/props/barrel.tscn" id="7_n0vo5"]
 [ext_resource type="PackedScene" uid="uid://b40al5b7urn1u" path="res://scenes/arena/props/skull.tscn" id="8_p4wb5"]
@@ -23,7 +25,7 @@
 [ext_resource type="PackedScene" uid="uid://dqfqonrfv65t7" path="res://scenes/arena/props/shard_ice.tscn" id="12_1nmuh"]
 [ext_resource type="PackedScene" uid="uid://cxd4w3jn1shj3" path="res://scenes/arena/props/shard_violet.tscn" id="13_cgfar"]
 [ext_resource type="PackedScene" uid="uid://2b36og1xde0x" path="res://scenes/arena/props/rocks.tscn" id="14_8m4h7"]
-[ext_resource type="PackedScene" uid="uid://bjqvwo3wqpgo3" path="res://scenes/arena/props/torch.tscn" id="14_eyixf"]
+[ext_resource type="PackedScene" path="res://scenes/arena/props/torch_cavern.tscn" id="14_eyixf"]
 [ext_resource type="Texture2D" uid="uid://cvxeo1pxqvgby" path="res://assets/arena/lights/light_bands.png" id="16_kql4j"]
 [ext_resource type="Resource" uid="uid://c2m3ogdciqnwf" path="res://assets/arena/lights/cavern_cycle.tres" id="18_78p6k"]
 [ext_resource type="Script" uid="uid://dxod0pbvh6t3a" path="res://scripts/arena/living_light.gd" id="22_eyixf"]
@@ -53,7 +55,7 @@ tile_set = ExtResource("2_llgrx")
 rendering_quadrant_size = 6
 
 [node name="Details" type="TileMapLayer" parent="." unique_id=1357655707]
-tile_map_data = PackedByteArray("AAAmAAUAAAADABYAAAAKAA8AAAAFABYAAAAUAAkAAAAGABYAAAAdABAAAAAGABYAAAAmAAwAAAAFABYAAAANABQAAAAEABYAAAAhAAoAAAAEABYAAAAJAAwAAAAHABYAAAAlABAAAAAIABYAAAADAAgAAAABABYAAAAsABUAAAACABYAAAASAAUAAAAAABYAAAA=")
+tile_map_data = PackedByteArray("AAAmAAUAAAADABYAAAAKAA8AAAAFABYAAAAmAAwAAAAFABYAAAANABQAAAAEABYAAAAhAAoAAAAEABYAAAAJAAwAAAAHABYAAAAlABAAAAAIABYAAAADAAgAAAABABYAAAAsABUAAAACABYAAAASAAUAAAAAABYAAAA=")
 tile_set = ExtResource("2_llgrx")
 
 [node name="Liquid" type="TileMapLayer" parent="." unique_id=1948246928]
@@ -82,11 +84,14 @@ unique_name_in_owner = true
 visible = false
 
 [node name="Rails" type="TileMapLayer" parent="MirrorRails" unique_id=1874883185]
+material = ExtResource("rail")
 tile_map_data = PackedByteArray("AAAMAAYAAgAEAAAAAAANAAYAAgAFAAAAAAAMAAcAAgAAAAAAAAANAAcAAgABAAAAAAAMAAgAAgAAAAAAAAANAAgAAgABAAAAAAAMAAkAAgAAAAAAAAANAAkAAgABAAAAAAAMAAoAAgAAAAAAAAANAAoAAgABAAAAAAAMAAsAAgAAAAAAAAANAAsAAgABAAAAAAAMAAwAAgAAAAAAAAANAAwAAgABAAAAAAAMAA0AAgAAAAAAAAANAA0AAgABAAAAAAAMAA4AAgACAAAAAAANAA4AAgADAAAAAAAMAA8AAgAAAAAAAAANAA8AAgABAAAAAAAMABAAAgAAAAAAAAANABAAAgABAAAAAAAMABEAAgAAAAAAAAANABEAAgABAAAAAAAMABIAAgAAAAAAAAANABIAAgABAAAAAAAMABMAAgAAAAAAAAANABMAAgABAAAAAAAMABQAAgAAAAAAAAANABQAAgABAAAAAAAMABUAAgAAAAAAAAANABUAAgABAAAAAAAMABYAAgAGAAAAAAANABYAAgAHAAAAAAAiAAYAAgAEAAAAAAAjAAYAAgAFAAAAAAAiAAcAAgAAAAAAAAAjAAcAAgABAAAAAAAiAAgAAgAAAAAAAAAjAAgAAgABAAAAAAAiAAkAAgAAAAAAAAAjAAkAAgABAAAAAAAiAAoAAgAAAAAAAAAjAAoAAgABAAAAAAAiAAsAAgAAAAAAAAAjAAsAAgABAAAAAAAiAAwAAgAAAAAAAAAjAAwAAgABAAAAAAAiAA0AAgAAAAAAAAAjAA0AAgABAAAAAAAiAA4AAgACAAAAAAAjAA4AAgADAAAAAAAiAA8AAgAAAAAAAAAjAA8AAgABAAAAAAAiABAAAgAAAAAAAAAjABAAAgABAAAAAAAiABEAAgAAAAAAAAAjABEAAgABAAAAAAAiABIAAgAAAAAAAAAjABIAAgABAAAAAAAiABMAAgAAAAAAAAAjABMAAgABAAAAAAAiABQAAgAAAAAAAAAjABQAAgABAAAAAAAiABUAAgAAAAAAAAAjABUAAgABAAAAAAAiABYAAgAGAAAAAAAjABYAAgAHAAAAAAA=")
 tile_set = ExtResource("2_llgrx")
 rendering_quadrant_size = 6
 
 [node name="Chains" type="TileMapLayer" parent="MirrorRails" unique_id=893500190]
+unique_name_in_owner = true
+material = ExtResource("7_42rke")
 position = Vector2(10, 0)
 tile_map_data = PackedByteArray("AAAFAAYAAgAFAAEAAAAMAAYAAgAFAAEAAAAFAAcAAgAFAAEAAAAMAAcAAgAFAAEAAAAFAAgAAgAFAAEAAAAMAAgAAgAFAAEAAAAFAAkAAgAFAAEAAAAMAAkAAgAFAAEAAAAFAAoAAgAFAAEAAAAMAAoAAgAFAAEAAAAFAAsAAgAFAAEAAAAMAAsAAgAFAAEAAAAFAAwAAgAFAAEAAAAMAAwAAgAFAAEAAAAFAA0AAgAFAAEAAAAMAA0AAgAFAAEAAAAFAA4AAgAFAAEAAAAMAA4AAgAFAAEAAAAFAA8AAgAFAAEAAAAMAA8AAgAFAAEAAAAFABAAAgAFAAEAAAAMABAAAgAFAAEAAAAFABEAAgAFAAEAAAAMABEAAgAFAAEAAAAFABIAAgAFAAEAAAAMABIAAgAFAAEAAAAFABMAAgAFAAEAAAAMABMAAgAFAAEAAAAFABQAAgAFAAEAAAAMABQAAgAFAAEAAAAFABUAAgAFAAEAAAAMABUAAgAFAAEAAAAFABYAAgAFAAEAAAAMABYAAgAFAAEAAAAGAAUAAgAGAAEAAAAHAAUAAgAGAAEAAAAIAAUAAgAGAAEAAAAJAAUAAgAGAAEAAAAKAAUAAgAGAAEAAAALAAUAAgAGAAEAAAAFAAUAAgAHAAEAAAAMAAUAAgAHAAEAAAAGABcAAgAGAAEAAAAHABcAAgAGAAEAAAAIABcAAgAGAAEAAAAJABcAAgAGAAEAAAAKABcAAgAGAAEAAAALABcAAgAGAAEAAAAFABcAAgAHAAEAAAAMABcAAgAHAAEAAAAiAAYAAgAFAAEAAAApAAYAAgAFAAEAAAAiAAcAAgAFAAEAAAApAAcAAgAFAAEAAAAiAAgAAgAFAAEAAAApAAgAAgAFAAEAAAAiAAkAAgAFAAEAAAApAAkAAgAFAAEAAAAiAAoAAgAFAAEAAAApAAoAAgAFAAEAAAAiAAsAAgAFAAEAAAApAAsAAgAFAAEAAAAiAAwAAgAFAAEAAAApAAwAAgAFAAEAAAAiAA0AAgAFAAEAAAApAA0AAgAFAAEAAAAiAA4AAgAFAAEAAAApAA4AAgAFAAEAAAAiAA8AAgAFAAEAAAApAA8AAgAFAAEAAAAiABAAAgAFAAEAAAApABAAAgAFAAEAAAAiABEAAgAFAAEAAAApABEAAgAFAAEAAAAiABIAAgAFAAEAAAApABIAAgAFAAEAAAAiABMAAgAFAAEAAAApABMAAgAFAAEAAAAiABQAAgAFAAEAAAApABQAAgAFAAEAAAAiABUAAgAFAAEAAAApABUAAgAFAAEAAAAiABYAAgAFAAEAAAApABYAAgAFAAEAAAAjAAUAAgAGAAEAAAAkAAUAAgAGAAEAAAAlAAUAAgAGAAEAAAAmAAUAAgAGAAEAAAAnAAUAAgAGAAEAAAAoAAUAAgAGAAEAAAAiAAUAAgAHAAEAAAApAAUAAgAHAAEAAAAjABcAAgAGAAEAAAAkABcAAgAGAAEAAAAlABcAAgAGAAEAAAAmABcAAgAGAAEAAAAnABcAAgAGAAEAAAAoABcAAgAGAAEAAAAiABcAAgAHAAEAAAApABcAAgAHAAEAAAA=")
 tile_set = ExtResource("2_llgrx")
@@ -99,6 +104,7 @@ tile_set = ExtResource("2_llgrx")
 rendering_quadrant_size = 6
 
 [node name="Props" type="Node2D" parent="." unique_id=1358235707]
+unique_name_in_owner = true
 material = ExtResource("9_78p6k")
 script = ExtResource("9_58r5a")
 ground = ExtResource("10_42rke")

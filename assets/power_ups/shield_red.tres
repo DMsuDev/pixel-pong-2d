@@ -1,0 +1,117 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/power_ups/shield_red.png" id="1"]
+[ext_resource type="Texture2D" path="res://assets/power_ups/shield_red_n.png" id="2"]
+
+[sub_resource type="CanvasTexture" id="Sheet"]
+diffuse_texture = ExtResource("1")
+normal_texture = ExtResource("2")
+
+[sub_resource type="AtlasTexture" id="Frame_0"]
+atlas = SubResource("Sheet")
+region = Rect2(0, 0, 34, 42)
+
+[sub_resource type="AtlasTexture" id="Frame_1"]
+atlas = SubResource("Sheet")
+region = Rect2(34, 0, 34, 42)
+
+[sub_resource type="AtlasTexture" id="Frame_2"]
+atlas = SubResource("Sheet")
+region = Rect2(68, 0, 34, 42)
+
+[sub_resource type="AtlasTexture" id="Frame_3"]
+atlas = SubResource("Sheet")
+region = Rect2(102, 0, 34, 42)
+
+[sub_resource type="AtlasTexture" id="Frame_4"]
+atlas = SubResource("Sheet")
+region = Rect2(136, 0, 34, 42)
+
+[sub_resource type="AtlasTexture" id="Frame_5"]
+atlas = SubResource("Sheet")
+region = Rect2(170, 0, 34, 42)
+
+[sub_resource type="AtlasTexture" id="Frame_6"]
+atlas = SubResource("Sheet")
+region = Rect2(204, 0, 34, 42)
+
+[sub_resource type="AtlasTexture" id="Frame_7"]
+atlas = SubResource("Sheet")
+region = Rect2(238, 0, 34, 42)
+
+[sub_resource type="AtlasTexture" id="Frame_8"]
+atlas = SubResource("Sheet")
+region = Rect2(272, 0, 34, 42)
+
+[sub_resource type="AtlasTexture" id="Frame_9"]
+atlas = SubResource("Sheet")
+region = Rect2(306, 0, 34, 42)
+
+[sub_resource type="AtlasTexture" id="Frame_10"]
+atlas = SubResource("Sheet")
+region = Rect2(340, 0, 34, 42)
+
+[sub_resource type="AtlasTexture" id="Frame_11"]
+atlas = SubResource("Sheet")
+region = Rect2(374, 0, 34, 42)
+
+[sub_resource type="AtlasTexture" id="Frame_12"]
+atlas = SubResource("Sheet")
+region = Rect2(408, 0, 34, 42)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Frame_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame_3")
+}],
+"loop": 0,
+"name": &"rise",
+"speed": 14.0
+}, {
+"frames": [{
+"duration": 14.0,
+"texture": SubResource("Frame_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame_7")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Frame_8")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame_9")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame_10")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame_11")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame_12")
+}],
+"loop": 0,
+"name": &"break",
+"speed": 14.0
+}]

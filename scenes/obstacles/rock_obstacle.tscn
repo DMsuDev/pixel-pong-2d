@@ -6,9 +6,16 @@
 [ext_resource type="Resource" path="res://assets/audio/cues/obstacle_hit.tres" id="4_art6t"]
 [ext_resource type="Resource" path="res://assets/audio/cues/obstacle_break.tres" id="5_xwp2e"]
 [ext_resource type="SpriteFrames" uid="uid://xwpxuxl8t7li" path="res://assets/obstacles/rock.tres" id="6_s2dwi"]
+[ext_resource type="Texture2D" path="res://assets/obstacles/obstacle_shadow.png" id="shadow"]
+[ext_resource type="SpriteFrames" path="res://assets/obstacles/rock_rim.tres" id="rim"]
+[ext_resource type="Texture2D" uid="uid://cvxeo1pxqvgby" path="res://assets/arena/lights/light_bands.png" id="light"]
+[ext_resource type="Script" uid="uid://dxod0pbvh6t3a" path="res://scripts/arena/living_light.gd" id="living"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_rim"]
+light_mode = 1
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ms252"]
-radius = 12.0
+radius = 14.0
 
 [node name="RockObstacle" type="StaticBody2D" unique_id=706433745 groups=["obstacles"]]
 collision_layer = 32
@@ -20,10 +27,33 @@ land_cue = ExtResource("3_xqfkw")
 hit_cue = ExtResource("4_art6t")
 break_cue = ExtResource("5_xwp2e")
 
+[node name="Shadow" type="Sprite2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(0, 13)
+texture = ExtResource("shadow")
+hframes = 3
+
 [node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=80627835]
 unique_name_in_owner = true
 sprite_frames = ExtResource("6_s2dwi")
 animation = &"idle"
+
+[node name="Rim" type="AnimatedSprite2D" parent="Sprite"]
+unique_name_in_owner = true
+material = SubResource("CanvasItemMaterial_rim")
+sprite_frames = ExtResource("rim")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="Light" type="PointLight2D" parent="."]
+color = Color(1, 0.8392157, 0.52156866, 1)
+energy = 0.5
+texture = ExtResource("light")
+texture_scale = 0.7
+height = 40.0
+script = ExtResource("living")
+depth = 0.4
+pulse_time = 1.0
 
 [node name="Shape" type="CollisionShape2D" parent="." unique_id=151795520]
 unique_name_in_owner = true

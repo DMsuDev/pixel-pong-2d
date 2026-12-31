@@ -49,7 +49,6 @@ var _sheets := {
 	"obstacles/spikes": [Vector2i(40, 31), OBSTACLE],
 	"power_ups/power_ups": [Vector2i(24, 28), {"boost": SPIN, "magnet": SPIN, "multiball": SPIN, "grow": SPIN,
 		"shield": SPIN, "freeze": SPIN, "mirror": SPIN}],
-	"power_ups/shield_wall": [Vector2i(16, 320), {"idle": [110, 110, 110, 110]}],
 	"arena/props/crystal_ice": [Vector2i(50, 44), CRYSTAL],
 	"arena/props/crystal_ice_b": [Vector2i(50, 44), CRYSTAL],
 	"arena/props/crystal_violet": [Vector2i(50, 44), CRYSTAL],

@@ -5,12 +5,11 @@ extends Node2D
 enum State { SERVING, PLAYING, OVER }
 
 @export var effect_scene: PackedScene
+@export var goal_blast: PackedScene
 ## Easy, normal and hard, in that order.
 @export var ai_levels: Array[AiLevel] = []
 ## In the same order as in the menu.
 @export var map_scenes: Array[PackedScene] = []
-## Moment of the day when a match starts, from 0 (dawn) to 1.
-@export_range(0.0, 1.0, 0.01) var first_hour := 0.05
 
 @export_group("Multiball")
 @export var ball_scene: PackedScene
@@ -55,6 +54,7 @@ func _ready() -> void:
 	%Items.balls_wanted.connect(add_balls)
 	for team: Team in [%RedTeam, %BlueTeam]:
 		team.power_started.connect(_show_mirror_rails.unbind(1))
+		team.mirror_lost.connect(_on_mirror_lost)
 		team.power_ended.connect(_show_mirror_rails.unbind(1))
 		team.power_ended.connect(func(_kind: StringName) -> void: Audio.play(power_end_cue))
 	%LeftGoal.body_entered.connect(_on_goal_entered.bind(-1))
@@ -62,6 +62,10 @@ func _ready() -> void:
 	%ResultMenu.rematch.connect(get_tree().reload_current_scene)
 	_show_score()
 	_prepare_serve(-1.0 if randf() < 0.5 else 1.0, first_serve_wait)
+
+
+func _process(_delta: float) -> void:
+	(%Map.get_child(0) as Arena).pull_chains(%RedTeam.chain_travel, %BlueTeam.chain_travel)
 
 
 func _physics_process(delta: float) -> void:
@@ -78,6 +82,14 @@ func add_effect(effect: StringName, at: Vector2) -> void:
 	sprite.position = at
 	%Effects.add_child(sprite)
 	sprite.start(effect)
+
+
+## The explosion opens toward the court.
+func _blow_up(at: Vector2, way: int) -> void:
+	var blast: Blast = goal_blast.instantiate()
+	blast.position = at.round()
+	%Effects.add_child(blast)
+	blast.start(Vector2(way, 0.0))
 
 
 ## New balls come out of one that is in play, until the next serve.
@@ -127,12 +139,18 @@ func _load_map() -> void:
 	for team: Team in [%RedTeam, %BlueTeam]:
 		team.always_mirror = map.rails == Arena.Rails.TWO
 	_has_mirror_rails = map.rails == Arena.Rails.TWO
-	map.start_clock(first_hour)
+	%Signals.join(map.get_node("%Props"))
+	map.start_clock()
 
 
 func _show_mirror_rails() -> void:
-	var is_shown: bool = _has_mirror_rails or %RedTeam.has_power(&"mirror") or %BlueTeam.has_power(&"mirror")
-	%Map.get_child(0).rails = Arena.Rails.TWO if is_shown else Arena.Rails.ONE
+	var map: Arena = %Map.get_child(0)
+	map.show_rail(-1, _has_mirror_rails or %RedTeam.has_power(&"mirror"), %RedTeam.mirror_cart.position.y)
+	map.show_rail(1, _has_mirror_rails or %BlueTeam.has_power(&"mirror"), %BlueTeam.mirror_cart.position.y)
+
+
+func _on_mirror_lost(at: Vector2) -> void:
+	%Map.get_child(0).tear_rail(at)
 
 
 func _prepare_serve(side: float, wait: float) -> void:
@@ -146,14 +164,14 @@ func _on_goal_entered(body: Node2D, side: int) -> void:
 	if ball == null or not ball.is_physics_processing() or state != State.PLAYING:
 		return
 	var defender: Team = %RedTeam if side < 0 else %BlueTeam
-	if defender.use_shield():
+	if defender.use_shield(ball.position.y):
 		ball.deflect(ball.velocity * Vector2(-1.0, 1.0))
 		add_effect(&"parry", ball.position)
 		Audio.play(shield_cue)
 		return
 	var scorer := 0 if side == 1 else 1
 	score[scorer] += 1
-	add_effect(&"explosion", ball.position)
+	_blow_up(ball.position, -side)
 	%Camera.shake(goal_shake)
 	Audio.play(goal_cue)
 	_show_score()

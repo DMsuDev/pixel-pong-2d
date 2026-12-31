@@ -1,0 +1,30 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://s4eoe20ey0r6"]
+
+[ext_resource type="Texture2D" uid="uid://cuevvvekjt5e4" path="res://assets/cannon/bolt.png" id="1"]
+[ext_resource type="Texture2D" uid="uid://drpa3k5onmdky" path="res://assets/cannon/bolt_n.png" id="2"]
+
+[sub_resource type="CanvasTexture" id="Sheet"]
+diffuse_texture = ExtResource("1")
+normal_texture = ExtResource("2")
+
+[sub_resource type="AtlasTexture" id="Frame_0"]
+atlas = SubResource("Sheet")
+region = Rect2(0, 0, 44, 14)
+
+[sub_resource type="AtlasTexture" id="Frame_1"]
+atlas = SubResource("Sheet")
+region = Rect2(44, 0, 44, 14)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Frame_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame_1")
+}],
+"loop": 1,
+"name": &"fly",
+"speed": 16.0
+}]

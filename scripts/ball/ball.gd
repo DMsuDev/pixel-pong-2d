@@ -15,10 +15,10 @@ const TRAIN := 4
 
 @export_group("Speed")
 @export_custom(PROPERTY_HINT_NONE, "suffix:px/s") var start_speed := 380.0
-@export_custom(PROPERTY_HINT_NONE, "suffix:px/s") var max_speed := 800.0
+@export_custom(PROPERTY_HINT_NONE, "suffix:px/s") var max_speed := 680.0
 ## Part of its speed that the ball gains with each cart.
 @export_range(0.0, 1.0, 0.01) var hit_gain := 0.05
-@export_range(0.0, 1.0, 0.01) var parry_gain := 0.25
+@export_range(0.0, 1.0, 0.01) var parry_gain := 0.12
 
 @export_group("Angle")
 ## Angle from the end of a cart. The middle sends the ball straight.
@@ -46,7 +46,7 @@ func _ready() -> void:
 
 
 func _process(_delta: float) -> void:
-	%Light.energy = lerpf(ember_energy, _fire_energy, %Flame.fire)
+	%Light.energy = lerpf(ember_energy, _fire_energy, %Flame.fire) * %Flame.born
 
 
 func _physics_process(delta: float) -> void:
@@ -64,7 +64,7 @@ func _physics_process(delta: float) -> void:
 		motion = velocity.normalized() * collision.get_remainder().length()
 
 
-## Leaves the ball still, as an ember that is hotter on the side it will go to: -1 is left, 1 is right.
+## Leaves a new ball still. Sparks come together and make an ember that is hotter on the side it will go to: -1 is left, 1 is right.
 func place(at: Vector2, side: float) -> void:
 	set_physics_process(false)
 	position = at

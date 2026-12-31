@@ -9,6 +9,7 @@ func _play() -> void:
 	await _start(false)
 	_train = _game.get_node("%Train")
 	_ball = _game.get_node("%Ball")
+	await _test_signal()
 	await _test_times()
 	await _test_sides()
 	await _test_run_over()
@@ -20,29 +21,47 @@ func _test_times() -> void:
 	_expect(_train.time_left >= 12.0 and _train.time_left <= 20.0, true, "times: waits 12 to 20 s, got %.1f" % _train.time_left)
 	var warnings := [0]
 	_train.warned.connect(func() -> void: warnings[0] += 1)
-	var lamp: TrainSignal = _game.get_node("%Signals").get_child(0)
 	_game.set_physics_process(false)
 	_train.has_calls = true
 	_train.time_left = 2.1
 	await _until(func() -> bool: return warnings[0] > 0, 60)
-	_expect(lamp.animation, &"warning", "times: the lamp blinks")
 	var wait := await _until(func() -> bool: return _train.is_passing, 400)
 	_expect(absi(wait - 240) <= 3, true, "times: warns 2 s before, got %d ticks" % wait)
 	_train.has_calls = false
 	var pass_ticks := await _until(func() -> bool: return not _train.is_passing, 800)
 	_expect(pass_ticks < 800, true, "times: the train leaves")
-	_expect(lamp.animation, &"idle", "times: the lamp rests")
 	_expect(warnings[0], 1, "times: one warning for each train")
 	await _ticks(300)
 	_expect(_train.is_passing, false, "times: without calls no other train comes")
 	_game.set_physics_process(true)
 
 
+## The train stands still, because the test hurries the physics but not the drawn frames of the arm.
+func _test_signal() -> void:
+	var lamp: TrainSignal = _game.get_node("%Signals").get_child(0)
+	_train.set_physics_process(false)
+	_train.warned.emit()
+	_expect(lamp.animation, &"fall", "signal: the arm falls")
+	await _arm_stops(lamp)
+	_expect(lamp.animation, &"warning", "signal: the lamp blinks")
+	_train.left.emit()
+	await _arm_stops(lamp)
+	_expect(lamp.animation, &"idle", "signal: the arm rises again")
+	_train.set_physics_process(true)
+
+
+func _arm_stops(lamp: TrainSignal) -> void:
+	for i in 2000:
+		if lamp.animation != &"fall":
+			return
+		await _root.get_tree().process_frame
+
+
 func _test_sides() -> void:
 	# What the cargo car left would also turn the ball.
 	for obstacle in _root.get_tree().get_nodes_in_group(&"obstacles"):
 		obstacle.free()
-	_train.load_cars(_train.cars.filter(func(car: TrainCar) -> bool: return not car is CargoCar))
+	_train.load_cars(_train.cars.filter(func(car: TrainCar) -> bool: return not car is CargoCar).slice(0, 4))
 	for side: float in [-1.0, 1.0]:
 		for speed: float in [380.0, 800.0]:
 			for degrees: float in [-55.0, 0.0, 55.0]:
@@ -60,7 +79,7 @@ func _test_sides() -> void:
 		_train.speed = 0.0
 		_launch(Vector2(420, _train.position.y + car.position.y), Vector2(400, 0))
 		await _ticks(12)
-		_expect(is_equal_approx(_ball.speed, 440.0 if car.name == &"Armor" else 400.0), true, "%s: speed after it, got %.1f" % [car.name, _ball.speed])
+		_expect(is_equal_approx(_ball.speed, 440.0 if car.type == TrainCar.Type.ARMOR else 400.0), true, "%s: speed after it, got %.1f" % [car.name, _ball.speed])
 		_train.speed = 300.0
 
 

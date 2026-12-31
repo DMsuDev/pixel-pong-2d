@@ -3,6 +3,8 @@ extends Resource
 ## Light of a whole day. Everything goes from 0 (dawn) to 1 (the next dawn), with noon at 0.25 and midnight at 0.75.
 
 @export_custom(PROPERTY_HINT_NONE, "suffix:s") var duration := 60.0
+## Hours of a match that starts at dawn, by day, at sunset and at night, in that order.
+@export var start_hours: Array[float] = [0.05, 0.25, 0.44, 0.75]
 ## Color of everything that no lamp reaches.
 @export var ambient: Gradient
 ## Light that comes in through the windows. Its alpha is its strength.

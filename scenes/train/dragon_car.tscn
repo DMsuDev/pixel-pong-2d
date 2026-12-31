@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://besx3u54uwvn"]
+
+[ext_resource type="Script" uid="uid://wnxtm6v4ww2i" path="res://scripts/train/dragon_car.gd" id="1"]
+[ext_resource type="SpriteFrames" path="res://assets/train/train_dragon.tres" id="2"]
+[ext_resource type="SpriteFrames" path="res://assets/cannon/dragon.tres" id="3"]
+[ext_resource type="PackedScene" uid="uid://ngrt56t8aw2r" path="res://scenes/cannon/fire_zone.tscn" id="4"]
+[ext_resource type="Resource" path="res://assets/audio/cues/fuse.tres" id="5"]
+[ext_resource type="Resource" path="res://assets/audio/cues/fire_breath.tres" id="6"]
+
+[sub_resource type="RectangleShape2D" id="Box"]
+size = Vector2(50, 102)
+
+[node name="DragonCar" type="AnimatableBody2D" unique_id=1369085902]
+collision_layer = 8
+collision_mask = 0
+sync_to_physics = false
+script = ExtResource("1")
+fire_scene = ExtResource("4")
+aim_cue = ExtResource("5")
+fire_cue = ExtResource("6")
+aim_from = -150.0
+aim_until = 300.0
+type = 7
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=1050709833]
+unique_name_in_owner = true
+sprite_frames = ExtResource("2")
+animation = &"idle"
+
+[node name="Shape" type="CollisionShape2D" parent="." unique_id=591582336]
+shape = SubResource("Box")
+
+[node name="LeftGun" type="AnimatedSprite2D" parent="." unique_id=1009597646]
+unique_name_in_owner = true
+position = Vector2(-9, -26)
+sprite_frames = ExtResource("3")
+animation = &"idle"
+flip_h = true
+
+[node name="Mouth" type="Marker2D" parent="LeftGun" unique_id=650204983]
+position = Vector2(-25, 0)
+
+[node name="RightGun" type="AnimatedSprite2D" parent="." unique_id=1131201234]
+unique_name_in_owner = true
+position = Vector2(9, 15)
+sprite_frames = ExtResource("3")
+animation = &"idle"
+
+[node name="Mouth" type="Marker2D" parent="RightGun" unique_id=850783450]
+position = Vector2(25, 0)

@@ -12,6 +12,7 @@ collision_layer = 8
 collision_mask = 0
 sync_to_physics = false
 script = ExtResource("1_54xk0")
+type = 1
 fuse_cue = ExtResource("2_l1juv")
 
 [node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=1411821338]

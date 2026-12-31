@@ -17,7 +17,7 @@ signal balls_wanted
 @export_custom(PROPERTY_HINT_NONE, "suffix:px") var nearest := 70.0
 @export_custom(PROPERTY_HINT_NONE, "suffix:px") var farthest := 160.0
 ## Free space that a new obstacle needs around it.
-@export_custom(PROPERTY_HINT_NONE, "suffix:px") var clearance := 44.0
+@export_custom(PROPERTY_HINT_NONE, "suffix:px") var clearance := 52.0
 
 @export_group("Power-ups")
 @export var power_up_scene: PackedScene

@@ -11,6 +11,7 @@ collision_layer = 8
 collision_mask = 0
 sync_to_physics = false
 script = ExtResource("1_7umll")
+type = 2
 fresh_animation = &"full"
 
 [node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=1411821338]

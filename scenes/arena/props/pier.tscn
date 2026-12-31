@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/arena/props/pier.png" id="1"]
+[ext_resource type="Texture2D" path="res://assets/arena/props/pier_n.png" id="2"]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_pier"]
+diffuse_texture = ExtResource("1")
+normal_texture = ExtResource("2")
+
+[node name="Pier" type="Sprite2D"]
+use_parent_material = true
+texture = SubResource("CanvasTexture_pier")
+centered = false

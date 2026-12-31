@@ -28,6 +28,10 @@ var _shot_reaction := 0.0
 var _will_parry_shot := false
 var _will_dodge := false
 
+var _fire: FireZone
+var _fire_reaction := 0.0
+var _will_leave_fire := false
+
 
 func _ready() -> void:
 	_target = (top + bottom) / 2.0
@@ -52,8 +56,11 @@ func _physics_process(delta: float) -> void:
 	if _ball == null:
 		place = _power_up_height(cart, place)
 	_watch_shots(delta)
-	if _will_dodge and _shot.cart == cart:
-		place = _safe_height(cart, place)
+	if _will_dodge:
+		place = _for_cart(cart, _shot.cart, place, _safe_height)
+	_watch_fire(delta)
+	if _will_leave_fire:
+		place = _for_cart(cart, _fire.cart, place, _height_out_of_fire)
 	# The mirror cart moves the other way.
 	team.steering = cart.steering_to(place) * (1.0 if cart == team.cart else -1.0)
 	if _will_parry and _time_to_arrive(_ball, cart) < cart.parry_window / 2.0:
@@ -123,3 +130,40 @@ func _safe_height(cart: Cart, wanted: float) -> float:
 	if _shot.to.y + way * reach > cart.rail_bottom or _shot.to.y + way * reach < cart.rail_top:
 		way *= -1.0
 	return _shot.to.y + way * reach
+
+
+## Asks for a safe place for the cart in danger. When it is the mirror one, both ends of the rail change places.
+func _for_cart(cart: Cart, in_danger: Cart, place: float, safe: Callable) -> float:
+	if in_danger == cart:
+		return safe.call(cart, place)
+	var ends := cart.rail_top + cart.rail_bottom
+	return ends - safe.call(in_danger, ends - place)
+
+
+## Decides once for each fire, after its time to react.
+func _watch_fire(delta: float) -> void:
+	var fire: FireZone = null
+	for one: FireZone in get_tree().get_nodes_in_group(&"fires"):
+		if one.cart.side == team.cart.side:
+			fire = one
+	if fire == null or fire != _fire:
+		_fire = fire
+		_fire_reaction = level.reaction
+		_will_leave_fire = false
+	if _fire == null or _fire_reaction <= 0.0:
+		return
+	_fire_reaction -= delta
+	if _fire_reaction <= 0.0:
+		_will_leave_fire = randf() < level.dodge_chance
+
+
+## The nearest height to the wanted one without going into the fire. It stays on its side of it.
+func _height_out_of_fire(cart: Cart, wanted: float) -> float:
+	var reach := cart.half_height() + _fire.length / 2.0 + dodge_margin
+	var here := cart.global_position.y
+	var way := 1.0 if here > _fire.global_position.y else -1.0
+	var edge := _fire.global_position.y + way * reach
+	if edge > cart.rail_bottom or edge < cart.rail_top:
+		way *= -1.0
+		edge = _fire.global_position.y + way * reach
+	return maxf(wanted, edge) if way > 0.0 else minf(wanted, edge)

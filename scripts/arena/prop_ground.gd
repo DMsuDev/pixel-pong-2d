@@ -12,6 +12,11 @@ const VARIANTS := 3
 
 
 func _ready() -> void:
+	fit()
+
+
+## Takes its picture from the floor of the group.
+func fit() -> void:
 	var prop := get_parent() as Node2D
 	if prop == null:
 		return

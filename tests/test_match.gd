@@ -138,7 +138,7 @@ func _test_limits() -> void:
 	var red: Cart = _game.get_node("%CartRed")
 	for i in 60:
 		var angle := deg_to_rad(randf_range(-55.0, 55.0))
-		_launch(Vector2(480, randf_range(135.0, 445.0)), Vector2.from_angle(angle) * Vector2(-1, 1) * 800.0)
+		_launch(Vector2(480, randf_range(135.0, 445.0)), Vector2.from_angle(angle) * Vector2(-1, 1) * ball.max_speed)
 		var inside := [true]
 		for tick in 200:
 			await _root.get_tree().physics_frame
@@ -149,7 +149,7 @@ func _test_limits() -> void:
 				break
 		_expect(ball.velocity.x > 0.0, true, "limits: shot %d is returned at full speed" % i)
 		_expect(inside[0], true, "limits: shot %d stays in the court" % i)
-		_expect(ball.speed <= 800.0, true, "limits: maximum speed")
+		_expect(ball.speed <= ball.max_speed, true, "limits: maximum speed")
 	await _stop()
 
 
@@ -164,7 +164,7 @@ func _test_parry() -> void:
 	cart.parry()
 	await _until(func() -> bool: return not parries.is_empty(), 60)
 	_expect(parries, [true] as Array[bool], "parry: hits in the window")
-	_expect(is_equal_approx(ball.speed, 475.0), true, "parry: 25 %% faster, got %s" % ball.speed)
+	_expect(is_equal_approx(ball.speed, 380.0 * (1.0 + ball.parry_gain)), true, "parry: faster, got %s" % ball.speed)
 	_expect(cart.can_parry(), true, "parry: no wait after a good one")
 	ball.place(Vector2(480, 290), 1.0)
 	cart.parry()
@@ -209,6 +209,8 @@ func _test_goals() -> void:
 	_expect(_game.score, [0, 3] as Array[int], "end: nobody scores any more")
 	_expect(_game.get_node("%ResultMenu/%Winner").text, "Blue wins", "end: names the winner")
 	_expect(_game.get_node("%ResultMenu/%FinalScore").text, "0 - 3", "end: shows the score")
+	# The sign waits in frames, and a slow frame holds up to 400 ticks.
+	await _until(func() -> bool: return _root.gui_get_focus_owner() != null, 4000)
 	_expect(_root.gui_get_focus_owner() != null, true, "end: the sign answers to the keyboard")
 	await _stop()
 

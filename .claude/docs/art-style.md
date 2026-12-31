@@ -49,7 +49,16 @@ Los sprites se dibujan solo con estos colores, de la sombra a la luz. La ilumina
 - Nada de ruido ni manchas al azar: cada píxel suelto tiene que ser algo reconocible, como un clavo, una veta o musgo.
 - Barriles, cajas y antorchas comparten luz, sombra y contorno con la sala. No pueden parecer pegados encima.
 - Un detalle que no se distingue a tamaño real se quita.
+- Los obstáculos del tren son una caja con marco de hierro y candado, una roca con pepitas de oro y una barrera de estacas con punta de hierro. Se distinguen del decorado por un borde dorado de 1 px que late por fuera de su contorno y por una luz suave de energía 0.5. Nada del decorado lleva ese borde.
+- Mientras un obstáculo cae, su sombra crece en el suelo. Al aterrizar levanta un anillo de polvo con los tonos de Humo.
+- En la franja de la cancha donde caen los obstáculos no hay agujeros, cráteres ni escombros. En el resto de la cancha son pocos.
+- La señal del tren es una campana de latón en un marco de madera, con un brasero al pie. En reposo cuelga quieta sobre una brasa verde. Con el aviso se balancea y el brasero arde en naranja. Lleva el contorno y los restos de suelo del mapa, como un barril. El semáforo antiguo se conserva en `train_signal.*`, sin usar.
+- Las armas del tren van sobre la plataforma de tablones del cañón, una para cada lado: el mortero es un caldero de hierro con boca de latón, la ballesta es de madera con herrajes de latón y el dragón es una cabeza de hierro negro con cuernos de hueso.
+- El fuego del dragón lo dibuja un shader, `fire`, en píxeles enteros y con los colores de Fuego. Sale estrecho de la boca y se abre al llegar a la vía. No lleva contorno.
+- Todas las armas avisan con la misma línea de puntos y la misma diana. No se inventan marcas nuevas.
 - El humo es una columna de bolas con volumen, en bandas planas y opacas. Se queda atrás, crece y se deshace en trozos. No puede tapar la pelota ni el tren.
+- Las explosiones del gol y de las balas las dibuja un shader, `blast`, como el humo del tren: bolas de fuego que se vuelven humo, tablones, hierros, brasas y una onda en el suelo. No llevan contorno y son iguales en todos los mapas. La del gol se abre hacia la cancha.
+- Una bala que falla deja un cráter con el borde al rojo, que se enfría y desaparece en 3 segundos. Va debajo de las vagonetas y del tren.
 
 ## Luz
 
@@ -58,11 +67,12 @@ Los sprites se dibujan solo con estos colores, de la sombra a la luz. La ilumina
 - Ninguna luz pasa de energía 1.0 y ningún color pasa de 1.0. Las zonas quemadas borran el dibujo.
 - Los efectos grandes, como los rayos de las ventanas, se mezclan con el fondo. No se suman a él.
 - El `WorldEnvironment` no usa ACES ni ningún otro filtro de color, para que la paleta se vea como está dibujada.
-- De noche el fondo es azul oscuro y cada antorcha llega a energía 1.0, con un charco de luz dorada bien marcado a su alrededor. Su luz usa `torch_bands`, que tiene el centro ancho y cae rápido. Si falta luz, se aumenta el alcance (`torch_reach`) o se añaden antorchas.
+- De noche el fondo es azul oscuro y cada antorcha llega a energía 1.0, con un charco de luz cálida bien marcado a su alrededor. La referencia es `.claude/previews/24_castle_night.png`. Su luz usa `torch_bands`, que tiene el centro ancho y cae rápido. Si falta luz, se aumenta el alcance (`torch_reach`) o se añaden antorchas.
+- Cada mapa tiene su propia luz: farol de hierro y cristal en la taberna, cesta de hierro con brasas en el castillo, cuenco colgado de cadenas en el calabozo y lámpara de minero de latón en la caverna. Cada una tiene dos fotogramas: el 0 cuelga de la pared y el 1 se apoya en el suelo.
+- Los faroles de la caverna se quedan en energía 0.65, porque los del marco de la mina están muy juntos y su luz se suma. La de la señal del tren es de 0.6.
 - Las antorchas azules (`torch_cold`) son del calabozo y van junto a las ventanas y las celdas.
 - Si algún día hay resplandor (glow), su intensidad queda por debajo de 0.3 y su umbral en 1.1 o más.
-- La luz cae en bandas de color planas, sin degradados suaves.
-- Los objetos altos proyectan sombra desde cada antorcha y desde la pelota.
+- Las luces no proyectan sombras. Los objetos llevan solo su sombra de contacto.
 - Las luces fijas nunca están quietas: la antorcha tiembla, la lava respira despacio y cada cristal late a su ritmo. Solo bajan desde su energía, nunca la superan, y no hay destellos bruscos.
 - Un bloque de tiles recibe 16 luces como mucho. Si un mapa tiene más, se baja el `Rendering Quadrant Size` de sus capas para que ninguna se pierda.
 - Cada vagoneta lleva una luz suave, de energía 0.4, para que se distinga también de noche.
@@ -87,12 +97,14 @@ Los mapas se pintan en el editor con tiles. Ningún mapa es una imagen fija.
 - Los barriles, las antorchas, los estandartes y demás objetos son sprites sueltos, con fondo transparente.
 - Cada objeto tiene una hoja: una fila por animación y todos los fotogramas del mismo tamaño.
 - En la caverna, los tiles de muro, bordillo y líquido solo marcan dónde hay algo. Su mapa de normales guarda la distancia al borde, y un shader dibuja encima una orilla irregular que cruza los tiles. El material va en cada capa: `cave_wall`, `cave_face`, `cave_ledge`, `lava` y `pool`.
-- El muro del castillo es un adarve de losas con almenas claras en cada lado abierto, y llega hasta el borde de la pantalla.
+- El muro del castillo es un adarve ancho de losas con almenas claras en cada lado abierto, y llega hasta el borde de la pantalla. Las cuatro torres son rectangulares y forman parte del muro, dos arriba y dos abajo. Tienen las mismas losas y almenas, y una plataforma de tablones con marco de hierro para el cañón. Las de arriba enseñan su frente, con esquinas de piedra y una saetera, y tienen una antorcha a cada lado. Las de abajo se ven por detrás, así que solo enseñan la plataforma. Un contrafuerte cierra el muro junto a la vía del tren.
 - El musgo sale de las juntas del suelo: mucho en el castillo, menos en el calabozo y solo en el pasillo de la taberna.
 - El muro de la caverna son rocas sueltas que se pierden en la oscuridad. No tiene contorno recto. Su cara es roca vertical en columnas, más oscura que el suelo y con sombra al pie. Nunca repite la forma de las losas del suelo.
 - El agua y la lava tienen 6 fotogramas. El bloque de 47 casos se repite de lado, una vez por fotograma.
 - La pelota no tiene hoja: un shader dibuja su fuego en píxeles enteros y con los colores de Fuego. La cola sigue el camino real de la pelota, se dobla en los rebotes y crece con la velocidad. Antes del saque la pelota es una brasa sin cola, más caliente por el lado hacia el que va a salir. Al salir suelta chispas hacia atrás y la cola crece.
 - Las chispas de las ruedas son píxeles sueltos de 2x2 en `#fcd868`, cortas y lejos de la pelota.
+- Cada pelota nueva se forma con chispas que giran hacia dentro, se juntan y brillan un instante antes de quedar en brasa.
+- El escudo es una fila de ocho escudos altos del color del jugador. Salen del suelo uno tras otro, desde el centro, y se rompen desde el punto del golpe.
 - Cada hoja lleva al lado su mapa de normales, con la misma distribución. El fuego, el humo y los destellos no lo necesitan.
 
 ## Tamaños
@@ -102,12 +114,14 @@ La pantalla mide 960x540 y nada se escala ni se rota fuera de la rejilla de píx
 - Tile: 20x20. Un mapa que llena la pantalla mide 48x27 tiles.
 - Vagoneta: 96x84, con sitio para el parry y los restos.
 - Vagoneta grande: 128x112. Vagoneta del raíl espejo: 80x70.
-- Locomotora: 58x128. Vagones: 56x100, también el del cañón. Señal del tren: 16x24.
-- Pelota: cabeza de unos 24 px, con un núcleo claro de 12 px. La cola llega a unos 90 px a velocidad máxima. Bala de cañón: 16x16.
-- Power-ups: 24x28, con su sombra. Barriles y cajas: unos 20x22.
+- Locomotora: 58x128. Vagones: 56x100, también los de las armas. Señal del tren: 44x56.
+- Pelota: cabeza de unos 24 px, con un núcleo claro de 12 px. La cola llega a unos 90 px a velocidad máxima. Bala de cañón: 16x16. Bomba: 20x20. Virote: 44x14.
+- Power-ups: 24x28, con su sombra. Cada escudo de la fila: 34x42, uno cada 40 px. Barriles y cajas: unos 20x22.
+- Obstáculos: 56x48, con su borde. Su sombra: 48x20. Polvo al aterrizar: 72x36.
 - Explosión y parry: 80x80. Impacto: 56x56. Fogonazo y recogida: 48x48. Diana: 40x36.
-- Humo del tren: lo dibuja un shader, con bolas de 14 a 35 px de ancho. Llama de antorcha: 16x24. Celda del calabozo: 84x40. Huesos: 26x16.
-- Torre: 60x60. Cañón: 64x64, con 64 direcciones ya dibujadas.
+- Humo del tren: lo dibuja un shader, con bolas de 14 a 35 px de ancho. Antorchas: 28x44. Llama: 16x24, con una versión pequeña para los faroles. Celda del calabozo: 84x40. Huesos: 26x16.
+- Torre: plataforma de 92x78, con el cañón en el centro, y frente de 92x46. Cañón: 80x80, con 64 direcciones ya dibujadas. Contrafuerte del castillo: 28x104.
+- Mortero: 36x36. Ballesta: 56x48. Cabeza de dragón: 56x44. Tramo de vía en llamas: 92 px de largo.
 - Cristal en el que rebota la pelota: 50x44, con facetas de un solo tono. Cristal de adorno: 36x30. Losa rota de cada uno: 84x60 y 64x46. Setas: 44x36.
 - Los cristales de la caverna salen de una losa rota: grieta oscura detrás, trozos de piedra delante del pie y vetas en las grietas. El borde de esas piedras usa los tonos de las juntas del suelo, nunca negro. El pie del cristal es más oscuro que la punta. No hay dos iguales juntos.
 - Las setas, las estalagmitas y las piedras de la caverna llevan su sombra de contacto en el sprite. Las setas llevan además una mancha de musgo.

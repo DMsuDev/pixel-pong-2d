@@ -10,7 +10,7 @@ var _ball: Ball
 
 
 func _play() -> void:
-	for test: Callable in [_test_taken, _test_lost, _test_speed, _test_grow, _test_shield, _test_shield_shot, _test_magnet, _test_multiball, _test_mirror, _test_mirror_break, _test_row]:
+	for test: Callable in [_test_taken, _test_lost, _test_speed, _test_grow, _test_shield, _test_shield_shot, _test_magnet, _test_multiball, _test_mirror, _test_mirror_break, _test_mirror_lost, _test_row]:
 		await _start(false)
 		_red = _game.get_node("%RedTeam")
 		_blue = _game.get_node("%BlueTeam")
@@ -77,6 +77,8 @@ func _test_shield() -> void:
 	_expect(_ball.velocity.x > 0.0, true, "shield: the ball goes back")
 	_expect(_game.score, [0, 0] as Array[int], "shield: no goal")
 	_expect(_red.has_power(&"shield"), false, "shield: only works once")
+	await _ticks(150)
+	_expect(_red.shield_wall.visible, false, "shield: its pieces go away")
 	_launch(Vector2(200, 400), Vector2(-400, 0))
 	await _ticks(100)
 	_expect(_game.score, [0, 1] as Array[int], "shield: the next one is a goal")
@@ -127,11 +129,11 @@ func _test_multiball() -> void:
 
 func _test_mirror() -> void:
 	var map: Arena = _game.get_node("%Map").get_child(0)
-	_expect([_red.mirror_cart.is_working(), map.rails == Arena.Rails.TWO], [false, false], "mirror: the tavern has none")
+	_expect([_red.mirror_cart.is_working(), map.has_rail(-1)], [false, false], "mirror: the tavern has none")
 	_red.cart.position.y = 200.0
 	_red.start_power(&"mirror")
 	await _ticks(2)
-	_expect([_red.mirror_cart.is_working(), map.rails == Arena.Rails.TWO], [true, true], "mirror: the cart and its rails come")
+	_expect([_red.mirror_cart.is_working(), map.has_rail(-1)], [true, true], "mirror: the cart and its rails come")
 	_expect(_red.mirror_cart.position.y, 379.0, "mirror: opposite to the other one")
 	Input.action_press("p1_down")
 	await _ticks(20)
@@ -142,7 +144,7 @@ func _test_mirror() -> void:
 	await _ticks(20)
 	_expect(_ball.velocity.x > 0.0, true, "mirror: it hits the ball")
 	await _ticks(POWER_TICKS)
-	_expect([_red.mirror_cart.is_working(), map.rails == Arena.Rails.TWO], [false, false], "mirror: both leave")
+	_expect([_red.mirror_cart.is_working(), map.has_rail(-1)], [false, false], "mirror: both leave")
 
 
 func _test_mirror_break() -> void:
@@ -157,6 +159,28 @@ func _test_mirror_break() -> void:
 	await _until(func() -> bool: return _red.cart.is_working(), 500)
 	await _ticks(2)
 	_expect(absf(_red.mirror_cart.position.y + _red.cart.position.y - 579.0) < 0.5, true, "mirror: comes back opposite to the other one")
+
+
+## A cannon ball destroys the cart of the power-up and its rail, but never the rail of a map.
+func _test_mirror_lost() -> void:
+	var map: Arena = _game.get_node("%Map").get_child(0)
+	_red.start_power(&"mirror")
+	await _ticks(2)
+	_expect([map.has_rail(-1), map.has_rail(1)], [true, false], "mirror lost: only its player has the rail")
+	_red.mirror_cart.take_shot()
+	await _ticks(2)
+	_expect([_red.has_power(&"mirror"), map.has_rail(-1)], [false, false], "mirror lost: the power-up ends")
+	_expect(_red.mirror_cart.visible, true, "mirror lost: the pieces are seen")
+	await _ticks(120)
+	_expect(map.get_node("%MirrorRails").visible, false, "mirror lost: the rail has fallen apart")
+	await _ticks(400)
+	_expect(_red.mirror_cart.is_working(), false, "mirror lost: it does not come back")
+	_red.start_power(&"mirror")
+	_expect(_red.mirror_cart.is_working(), true, "mirror lost: another power-up brings a new one")
+	_blue.always_mirror = true
+	_blue.mirror_cart.take_shot()
+	await _until(_blue.mirror_cart.is_working, 600)
+	_expect(_blue.mirror_cart.is_working(), true, "mirror lost: the one of a map comes back")
 
 
 func _test_row() -> void:

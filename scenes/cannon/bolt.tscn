@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://cqm2api7v72vh"]
+
+[ext_resource type="Material" path="res://assets/effects/glow.tres" id="1_ycngt"]
+[ext_resource type="Script" uid="uid://c810n25qn880u" path="res://scripts/cannon/shot.gd" id="2_8vg1a"]
+[ext_resource type="SpriteFrames" uid="uid://ctpmendkwgrm5" path="res://assets/cannon/target.tres" id="3_yiwl8"]
+[ext_resource type="SpriteFrames" path="res://assets/cannon/bolt.tres" id="4_r54rk"]
+
+[node name="Bolt" type="Node2D" unique_id=718498278]
+material = ExtResource("1_ycngt")
+script = ExtResource("2_8vg1a")
+speed = 900.0
+shortest_flight = 0.35
+radius = 5.0
+is_level = true
+ring_from = 30.0
+trail_distance = 12.0
+
+[node name="Target" type="AnimatedSprite2D" parent="." unique_id=518097890]
+unique_name_in_owner = true
+material = ExtResource("1_ycngt")
+sprite_frames = ExtResource("3_yiwl8")
+animation = &"left"
+
+[node name="Bullet" type="AnimatedSprite2D" parent="." unique_id=1320384756]
+unique_name_in_owner = true
+visible = false
+sprite_frames = ExtResource("4_r54rk")
+animation = &"fly"
+autoplay = "fly"

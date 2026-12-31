@@ -8,7 +8,7 @@ var _cannon: Cannon
 
 
 func _play() -> void:
-	for test: Callable in [_test_times, _test_miss, _test_parry_shot, _test_second_parry, _test_break, _test_one_at_a_time, _test_ball, _test_car, _test_end]:
+	for test: Callable in [_test_times, _test_miss, _test_parry_shot, _test_second_parry, _test_break, _test_one_at_a_time, _test_ball, _test_parry_all, _test_obstacle, _test_second_cart, _test_car, _test_turns, _test_end]:
 		await _start(false)
 		_shots = _game.get_node("%Shots")
 		_red = _game.get_node("%CartRed")
@@ -116,31 +116,96 @@ func _test_ball() -> void:
 	var ball: Ball = _game.get_node("%Ball")
 	var shot := _shot()
 	_launch(shot.bullet().lerp(shot.to, 0.3), Vector2(0.01, 0))
-	ball.speed = 400.0
 	await _ticks(60)
-	_expect(ball.velocity.length() > 300.0, true, "ball: a shot pushes it")
-	_expect(is_equal_approx(ball.speed, 400.0), true, "ball: with the same speed")
+	_expect(ball.velocity.length() < 1.0, true, "ball: a shot goes through it")
+
+
+## One parry sends back the ball and every cannon ball that comes with it.
+func _test_parry_all() -> void:
+	var others: Array[Cannon] = [_new_cannon(Vector2(400, 200)), _new_cannon(Vector2(400, 380))]
+	for cannon: Cannon in others:
+		var shot: Shot = _shots.aim(-1)
+		shot.aim(cannon.position)
+		shot.fire(0.5)
+	await _ticks(72)
+	_red.parry()
+	_expect(_red.take_ball(), true, "parry all: the ball")
+	_expect(_red.take_ball(), true, "parry all: another ball")
+	await _ticks(16)
+	_expect(_red.is_working(), true, "parry all: no cannon ball breaks the cart")
+	_expect(_shots.find_children("*", "Shot", false, false).filter(func(shot: Shot) -> bool: return shot.cart == _blue).size(), 2, "parry all: both go to the rival")
+	await _ticks(10)
+	_expect(_red.take_ball(), false, "parry all: until it ends")
+	_expect(_red.can_parry(), true, "parry all: a good parry has no wait")
+
+
+## An obstacle is a place to hide, once.
+func _test_obstacle() -> void:
+	var obstacle: Obstacle = load("res://scenes/obstacles/crate_obstacle.tscn").instantiate()
+	obstacle.position = Vector2(300, 245)
+	_game.get_node("%Items").add_child(obstacle)
+	await _shoot()
+	await _landed()
+	await _ticks(2)
+	_expect(_red.is_working(), true, "obstacle: the cart behind it is safe")
+	_expect(is_instance_valid(obstacle), false, "obstacle: it breaks")
+
+
+## Any of the two carts can be the target.
+func _test_second_cart() -> void:
+	_game.get_node("%RedTeam").start_power(&"mirror")
+	var aimed: Dictionary[Cart, bool] = {}
+	for i in 40:
+		aimed[_shots.aim(-1).cart] = true
+	_expect(aimed.size(), 2, "second cart: both are in danger")
 
 
 func _test_car() -> void:
 	var train: Train = _game.get_node("%Train")
 	var car: CannonCar = train.get_node("Cannon")
+	train.places.assign([353.0])
 	train.load_cars([car])
+	await _ticks(60)
+	_expect(_shots.find_children("*", "Shot", false, false).size(), 0, "car: does not aim while the train waits")
 	train.is_passing = true
 	train.show()
 	var fired: Array[int] = []
 	_shots.child_entered_tree.connect(func(node: Node) -> void:
 		if node is Shot:
 			fired.append(node.cart.side))
-	var were_locked := [false, false]
+	var have_flown := [false, false]
 	for i in 500:
 		await _ticks(1)
 		for side: int in [-1, 1]:
-			if _shots.danger(side) != null:
-				were_locked[0 if side < 0 else 1] = true
+			var shot := _shots.danger(side)
+			if shot != null and shot.stage == Shot.Stage.FLYING:
+				have_flown[0 if side < 0 else 1] = true
 	fired.sort()
 	_expect(fired, [-1, 1], "car: one shot for each player")
-	_expect(were_locked, [true, true], "car: both are fired")
+	_expect(have_flown, [true, true], "car: both are fired")
+
+
+## The towers wait for the train, and a cart that was broken is no excuse.
+func _test_turns() -> void:
+	var train: Train = _game.get_node("%Train")
+	var car: CannonCar = train.get_node("Cannon")
+	for delay: int in [1, 40, 80, 120]:
+		for team: Team in [_game.get_node("%RedTeam"), _game.get_node("%BlueTeam")]:
+			await _until(team.cart.is_working, 600)
+		train.load_cars([car])
+		train.is_passing = true
+		train.show()
+		var shots: Array[int] = []
+		for cannon: Cannon in [car.get_node("%LeftCannon"), car.get_node("%RightCannon")]:
+			cannon.fired.connect(func() -> void: shots.append(cannon.target_side), CONNECT_ONE_SHOT)
+		await _until(func() -> bool: return car.global_position.y > -300.0, 600)
+		await _ticks(delay)
+		for i in 2:
+			_cannon.start()
+			await _until(func() -> bool: return not _cannon.is_busy(), 1)
+		await _until(func() -> bool: return not train.is_passing, 900)
+		shots.sort()
+		_expect(shots, [-1, 1] as Array[int], "turns: the train always shoots, tower %d ticks later" % delay)
 
 
 func _test_end() -> void:

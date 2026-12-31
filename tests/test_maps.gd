@@ -12,7 +12,12 @@ func _play() -> void:
 		# Nobody plays, so the match could end before the towers shoot.
 		_game.set_physics_process(false)
 		await _test_clock(NAMES[i])
+		if NAMES[i] == "Dungeon":
+			await _test_chain()
 		if NAMES[i] == "Castle":
+			# On a busy computer the towers could already be shooting, so the match starts again.
+			await _stop()
+			await _start(false)
 			await _test_towers()
 		await _stop()
 	MatchSetup.map = MatchSetup.RANDOM_MAP
@@ -33,7 +38,7 @@ func _test_map(map_name: String) -> void:
 	_expect(_map().rails == Arena.Rails.TWO, has_mirror, "%s: mirror rails" % map_name)
 	for team: Team in [_game.get_node("%RedTeam"), _game.get_node("%BlueTeam")]:
 		_expect(team.mirror_cart.is_working(), has_mirror, "%s: mirror cart" % map_name)
-	_expect(_map().find_children("*", "Tower").size(), 2 if map_name == "Castle" else 0, "%s: towers" % map_name)
+	_expect(_map().find_children("*", "Tower").size(), 4 if map_name == "Castle" else 0, "%s: towers" % map_name)
 	_expect(_map().find_children("*", "Crystal").size(), 4 if map_name == "Cavern" else 0, "%s: crystals" % map_name)
 	# Nobody has an advantage: turned half around, the crystals are the same.
 	for crystal: Crystal in _map().find_children("*", "Crystal"):
@@ -53,6 +58,8 @@ func _is_clear_of_mirror_carts(crystal: Crystal) -> bool:
 func _test_clock(map_name: String) -> void:
 	var day_night: DayNight = _map().get_node("%DayNight")
 	var from := day_night.hour
+	_expect(absf(from - _map().first_hour()) < 0.05, true, "%s: it starts at the hour of the map" % map_name)
+	_expect(_map().starts_at, Arena.Start.SUNSET, "%s: it starts before the night" % map_name)
 	for i in 20:
 		await _root.get_tree().process_frame
 	_expect(day_night.hour != from, true, "%s: the time goes by" % map_name)
@@ -75,14 +82,38 @@ func _test_clock(map_name: String) -> void:
 	_expect(day_night.color.is_equal_approx(last), true, "%s: the next day starts where this one ends" % map_name)
 
 
-## Both towers shoot for the whole match, each one at the player of the other side.
+## The chain goes with the main cart, and with the other one while the main one is broken.
+func _test_chain() -> void:
+	var team: Team = _game.get_node("%BlueTeam")
+	team.cart.position.y = 200.0
+	team.mirror_cart.position.y = 379.0
+	await _ticks(2)
+	var from := team.chain_travel
+	team.cart.position.y += 30.0
+	await _ticks(2)
+	_expect(is_equal_approx(team.chain_travel - from, 30.0), true, "chain: it follows the cart")
+	team.cart.take_shot()
+	await _ticks(2)
+	_expect(is_equal_approx(team.chain_travel - from, 30.0), true, "chain: it stays when the cart breaks")
+	team.mirror_cart.position.y -= 20.0
+	await _ticks(2)
+	_expect(is_equal_approx(team.chain_travel - from, 50.0), true, "chain: it follows the second cart")
+
+
+## Every tower shoots at the player of the other side and gets ready for the next time.
 func _test_towers() -> void:
 	var sides: Array[int] = []
 	_game.get_node("%Shots").child_entered_tree.connect(func(node: Node) -> void:
 		if node is Shot:
 			sides.append(node.cart.side))
-	await _ticks(120 * 17)
-	_expect(sides.has(-1) and sides.has(1), true, "towers: they shoot at both players")
+	var towers := _map().find_children("*", "Tower")
+	for tower: Tower in towers:
+		tower.time_left = 0.1
+	await _ticks(120)
+	_expect(sides.count(-1), 2, "towers: two shoot at the left player")
+	_expect(sides.count(1), 2, "towers: two shoot at the right player")
+	for tower: Tower in towers:
+		_expect(tower.time_left >= tower.min_wait - 1.5, true, "towers: they load again")
 
 
 func _map() -> Arena:

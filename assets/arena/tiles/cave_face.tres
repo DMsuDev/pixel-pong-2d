@@ -16,3 +16,5 @@ shader_parameter/fade = 0.0
 shader_parameter/shadow = 0.8
 shader_parameter/facet = 0.14
 shader_parameter/foot = 0.2
+shader_parameter/light_lift = 0.85
+shader_parameter/light_purity = 0.15

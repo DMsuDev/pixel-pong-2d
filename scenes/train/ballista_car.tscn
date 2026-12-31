@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://biy1otltcmoxs"]
+
+[ext_resource type="Script" uid="uid://cs5u3npobfet3" path="res://scripts/train/ballista_car.gd" id="1"]
+[ext_resource type="SpriteFrames" path="res://assets/train/train_ballista.tres" id="2"]
+[ext_resource type="SpriteFrames" path="res://assets/cannon/ballista.tres" id="3"]
+[ext_resource type="PackedScene" uid="uid://cqm2api7v72vh" path="res://scenes/cannon/bolt.tscn" id="4"]
+[ext_resource type="Resource" path="res://assets/audio/cues/cannon_lock.tres" id="5"]
+[ext_resource type="Resource" path="res://assets/audio/cues/bolt_shot.tres" id="6"]
+
+[sub_resource type="RectangleShape2D" id="Box"]
+size = Vector2(50, 102)
+
+[node name="BallistaCar" type="AnimatableBody2D" unique_id=284567445]
+collision_layer = 8
+collision_mask = 0
+sync_to_physics = false
+script = ExtResource("1")
+bolt_scene = ExtResource("4")
+aim_cue = ExtResource("5")
+shot_cue = ExtResource("6")
+type = 6
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=1468074678]
+unique_name_in_owner = true
+sprite_frames = ExtResource("2")
+animation = &"idle"
+
+[node name="Shape" type="CollisionShape2D" parent="." unique_id=631993966]
+shape = SubResource("Box")
+
+[node name="LeftGun" type="AnimatedSprite2D" parent="." unique_id=469793868]
+unique_name_in_owner = true
+position = Vector2(-9, -26)
+sprite_frames = ExtResource("3")
+animation = &"idle"
+flip_h = true
+
+[node name="RightGun" type="AnimatedSprite2D" parent="." unique_id=1327569846]
+unique_name_in_owner = true
+position = Vector2(9, 15)
+sprite_frames = ExtResource("3")
+animation = &"idle"

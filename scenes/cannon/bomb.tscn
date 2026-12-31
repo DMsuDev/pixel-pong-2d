@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://d0ffs6uoa5wsq"]
+
+[ext_resource type="Material" path="res://assets/effects/glow.tres" id="1_ycngt"]
+[ext_resource type="Script" uid="uid://c810n25qn880u" path="res://scripts/cannon/shot.gd" id="2_8vg1a"]
+[ext_resource type="SpriteFrames" uid="uid://ctpmendkwgrm5" path="res://assets/cannon/target.tres" id="3_yiwl8"]
+[ext_resource type="SpriteFrames" path="res://assets/cannon/shell.tres" id="4_r54rk"]
+
+[node name="Bomb" type="Node2D" unique_id=1637899096]
+material = ExtResource("1_ycngt")
+script = ExtResource("2_8vg1a")
+shortest_flight = 0.95
+radius = 16.0
+arc = 80.0
+ring_from = 54.0
+ring_to = 20.0
+ring_dots = 26
+
+[node name="Target" type="AnimatedSprite2D" parent="." unique_id=2006592602]
+unique_name_in_owner = true
+material = ExtResource("1_ycngt")
+sprite_frames = ExtResource("3_yiwl8")
+animation = &"left"
+
+[node name="Bullet" type="AnimatedSprite2D" parent="." unique_id=339872233]
+unique_name_in_owner = true
+visible = false
+sprite_frames = ExtResource("4_r54rk")
+animation = &"fly"
+autoplay = "fly"

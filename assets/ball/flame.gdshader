@@ -3,6 +3,7 @@ render_mode unshaded;
 // Fire along the path of the ball, on whole pixels and in flat bands of color.
 
 const int POINTS = 16;
+const int SPARKS = 18;
 
 // Measured from the node. While it is empty, as in the editor, the fire is round.
 uniform vec2 path[POINTS];
@@ -12,6 +13,8 @@ uniform vec2 drift = vec2(0.0);
 uniform bool is_ember = false;
 uniform vec2 aim = vec2(0.0);
 uniform float breath : hint_range(0.0, 1.0) = 0.0;
+// While a new ball is made, sparks come from outside and join it.
+uniform float born : hint_range(0.0, 1.0) = 1.0;
 
 group_uniforms shape;
 uniform float head_radius : hint_range(4.0, 20.0) = 12.0;
@@ -21,6 +24,11 @@ uniform float tail_radius : hint_range(0.0, 14.0) = 8.0;
 uniform float ember_radius : hint_range(4.0, 20.0) = 10.0;
 // How far from the middle the hottest spot of an ember is.
 uniform float aim_shift : hint_range(0.0, 8.0) = 3.0;
+
+group_uniforms birth;
+uniform float spark_reach : hint_range(10.0, 80.0) = 46.0;
+// Turn of the sparks on their way in.
+uniform float spark_turn : hint_range(0.0, 6.0) = 2.4;
 
 group_uniforms motion;
 uniform float flame_size : hint_range(2.0, 20.0) = 7.0;
@@ -102,8 +110,29 @@ void fragment() {
 		color = hot > 0.36 ? amber : color;
 		color = hot > 0.52 ? yellow : color;
 		color = hot > 0.68 ? core : color;
-		color = middle > ember_radius - 1.5 ? smoulder : color;
-		heat = middle < ember_radius ? 1.0 : 0.0;
+		// The ball grows with the sparks that arrive, and glows whole for a moment.
+		float size = ember_radius * smoothstep(0.35, 0.9, born);
+		color = born < 1.0 && middle < size * 0.7 ? mix(born > 0.75 ? core : yellow, color, step(0.94, born)) : color;
+		color = middle > size - 1.5 ? smoulder : color;
+		heat = middle < size ? 1.0 : 0.0;
+		for (int i = 0; i < SPARKS && born < 1.0; i++) {
+			float own = hash(vec2(float(i), 11.0));
+			float way = clamp((born - own * 0.35) / 0.6, 0.0, 1.0);
+			if (way >= 1.0) {
+				continue;
+			}
+			float turn = float(i) * 2.399 + spark_turn * way * way;
+			// Two more spots behind each spark, so its way can be seen.
+			for (int j = 0; j < 3; j++) {
+				float before = max(way - float(j) * 0.07, 0.0);
+				float far = spark_reach * (0.6 + own * 0.4) * (1.0 - before * before);
+				vec2 at = floor(vec2(cos(turn - float(j) * 0.12), sin(turn - float(j) * 0.12)) * far) + 0.5;
+				if (max(abs(place.x - at.x), abs(place.y - at.y)) < (j == 0 ? 1.6 : 1.0) && born > own * 0.2) {
+					color = j == 0 ? (way > 0.6 ? core : yellow) : (j == 1 ? amber : red);
+					heat = 1.0;
+				}
+			}
+		}
 	}
-	COLOR = vec4(color, heat > 0.0 || middle < core_radius + 2.0 ? 1.0 : 0.0);
+	COLOR = vec4(color, heat > 0.0 || (!is_ember && middle < core_radius + 2.0) ? 1.0 : 0.0);
 }

@@ -40,6 +40,7 @@ func _process(delta: float) -> void:
 	_move_ball(delta)
 	_move_cart(%CartRed, -1.0, delta)
 	_move_cart(%CartBlue, 1.0, delta)
+	(%Map.get_child(0) as Arena).pull_chains(%CartRed.position.y, %CartBlue.position.y)
 
 
 ## Shows a map of the list. With RANDOM_MAP they take turns.

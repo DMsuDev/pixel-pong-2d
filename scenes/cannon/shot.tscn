@@ -2,8 +2,8 @@
 
 [ext_resource type="Material" path="res://assets/effects/glow.tres" id="1_ycngt"]
 [ext_resource type="Script" uid="uid://c810n25qn880u" path="res://scripts/cannon/shot.gd" id="2_8vg1a"]
-[ext_resource type="SpriteFrames" path="res://assets/cannon/target.tres" id="3_yiwl8"]
-[ext_resource type="SpriteFrames" path="res://assets/cannon/shot.tres" id="4_r54rk"]
+[ext_resource type="SpriteFrames" uid="uid://ctpmendkwgrm5" path="res://assets/cannon/target.tres" id="3_yiwl8"]
+[ext_resource type="SpriteFrames" uid="uid://becj1t35j7t8r" path="res://assets/cannon/shot.tres" id="4_r54rk"]
 
 [node name="Shot" type="Node2D" unique_id=921972741]
 material = ExtResource("1_ycngt")
