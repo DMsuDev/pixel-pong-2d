@@ -38,6 +38,7 @@ Everything written about the project lives in `.claude/`, with English file name
 - `.claude/docs/art-style.md`: visual design rules, written in Spanish. It is the only place where the art style
   is defined and it is imported below: read it before drawing, and correct it there, not here.
 - `.claude/docs/specs/` and `.claude/docs/plans/`: superpowers specs and plans (instead of `docs/superpowers/`).
+  Plans are not versioned.
 - `.claude/previews/`: every preview picture made for the user. Not versioned.
 - Only `gdd.md` and `art-style.md` are in Spanish. Every other document is in English.
 - Run every document through the `humanizer` skill before showing or committing it, Spanish ones included.
