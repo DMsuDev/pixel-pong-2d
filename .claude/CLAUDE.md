@@ -10,7 +10,8 @@ Godot is not on `PATH`: `D:\INSTALLERS\GAME_ENGINES\Godot\Godot_v4.8-stable_win6
 - `scenes/dev/test_room.tscn` (F6): test room to set off any power-up, weapon, train or effect. Only for development:
   keep the `dev` folders out of the exports, and add a button there for each new mechanic.
 - Pixel art settings: 960x540 viewport, `viewport` stretch mode, integer scaling, nearest texture filter.
-- `addons/`, `.agents/`, `skills-lock.json` and `.claude/skills/` are local tooling and are not versioned.
+- `.claude/skills/` and `skills-lock.json` are versioned. Where the skills are junctions to `.agents/skills/`, git
+  reads through them, so `.agents/` stays out. `addons/` is local tooling and is not versioned.
 - The lines of `project.godot` that enable `godot_ai` (`[editor_plugins]` and the `_mcp_game_helper` autoload)
   stay uncommitted: without the plugin a clone would fail.
 
@@ -38,7 +39,7 @@ Everything written about the project lives in `.claude/`, with English file name
 - `.claude/docs/art-style.md`: visual design rules, written in Spanish. It is the only place where the art style
   is defined and it is imported below: read it before drawing, and correct it there, not here.
 - `.claude/docs/specs/` and `.claude/docs/plans/`: superpowers specs and plans (instead of `docs/superpowers/`).
-  Plans are not versioned.
+  Both are versioned.
 - `.claude/previews/`: every preview picture made for the user. Not versioned.
 - Only `gdd.md` and `art-style.md` are in Spanish. Every other document is in English.
 - Run every document through the `humanizer` skill before showing or committing it, Spanish ones included.

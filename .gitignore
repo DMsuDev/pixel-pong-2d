@@ -28,9 +28,9 @@ mono_crash.*.json
 .claude/*
 !.claude/CLAUDE.md
 !.claude/docs/
-.claude/docs/plans/
+!.claude/skills/
+# The same files as .claude/skills, which links to them
 .agents/
-skills-lock.json
 addons/
 
 # Recordings that tools/build_music.py downloads
