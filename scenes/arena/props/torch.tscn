@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bjqvwo3wqpgo3"]
 
-[ext_resource type="Texture2D" path="res://assets/arena/props/torch_castle.png" id="1_1otuq"]
-[ext_resource type="Texture2D" path="res://assets/arena/props/torch_castle_n.png" id="2_uan6j"]
+[ext_resource type="Texture2D" uid="uid://2plxiv3pu4x" path="res://assets/arena/props/torch_castle.png" id="1_1otuq"]
+[ext_resource type="Texture2D" uid="uid://bhiytnd453pr8" path="res://assets/arena/props/torch_castle_n.png" id="2_uan6j"]
 [ext_resource type="SpriteFrames" uid="uid://bcdj587fovqfo" path="res://assets/arena/props/torch_flame.tres" id="3_lm5lo"]
 [ext_resource type="Texture2D" uid="uid://88j18ex17mta" path="res://assets/arena/lights/torch_bands.png" id="4_pfqma"]
 [ext_resource type="Script" uid="uid://dxod0pbvh6t3a" path="res://scripts/arena/living_light.gd" id="5_uan6j"]
@@ -29,7 +29,7 @@ animation = &"warm"
 autoplay = "warm"
 centered = false
 
-[node name="Light" type="PointLight2D" parent="." unique_id=1937071211 groups=["torch_lights"]]
+[node name="Light" type="PointLight2D" parent="." unique_id=1937071211 groups=["high_lights", "torch_lights"]]
 position = Vector2(6, -4)
 color = Color(1, 0.72, 0.3, 1)
 energy = 0.75

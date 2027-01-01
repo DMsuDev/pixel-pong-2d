@@ -173,12 +173,13 @@ La primera vez que alguien juega, sus teclas aparecen alrededor de su vagoneta: 
 - Al elegir una opción, la bola de fuego golpea su cartel y los de debajo se sueltan y caen. Los del menú siguiente bajan sin esperar.
 - Entre el menú y la partida se cierra un portón de dos hojas, una roja y otra azul, y detrás carga la pantalla siguiente. Al jugar muestra el mapa y los goles. En la revancha va más rápido, y al volver al menú va más despacio y sin cartel.
 - El portón de madera es el de la taberna. El calabozo, el castillo y la caverna tienen un muro de piedra. Al salir de una partida se cierra el de su mapa. Con el mapa al azar se entra por el de la taberna.
-- El portón cerrado es también la pantalla de carga y la imagen de arranque. La bola de su cerradura crece mientras carga y se prende al terminar.
+- El portón cerrado es también la pantalla de carga y la imagen de arranque. La bola de su cerradura crece mientras carga y se prende al terminar. No empieza a abrirse hasta que los efectos de la pantalla siguiente se han dibujado una vez, para que el primero no dé un tirón.
 - Mientras el portón está cerrado no responde ninguna tecla. Al empezar a abrirse, sí.
 - La pausa detiene todo y su cartel responde al momento, sin esperar a la animación.
-- Los ajustes se guardan solos: modo y tamaño de ventana, V-Sync, límite de FPS, volúmenes, vibración de cámara, vibración del mando y controles.
-- En ventana se elige entre 960x540, 1280x720, 1600x900, 1920x1080, 2560x1440 y 3840x2160*, según lo que quepa en la pantalla. También se puede estirar a mano, y la imagen siempre la llena.
-- A pantalla completa, si la pantalla no es múltiplo de 960x540, se puede elegir entre píxeles exactos con bordes negros o llenar la pantalla*.
+- Los ajustes se guardan solos: pantalla completa, tamaño de la ventana, ajuste de la imagen, V-Sync, límite de FPS, calidad, volúmenes, vibración de cámara, vibración del mando y controles.
+- La primera vez, la ventana se abre en el mayor múltiplo de 960x540 que quepa. Después se estira o se maximiza a mano, y el juego recuerda su tamaño. Si no cabe en la pantalla, o si baja la resolución, se encoge sola.
+- En ventana, la imagen crece con ella sin deformarse. A pantalla completa, los píxeles son exactos. Si la pantalla no es múltiplo de 960x540, sobran franjas negras, y solo entonces los ajustes dejan elegir que la imagen la llene.
+- La calidad es alta o baja, y cambia solo las luces. Baja apaga las antorchas, la lava, los haces de la caverna, los cristales de adorno, las setas y los obstáculos, y aclara la sala para que se vea bien de noche. La pelota, las vagonetas y los avisos tienen luz siempre.
 - Todo el texto del juego está en inglés.
 
 ## Audio

@@ -16,6 +16,8 @@ var is_running := false
 
 
 func _ready() -> void:
+	if not Engine.is_editor_hint():
+		Settings.changed.connect(_show_hour)
 	_show_hour()
 
 
@@ -28,6 +30,8 @@ func _show_hour() -> void:
 	if cycle == null:
 		return
 	color = cycle.ambient.sample(hour)
+	if not Engine.is_editor_hint() and Settings.current.quality == GameSettings.Quality.LOW:
+		color = color.lerp(Color.WHITE, cycle.low_quality_light)
 	# The sun crosses in the first half of the day and the moon in the second one, through the same windows.
 	var way := fposmod(hour, 0.5) * 2.0
 	for ray in get_children():

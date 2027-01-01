@@ -37,6 +37,7 @@ func _ready() -> void:
 	%Reset.pressed.connect(_reset)
 	%Back.pressed.connect(close)
 	Controls.changed.connect(_show_controls)
+	Settings.changed.connect(_refresh)
 	_set_active(false)
 
 
@@ -119,27 +120,10 @@ func _set_active(active: bool) -> void:
 
 
 func _refresh() -> void:
-	_list_window_sizes()
 	for row in _rows:
 		row.show_value(Settings.current.get(row.property))
 	_show_controls()
-	var is_windowed := Settings.current.window_mode == GameSettings.WindowMode.WINDOWED
-	%WindowSize.set_available(is_windowed)
-	%Scaling.set_available(not is_windowed)
-
-
-## Only the sizes that fit on this screen.
-func _list_window_sizes() -> void:
-	var names := PackedStringArray()
-	var heights: Array = []
-	var largest: int = Settings.largest_height()
-	for height in GameSettings.WINDOW_HEIGHTS:
-		if height <= largest:
-			names.append("%d x %d" % [height * 16 / 9, height])
-			heights.append(height)
-	%WindowSize.set_options(names, heights)
-	# The saved size may come from a larger screen.
-	Settings.current.window_height = mini(Settings.current.window_height, largest)
+	%Scaling.visible = Settings.current.fullscreen and Settings.has_choice_of_fit(DisplayServer.screen_get_size(get_window().current_screen))
 
 
 func _on_changed(value: Variant, row: SettingRow) -> void:
@@ -148,14 +132,11 @@ func _on_changed(value: Variant, row: SettingRow) -> void:
 	_play(move_cue)
 	if row.property == &"vibration" and Controls.device == Controls.Device.GAMEPAD:
 		Rumble.preview(preview_rumble)
-	if row.property == &"window_mode":
-		_refresh()
 
 
 func _reset() -> void:
 	if await _ask("Reset every setting?"):
 		Settings.reset()
-		_refresh()
 
 
 func _ask(question: String) -> bool:

@@ -12,5 +12,7 @@ extends Resource
 @export var torch_energy: Curve
 ## Size of the light of a torch. A short one leaves dark corners between them.
 @export_range(0.5, 4.0, 0.1) var torch_reach := 1.4
+## Share of plain light that low quality adds at night, because its torches light nothing.
+@export_range(0.0, 1.0, 0.05) var low_quality_light := 0.35
 ## How far to the side the light of the windows falls at sunrise and sunset, for each pixel down.
 @export_range(0.0, 1.0, 0.05) var widest_tilt := 0.45

@@ -29,7 +29,7 @@ offset = Vector2(-2, 0)
 hframes = 4
 script = ExtResource("4_ura5d")
 
-[node name="Light" type="PointLight2D" parent="." unique_id=486886425]
+[node name="Light" type="PointLight2D" parent="." unique_id=486886425 groups=["high_lights"]]
 position = Vector2(16, 14)
 color = Color(0.45, 0.78, 0.94, 1)
 energy = 0.95

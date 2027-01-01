@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://dxod0pbvh6t3a" path="res://scripts/arena/living_light.gd" id="2_ts0pp"]
 [ext_resource type="Material" path="res://assets/effects/glow.tres" id="3_5duy1"]
 
-[node name="LightShaft" type="PointLight2D" unique_id=1453928510]
+[node name="LightShaft" type="PointLight2D" unique_id=1453928510 groups=["high_lights"]]
 color = Color(1, 0.85, 0.62, 1)
 texture = ExtResource("1_csdci")
 offset = Vector2(0, 150)

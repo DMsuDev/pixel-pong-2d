@@ -40,7 +40,7 @@ sprite_frames = ExtResource("6_s2dwi")
 animation = &"idle"
 autoplay = "idle"
 
-[node name="Light" type="PointLight2D" parent="." unique_id=523826935]
+[node name="Light" type="PointLight2D" parent="." unique_id=523826935 groups=["high_lights"]]
 color = Color(1, 0.8392157, 0.52156866, 1)
 energy = 0.5
 texture = ExtResource("light")

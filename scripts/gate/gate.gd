@@ -122,6 +122,8 @@ func _open(haste: float) -> void:
 	# The first frames of a new screen are slow. They stay behind the gate.
 	for i in 3:
 		await get_tree().process_frame
+	while get_tree().get_first_node_in_group(ShaderWarmup.GROUP) != null:
+		await get_tree().process_frame
 	_is_blocking = false
 	Audio.play(open_cue)
 	%Sparks.restart()

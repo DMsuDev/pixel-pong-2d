@@ -4,6 +4,7 @@
 [ext_resource type="Resource" path="res://assets/audio/cues/ball_hit.tres" id="3_hyhqs"]
 [ext_resource type="Resource" path="res://assets/match/maps.tres" id="4_p00c2"]
 [ext_resource type="PackedScene" uid="uid://0lrhxyaduqcq" path="res://scenes/arena/tavern.tscn" id="4_xrboi"]
+[ext_resource type="PackedScene" path="res://scenes/effects/shader_warmup.tscn" id="5_384i2"]
 [ext_resource type="PackedScene" uid="uid://bya4mjv3wj103" path="res://scenes/effects/effects.tscn" id="5_p00c2"]
 [ext_resource type="PackedScene" uid="uid://cmbb55h8fpksd" path="res://scenes/train/train.tscn" id="5_pw1aq"]
 [ext_resource type="SpriteFrames" uid="uid://ds75ui2f5q4ad" path="res://assets/carts/cart_red.tres" id="10_5qw7s"]
@@ -22,6 +23,9 @@ maps = ExtResource("4_p00c2")
 unique_name_in_owner = true
 
 [node name="Tavern" parent="Map" unique_id=557582546 instance=ExtResource("4_xrboi")]
+
+[node name="ShaderWarmup" parent="." unique_id=721497031 instance=ExtResource("5_384i2")]
+position = Vector2(120, 290)
 
 [node name="Effects" parent="." unique_id=604139255 instance=ExtResource("5_p00c2")]
 unique_name_in_owner = true
@@ -65,6 +69,7 @@ position = Vector2(480, 290)
 
 [node name="Light" type="PointLight2D" parent="Ball" unique_id=641365902]
 color = Color(0.972549, 0.64705884, 0.22745098, 1)
+energy = 0.8
 texture = ExtResource("11_ob231")
 height = 30.0
 

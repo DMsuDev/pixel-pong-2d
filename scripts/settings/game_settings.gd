@@ -2,32 +2,34 @@ class_name GameSettings
 extends Resource
 ## The player's settings, with their limits and how they are stored.
 
-enum WindowMode { WINDOWED, BORDERLESS, EXCLUSIVE }
 enum Scaling { PIXEL_PERFECT, FILL }
+enum Quality { LOW, HIGH }
 
-const FILE_VERSION := 1
+const FILE_VERSION := 2
 const FPS_LIMITS: Array[int] = [0, 60, 120, 144, 240]
-## Windows of 16:9, like the game.
-const WINDOW_HEIGHTS: Array[int] = [540, 720, 900, 1080, 1440, 2160]
 const CONTROLS_SECTION := "controls"
 const GAMEPAD_SECTION := "gamepad"
 
 ## Where each value goes in the file.
 const SECTIONS: Dictionary[String, Array] = {
-	"display": ["window_mode", "window_height", "scaling", "vsync", "max_fps"],
+	"display": ["fullscreen", "window_size", "window_maximized", "scaling", "vsync", "max_fps", "quality"],
 	"audio": ["master_volume", "music_volume", "sfx_volume", "ui_volume"],
 	"game": ["camera_shake", "vibration", "always_show_controls", "p1_knows_controls", "p2_knows_controls", "gamepad_player"],
 }
 
 @export_group("Display")
-@export var window_mode := WindowMode.WINDOWED
-## Height of the window. The largest one that fits is used.
-@export_enum("960x540:540", "1280x720:720", "1600x900:900", "1920x1080:1080", "2560x1440:1440", "3840x2160:2160") var window_height: int = 1080
-## Only for the whole screen: a window is always filled.
+@export var fullscreen := false
+## Size that the player gave to the window. Zero is the largest exact one that fits.
+@export var window_size := Vector2i.ZERO
+@export var window_maximized := false
+## Only for the whole screen: a window is always filled. Pixel perfect leaves black bars if the screen is not a
+## multiple of the game.
 @export var scaling := Scaling.PIXEL_PERFECT
 @export var vsync := true
 ## Frames per second. 0 means no limit.
 @export var max_fps: int = 0
+## Lights that are drawn. The ones of the ball, the carts and the warnings always are.
+@export var quality := Quality.HIGH
 
 @export_group("Audio")
 @export_range(0.0, 1.0) var master_volume := 1.0
@@ -72,6 +74,8 @@ func load_from(path: String) -> void:
 	var file := ConfigFile.new()
 	if file.load(path) != OK:
 		return
+	if file.get_value("meta", "version", 1) is int and file.get_value("meta", "version", 1) < 2:
+		_read_old_window(file)
 	for section in SECTIONS:
 		for property: String in SECTIONS[section]:
 			var value: Variant = file.get_value(section, property, get(property))
@@ -89,19 +93,26 @@ func load_from(path: String) -> void:
 				button_bindings[StringName(action)] = button
 
 
+## Version 1 had two kinds of whole screen.
+func _read_old_window(file: ConfigFile) -> void:
+	var mode: Variant = file.get_value("display", "window_mode", 0)
+	if mode is int:
+		fullscreen = mode in [1, 2]
+
+
 func _is_valid(property: String, value: Variant) -> bool:
 	match property:
-		"window_mode":
-			return value is int and value in WindowMode.values()
+		"quality":
+			return value is int and value in Quality.values()
 		"scaling":
 			return value is int and value in Scaling.values()
-		"window_height":
-			return value is int and value in WINDOW_HEIGHTS
+		"window_size":
+			return value is Vector2i and (value == Vector2i.ZERO or mini(value.x, value.y) > 0)
 		"max_fps":
 			return value is int and value in FPS_LIMITS
 		"gamepad_player":
 			return value is int and value in [0, 1]
-		"vsync", "always_show_controls", "p1_knows_controls", "p2_knows_controls":
+		"fullscreen", "window_maximized", "vsync", "always_show_controls", "p1_knows_controls", "p2_knows_controls":
 			return value is bool
 	# Only volumes, camera shake and vibration are left. A comparison with NaN is always false.
 	return (value is float or value is int) and value >= 0.0 and value <= 1.0
