@@ -13,7 +13,8 @@ Godot is not on `PATH`: `D:\INSTALLERS\GAME_ENGINES\Godot\Godot_v4.8-stable_win6
 - `.claude/skills/` and `skills-lock.json` are versioned. Where the skills are junctions to `.agents/skills/`, git
   reads through them, so `.agents/` stays out. `addons/` is local tooling and is not versioned.
 - The lines of `project.godot` that enable `godot_ai` (`[editor_plugins]` and the `_mcp_game_helper` autoload)
-  stay uncommitted: without the plugin a clone would fail.
+  stay uncommitted: without the plugin a clone would fail. A local git clean filter (`filter.godotai`, set in
+  `.git/info/attributes`) hides them from `git status`.
 
 ## Working in Godot
 
