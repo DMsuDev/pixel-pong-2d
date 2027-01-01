@@ -4,12 +4,19 @@ name: Release
 on:
   push:
     tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Tag to build, e.g. v1.2.0 (leave only the v to use the tag picked above)"
+        default: "v"
 
 permissions:
   contents: write
 
 env:
   GODOT_VERSION: "4.8"
+  # The typed tag wins over the one picked to run the workflow. A push has no input.
+  TAG: ${{ inputs.tag != 'v' && inputs.tag || github.ref_name }}
 
 jobs:
   build:
@@ -19,11 +26,13 @@ jobs:
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: refs/tags/${{ env.TAG }}
 
       - name: Check that the tag matches the project version
         run: |
-          if ! grep -qxF "config/version=\"${GITHUB_REF_NAME#v}\"" project.godot; then
-            echo "::error::$GITHUB_REF_NAME does not match config/version in project.godot"
+          if ! grep -qxF "config/version=\"${TAG#v}\"" project.godot; then
+            echo "::error::$TAG does not match config/version in project.godot"
             exit 1
           fi
 
@@ -43,7 +52,7 @@ jobs:
         run: |
           timeout 300 "$GODOT" --headless --path . --import
           timeout 300 "$GODOT" --headless --path . --import
-          version="${GITHUB_REF_NAME#v}"
+          version="${TAG#v}"
           windows="$RUNNER_TEMP/windows/PixelPong2D"
           linux="$RUNNER_TEMP/linux/PixelPong2D"
           dist="$RUNNER_TEMP/dist"
@@ -67,8 +76,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1; then
-            gh release upload "$GITHUB_REF_NAME" "$RUNNER_TEMP"/dist/*
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            gh release upload "$TAG" "$RUNNER_TEMP"/dist/* --clobber
           else
-            gh release create "$GITHUB_REF_NAME" "$RUNNER_TEMP"/dist/* --draft --verify-tag --generate-notes --title "$GITHUB_REF_NAME"
+            gh release create "$TAG" "$RUNNER_TEMP"/dist/* --draft --verify-tag --generate-notes --title "$TAG"
           fi
