@@ -69,6 +69,7 @@ position = Vector2(480, 290)
 
 [node name="Light" type="PointLight2D" parent="Ball" unique_id=641365902]
 color = Color(0.972549, 0.64705884, 0.22745098, 1)
+energy = 0.8
 texture = ExtResource("11_ob231")
 height = 30.0
 
