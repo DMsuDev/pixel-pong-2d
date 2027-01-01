@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://bnv1lrbq0cuhl"]
 
 [ext_resource type="Script" uid="uid://blyb1ixlhqpqp" path="res://scripts/obstacles/obstacle.gd" id="1_s2dwi"]
-[ext_resource type="PackedScene" uid="uid://tmwbjiqbyipe" path="res://scenes/menu/one_shot_effect.tscn" id="2_ms252"]
 [ext_resource type="Resource" path="res://assets/audio/cues/obstacle_land.tres" id="3_xqfkw"]
 [ext_resource type="Resource" path="res://assets/audio/cues/obstacle_hit.tres" id="4_art6t"]
 [ext_resource type="Resource" path="res://assets/audio/cues/obstacle_break.tres" id="5_xwp2e"]
@@ -18,7 +17,6 @@ radius = 14.0
 collision_layer = 32
 collision_mask = 0
 script = ExtResource("1_s2dwi")
-effect_scene = ExtResource("2_ms252")
 break_effect = &"rubble"
 land_cue = ExtResource("3_xqfkw")
 hit_cue = ExtResource("4_art6t")

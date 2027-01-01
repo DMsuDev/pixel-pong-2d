@@ -8,7 +8,7 @@ signal balls_wanted
 @export var left_team: Team
 @export var right_team: Team
 @export var camera: ShakeCamera
-@export var effect_scene: PackedScene
+@export var effects: Effects
 
 @export_group("Obstacles")
 @export var obstacle_scenes: Array[PackedScene] = []
@@ -80,7 +80,7 @@ func drop(at: Vector2) -> void:
 
 
 func explode(at: Vector2) -> void:
-	_add_effect(&"explosion", at)
+	effects.play(&"explosion", at)
 	camera.shake(blast_shake)
 	Audio.play(blast_cue)
 	for ball: Ball in get_tree().get_nodes_in_group(&"balls"):
@@ -100,7 +100,7 @@ func _is_free(place: Vector2) -> bool:
 
 
 func _on_taken(power_up: PowerUp, cart: Cart) -> void:
-	_add_effect(&"pickup", power_up.position)
+	effects.play(&"pickup", power_up.position)
 	Audio.play(pickup_cue)
 	var team := left_team if cart.side < 0 else right_team
 	var rival := right_team if cart.side < 0 else left_team
@@ -111,10 +111,3 @@ func _on_taken(power_up: PowerUp, cart: Cart) -> void:
 			rival.start_power(&"freeze")
 		_:
 			team.start_power(power_up.kind)
-
-
-func _add_effect(effect: StringName, at: Vector2) -> void:
-	var sprite: AnimatedSprite2D = effect_scene.instantiate()
-	sprite.position = at
-	add_child(sprite)
-	sprite.start(effect)

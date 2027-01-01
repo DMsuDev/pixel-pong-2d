@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://bya4mjv3wj103"]
+
+[ext_resource type="Script" uid="uid://dgvq7v1s0fgom" path="res://scripts/effects/effects.gd" id="1_75gm4"]
+[ext_resource type="PackedScene" uid="uid://tmwbjiqbyipe" path="res://scenes/effects/one_shot_effect.tscn" id="2_853k1"]
+[ext_resource type="PackedScene" path="res://scenes/effects/crater.tscn" id="3_phogi"]
+[ext_resource type="PackedScene" path="res://scenes/effects/goal_blast.tscn" id="4_3o58x"]
+[ext_resource type="PackedScene" path="res://scenes/effects/hit_blast.tscn" id="5_yvqsf"]
+[ext_resource type="PackedScene" path="res://scenes/effects/miss_blast.tscn" id="6_gwhiu"]
+
+[node name="Effects" type="Node2D" unique_id=604139255 groups=["effects"]]
+script = ExtResource("1_75gm4")
+effect_scene = ExtResource("2_853k1")
+crater_scene = ExtResource("3_phogi")
+blasts = Dictionary[StringName, PackedScene]({
+&"goal": ExtResource("4_3o58x"),
+&"hit": ExtResource("5_yvqsf"),
+&"miss": ExtResource("6_gwhiu")
+})
+
+[node name="Floor" type="Node2D" parent="." unique_id=1041917470]
+unique_name_in_owner = true
+
+[node name="Middle" type="Node2D" parent="." unique_id=716947755]
+unique_name_in_owner = true
+z_index = 2
+
+[node name="Top" type="Node2D" parent="." unique_id=1802587898]
+unique_name_in_owner = true
+z_index = 3

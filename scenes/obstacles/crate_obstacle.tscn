@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://cngdrkh78fuek"]
 
 [ext_resource type="Script" uid="uid://blyb1ixlhqpqp" path="res://scripts/obstacles/obstacle.gd" id="1_4ucts"]
-[ext_resource type="PackedScene" uid="uid://tmwbjiqbyipe" path="res://scenes/menu/one_shot_effect.tscn" id="2_m5sjm"]
 [ext_resource type="Resource" path="res://assets/audio/cues/obstacle_land.tres" id="3_n0iti"]
 [ext_resource type="Resource" path="res://assets/audio/cues/obstacle_hit.tres" id="4_1rdir"]
 [ext_resource type="Resource" path="res://assets/audio/cues/obstacle_break.tres" id="5_mmgqm"]
@@ -18,7 +17,6 @@ size = Vector2(28, 28)
 collision_layer = 32
 collision_mask = 0
 script = ExtResource("1_4ucts")
-effect_scene = ExtResource("2_m5sjm")
 land_cue = ExtResource("3_n0iti")
 hit_cue = ExtResource("4_1rdir")
 break_cue = ExtResource("5_mmgqm")

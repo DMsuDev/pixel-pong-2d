@@ -10,7 +10,6 @@ signal game_loaded
 @export var match_scene: PackedScene
 ## Weapons of the train that can also come alone.
 @export var weapon_cars: Dictionary[StringName, PackedScene] = {}
-@export var blasts: Dictionary[StringName, PackedScene] = {}
 ## Goals to win, so many that a match never ends.
 @export var goals := 99
 
@@ -204,15 +203,13 @@ func repair_cart() -> void:
 
 
 func show_effect(effect: StringName) -> void:
+	var effects: Effects = game.get_node("%Effects")
 	if effect == &"crater":
-		game.get_node("%Shots")._add_crater(spot)
-	elif blasts.has(effect):
-		var blast: Blast = blasts[effect].instantiate()
-		blast.position = spot.round()
-		game.get_node("%Effects").add_child(blast)
-		blast.start(Vector2(1.0 if spot.x < game_size.x / 2.0 else -1.0, 0.0))
+		effects.add_crater(spot)
+	elif effects.blasts.has(effect):
+		effects.blast(effect, spot, Vector2(1.0 if spot.x < game_size.x / 2.0 else -1.0, 0.0))
 	else:
-		game.add_effect(effect, spot.round())
+		effects.play(effect, spot)
 
 
 func break_shield() -> void:
@@ -238,9 +235,10 @@ func clear() -> void:
 	for car in _cars:
 		car.queue_free()
 	_cars.clear()
-	for layer: String in ["%Items", "%Shots", "%Balls", "%Effects"]:
+	for layer: String in ["%Items", "%Shots", "%Balls"]:
 		for one in game.get_node(layer).get_children():
 			one.queue_free()
+	game.get_node("%Effects").clear()
 
 
 ## With the panel the window grows, so nothing covers the court.
