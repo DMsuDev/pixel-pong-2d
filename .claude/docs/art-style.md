@@ -83,6 +83,7 @@ Los shaders de fuego y humo toman sus colores de `assets/effects/pixel_fire.gdsh
 - Los faroles de la caverna se quedan en energía 0.65, porque los del marco de la mina están muy juntos y su luz se suma. La de la señal del tren es de 0.6.
 - Las antorchas azules (`torch_cold`) son del calabozo y van junto a las ventanas y las celdas.
 - Si algún día hay resplandor (glow), su intensidad queda por debajo de 0.3 y su umbral en 1.1 o más.
+- Con calidad baja no hay luz de antorchas, y el ambiente se aclara un 35 % (`low_quality_light`). Toda luz nueva de adorno va en el grupo `high_lights`, que solo se enciende con calidad alta.
 - Las luces no proyectan sombras. Los objetos llevan solo su sombra de contacto.
 - Las luces fijas nunca están quietas: la antorcha tiembla, la lava respira despacio y cada cristal late a su ritmo. Solo bajan desde su energía, nunca la superan, y no hay destellos bruscos.
 - Un bloque de tiles recibe 16 luces como mucho. Si un mapa tiene más, se baja el `Rendering Quadrant Size` de sus capas para que ninguna se pierda.
