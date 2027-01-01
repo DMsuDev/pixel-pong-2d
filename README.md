@@ -8,8 +8,9 @@
 [![Godot](https://img.shields.io/badge/Godot-4.8-58a8d8?style=flat-square&logo=godotengine&logoColor=white)](https://godotengine.org)
 ![Platform](https://img.shields.io/badge/platform-Windows-586484?style=flat-square&logo=windows&logoColor=white)
 ![Players](https://img.shields.io/badge/players-1--2-64a84c?style=flat-square)
+[![License](https://img.shields.io/badge/code-GPL--3.0-8048c0?style=flat-square)](#license)
 
-[Overview](#overview) · [Gallery](#gallery) · [Features](#features) · [Controls](#controls) · [Getting started](#getting-started) · [Credits](#credits)
+[Overview](#overview) · [Gallery](#gallery) · [Features](#features) · [Controls](#controls) · [Getting started](#getting-started) · [Credits](#credits) · [License](#license)
 
 <img src=".github/media/war.gif" width="960" alt="A war train crosses the castle and takes aim at both carts">
 
@@ -121,3 +122,16 @@ Add a suite name after `--` to run only that one. The names are listed at the to
 
 The art, the font and the melodies were made for this game. The recordings behind the music and some of the effects are
 CC0. Their authors are listed in [sound credits](.claude/docs/sound-credits.md).
+
+## License
+
+| What | License |
+|---|---|
+| Game code | [GPL-3.0](LICENSE) |
+| Art, music, name and logo | [All rights reserved](LICENSE-ASSETS) |
+| Agent skills in `.claude/skills/` | [Apache 2.0](.claude/skills/LICENSE) |
+
+You can study, change and share the code under the terms of version 3 of the GPL. A version of your own needs its own art,
+music, name and logo.
+
+Copyright (c) 2026-2027 Dayron Mustelier.
