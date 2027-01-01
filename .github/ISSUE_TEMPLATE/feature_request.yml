@@ -1,0 +1,49 @@
+name: "Idea or improvement"
+description: "Suggest something new, or a change to how the game plays, looks or sounds."
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Check the [existing issues](https://github.com/DMsuDev/pixel-pong-2d/issues?q=is%3Aissue) first.
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: "Area"
+      options:
+        - "Ball, carts and parry"
+        - "Game balance and difficulty"
+        - "Maps"
+        - "Trains and weapons"
+        - "Power-ups"
+        - "AI"
+        - "Menus and HUD"
+        - "Art and effects"
+        - "Music and sound"
+        - "Controls and accessibility"
+        - "Other"
+    validations:
+      required: true
+
+  - type: textarea
+    id: idea
+    attributes:
+      label: "Idea"
+      description: "What should be added or changed?"
+    validations:
+      required: true
+
+  - type: textarea
+    id: motivation
+    attributes:
+      label: "What it adds to a match"
+      description: "What gets more fun, clearer or fairer for the players?"
+    validations:
+      required: true
+
+  - type: textarea
+    id: references
+    attributes:
+      label: "Sketches or references"
+      description: "Mockups, clips or games that do something similar."
