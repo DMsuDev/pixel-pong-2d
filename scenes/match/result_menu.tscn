@@ -1,8 +1,11 @@
 [gd_scene format=3 uid="uid://druthyd8n0ofp"]
 
 [ext_resource type="Script" uid="uid://dv3g0jh7gbtj1" path="res://scripts/ui/hanging_menu.gd" id="2_6d2ur"]
+[ext_resource type="Script" uid="uid://csvxa86180vst" path="res://scripts/match/player_profile.gd" id="2_n0rlw"]
 [ext_resource type="Resource" path="res://assets/audio/cues/ui_move.tres" id="3_0dble"]
+[ext_resource type="Resource" path="res://assets/match/player_red.tres" id="3_i0akt"]
 [ext_resource type="Resource" path="res://assets/audio/cues/ui_confirm.tres" id="4_pxr7b"]
+[ext_resource type="Resource" path="res://assets/match/player_blue.tres" id="4_t1t1o"]
 [ext_resource type="Resource" path="res://assets/ui/hanging_motion.tres" id="5_i4h4x"]
 [ext_resource type="Texture2D" uid="uid://bip70l4wnh6lm" path="res://assets/ui/chain_link.png" id="6_tpqvs"]
 [ext_resource type="Resource" path="res://assets/audio/cues/sign_drop.tres" id="7_xenc2"]
@@ -19,6 +22,7 @@
 layer = 9
 script = ExtResource("result")
 menu_scene = "res://scenes/menu/main_menu.tscn"
+players = Array[ExtResource("2_n0rlw")]([ExtResource("3_i0akt"), ExtResource("4_t1t1o")])
 
 [node name="Shade" type="ColorRect" parent="." unique_id=1337447269]
 unique_name_in_owner = true

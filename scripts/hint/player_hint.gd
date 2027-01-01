@@ -5,8 +5,6 @@ extends Node2D
 ## Every control has been tried.
 signal learned
 
-## Start of the names of the actions: p1 or p2.
-@export var player := "p1"
 @export_group("Place")
 ## From the cart to the key of the parry, toward the court.
 @export_custom(PROPERTY_HINT_NONE, "suffix:px") var front_distance := 56.0
@@ -19,6 +17,12 @@ var cart: Cart:
 	set(value):
 		cart = value
 		%Spark.position.x = absf(%Spark.position.x) * -cart.side
+		for key in _keys:
+			key.action = StringName("%s_%s" % [player, key.control])
+## Start of the names of its actions: p1 or p2.
+var player: String:
+	get:
+		return cart.profile.prefix
 
 var _keys: Array[ControlKey] = []
 
@@ -26,8 +30,6 @@ var _keys: Array[ControlKey] = []
 func _ready() -> void:
 	hide()
 	_keys.assign(find_children("*", "ControlKey", true, false))
-	for key in _keys:
-		key.action = StringName("%s_%s" % [player, key.control])
 	Controls.changed.connect(_refresh)
 
 

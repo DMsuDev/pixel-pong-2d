@@ -23,8 +23,6 @@ signal touched(fire: FireZone)
 @export_custom(PROPERTY_HINT_NONE, "suffix:s") var end_time := 0.35
 
 @export_group("Marks")
-## Colors of the player in danger, the left one first.
-@export var colors: Array[Color] = [Color("e8664c"), Color("58a8d8")]
 @export_custom(PROPERTY_HINT_NONE, "suffix:px") var dot_distance := 14.0
 @export_custom(PROPERTY_HINT_NONE, "suffix:px") var dot_size := 4.0
 @export_custom(PROPERTY_HINT_NONE, "suffix:px/s") var dot_speed := 30.0
@@ -129,5 +127,5 @@ func _dotted(from: Vector2, to: Vector2) -> void:
 	var place := fmod(_age * dot_speed, dot_distance)
 	while place < from.distance_to(to) - dot_size:
 		var at := from.move_toward(to, place)
-		%Marks.draw_rect(Rect2((at - Vector2.ONE * dot_size / 2.0).round(), Vector2.ONE * dot_size), colors[0 if cart.side < 0 else 1])
+		%Marks.draw_rect(Rect2((at - Vector2.ONE * dot_size / 2.0).round(), Vector2.ONE * dot_size), cart.profile.color)
 		place += dot_distance

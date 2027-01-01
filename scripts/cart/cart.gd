@@ -11,8 +11,8 @@ enum ShotResult { PARRIED, BROKEN, SAFE }
 ## Share of the distance left that it covers in a second when it arrives.
 const ARRIVAL := 15.0
 
-## Side of the court it defends: -1 is left, 1 is right.
-@export_enum("Left:-1", "Right:1") var side: int = -1
+## Player who drives it. Its side, color and keys come from there.
+@export var profile: PlayerProfile
 
 @export_group("Movement")
 @export_custom(PROPERTY_HINT_NONE, "suffix:px/s") var max_speed := 420.0
@@ -55,6 +55,10 @@ const ARRIVAL := 15.0
 @export_group("Freeze")
 @export var frozen_color := Color(0.42, 0.62, 1.0)
 
+## Side of the court it defends: -1 is left, 1 is right.
+var side: int:
+	get:
+		return profile.side
 ## Wanted direction, from -1 (up) to 1 (down).
 var steering := 0.0
 ## The wheels are locked at high speed.
