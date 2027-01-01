@@ -28,6 +28,8 @@ func _press(path: String) -> void:
 
 
 func _test_quiet() -> void:
+	# A viewport inside the window does not take the filter of the project on its own.
+	_expect(_room.get_node("%Screen").canvas_item_default_texture_filter, Viewport.DEFAULT_CANVAS_ITEM_TEXTURE_FILTER_NEAREST, "quiet: the pixels stay sharp")
 	_expect(_room._train().has_calls, false, "quiet: no train comes on its own")
 	_expect(_room.find_children("*", "BaseButton", true, false).filter(
 			func(button: Control) -> bool: return _room.get_node("%Panel").is_ancestor_of(button) and button.focus_mode != Control.FOCUS_NONE).size(), 0, "quiet: the buttons never take the keys")
