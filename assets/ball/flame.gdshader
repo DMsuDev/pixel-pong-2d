@@ -2,6 +2,8 @@ shader_type canvas_item;
 render_mode unshaded;
 // Fire along the path of the ball, on whole pixels and in flat bands of color.
 
+#include "res://assets/effects/pixel_fire.gdshaderinc"
+
 const int POINTS = 16;
 const int SPARKS = 18;
 
@@ -36,30 +38,8 @@ uniform float raggedness : hint_range(0.0, 2.0) = 1.15;
 // How far the tail sways.
 uniform float sway : hint_range(0.0, 20.0) = 4.0;
 
-group_uniforms colors;
-uniform vec3 smoulder : source_color = vec3(0.431, 0.110, 0.204);
-uniform vec3 red : source_color = vec3(0.706, 0.227, 0.173);
-uniform vec3 orange : source_color = vec3(0.910, 0.416, 0.157);
-uniform vec3 amber : source_color = vec3(0.973, 0.647, 0.227);
-uniform vec3 yellow : source_color = vec3(0.988, 0.847, 0.408);
-uniform vec3 core : source_color = vec3(1.0, 0.965, 0.800);
-
 varying vec2 world;
 varying flat vec2 center;
-
-float hash(vec2 p) {
-	vec3 q = fract(vec3(p.xyx) * 0.1031);
-	q += dot(q, q.yzx + 33.33);
-	return fract((q.x + q.y) * q.z);
-}
-
-float noise(vec2 p) {
-	vec2 cell = floor(p);
-	vec2 f = fract(p);
-	f = f * f * (3.0 - 2.0 * f);
-	return mix(mix(hash(cell), hash(cell + vec2(1.0, 0.0)), f.x),
-			mix(hash(cell + vec2(0.0, 1.0)), hash(cell + vec2(1.0, 1.0)), f.x), f.y);
-}
 
 void vertex() {
 	world = (MODEL_MATRIX * vec4(VERTEX, 0.0, 1.0)).xy;
@@ -94,26 +74,26 @@ void fragment() {
 	heat -= flicker * raggedness * mix(0.35, 1.0, age);
 	heat = heat * mix(1.6, 0.85, age) + 0.1;
 	float middle = distance(pixel, floor(center) + 0.5);
-	vec3 color = smoulder;
-	color = heat > 0.12 ? red : color;
-	color = heat > 0.28 ? orange : color;
-	color = heat > 0.48 ? amber : color;
-	color = heat > 0.70 ? yellow : color;
-	color = middle < core_radius + 2.0 ? yellow : color;
-	color = middle < core_radius ? core : color;
+	vec3 color = FIRE_SMOULDER;
+	color = heat > 0.12 ? FIRE_RED : color;
+	color = heat > 0.28 ? FIRE_ORANGE : color;
+	color = heat > 0.48 ? FIRE_AMBER : color;
+	color = heat > 0.70 ? FIRE_YELLOW : color;
+	color = middle < core_radius + 2.0 ? FIRE_YELLOW : color;
+	color = middle < core_radius ? FIRE_CORE : color;
 	if (is_ember) {
 		float hot = 1.0 - distance(place, aim * aim_shift) / (ember_radius + 3.0);
 		// Dark cracks that close when it glows.
 		hot += breath * 0.14 - noise(place / 2.5 + 40.0) * mix(0.4, 0.2, breath);
-		color = hot > 0.0 ? red : smoulder;
-		color = hot > 0.18 ? orange : color;
-		color = hot > 0.36 ? amber : color;
-		color = hot > 0.52 ? yellow : color;
-		color = hot > 0.68 ? core : color;
+		color = hot > 0.0 ? FIRE_RED : FIRE_SMOULDER;
+		color = hot > 0.18 ? FIRE_ORANGE : color;
+		color = hot > 0.36 ? FIRE_AMBER : color;
+		color = hot > 0.52 ? FIRE_YELLOW : color;
+		color = hot > 0.68 ? FIRE_CORE : color;
 		// The ball grows with the sparks that arrive, and glows whole for a moment.
 		float size = ember_radius * smoothstep(0.35, 0.9, born);
-		color = born < 1.0 && middle < size * 0.7 ? mix(born > 0.75 ? core : yellow, color, step(0.94, born)) : color;
-		color = middle > size - 1.5 ? smoulder : color;
+		color = born < 1.0 && middle < size * 0.7 ? mix(born > 0.75 ? FIRE_CORE : FIRE_YELLOW, color, step(0.94, born)) : color;
+		color = middle > size - 1.5 ? FIRE_SMOULDER : color;
 		heat = middle < size ? 1.0 : 0.0;
 		for (int i = 0; i < SPARKS && born < 1.0; i++) {
 			float own = hash(vec2(float(i), 11.0));
@@ -128,7 +108,7 @@ void fragment() {
 				float far = spark_reach * (0.6 + own * 0.4) * (1.0 - before * before);
 				vec2 at = floor(vec2(cos(turn - float(j) * 0.12), sin(turn - float(j) * 0.12)) * far) + 0.5;
 				if (max(abs(place.x - at.x), abs(place.y - at.y)) < (j == 0 ? 1.6 : 1.0) && born > own * 0.2) {
-					color = j == 0 ? (way > 0.6 ? core : yellow) : (j == 1 ? amber : red);
+					color = j == 0 ? (way > 0.6 ? FIRE_CORE : FIRE_YELLOW) : (j == 1 ? FIRE_AMBER : FIRE_RED);
 					heat = 1.0;
 				}
 			}

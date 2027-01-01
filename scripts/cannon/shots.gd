@@ -5,12 +5,7 @@ extends Node2D
 @export var left_team: Team
 @export var right_team: Team
 @export var shot_scene: PackedScene
-@export var effect_scene: PackedScene
-@export var hit_blast: PackedScene
-@export var miss_blast: PackedScene
-@export var crater_scene: PackedScene
-## The craters go here, under the carts and the train.
-@export var floor_layer: Node2D
+@export var effects: Effects
 @export var camera: ShakeCamera
 ## Time between two cannon balls that arrive at the same player.
 @export_custom(PROPERTY_HINT_NONE, "suffix:s") var gap := 0.7
@@ -77,30 +72,8 @@ func danger(side: int) -> Shot:
 	return next
 
 
-func add_effect(effect: StringName, at: Vector2) -> void:
-	var sprite: AnimatedSprite2D = effect_scene.instantiate()
-	sprite.position = at.round()
-	add_child(sprite)
-	sprite.start(effect)
-
-
-func _add_blast(scene: PackedScene, at: Vector2) -> void:
-	var blast: Blast = scene.instantiate()
-	blast.position = at.round()
-	add_child(blast)
-	blast.start()
-
-
-func _add_crater(at: Vector2) -> void:
-	var crater: Node2D = crater_scene.instantiate()
-	crater.position = at.round()
-	floor_layer.add_child(crater)
-	# Under the obstacles too.
-	floor_layer.move_child(crater, 0)
-
-
 func on_fired(shot: Shot) -> void:
-	add_effect(&"muzzle", shot.from)
+	effects.play(&"muzzle", shot.from)
 	camera.shake(shot_shake)
 
 
@@ -140,42 +113,42 @@ func _on_fire_touched(fire: FireZone) -> void:
 		# It protects, but it gives nothing back, so nobody lives in the fire with one parry after another.
 		return
 	if team_of(cart.side).use_shield(cart.global_position.y):
-		add_effect(&"parry", cart.global_position)
+		effects.play(&"parry", cart.global_position)
 		Audio.play(shield_cue)
 		fire.put_out()
 	elif cart.take_shot() == Cart.ShotResult.BROKEN:
-		_add_blast(hit_blast, cart.global_position)
+		effects.blast(&"hit", cart.global_position)
 		camera.shake(break_shake)
 
 
 func _on_arrived(shot: Shot) -> void:
 	shot.queue_free()
 	if not shot.reaches_cart():
-		_add_blast(miss_blast, shot.to)
-		_add_crater(shot.to)
+		effects.blast(&"miss", shot.to)
+		effects.add_crater(shot.to)
 		Audio.play(miss_cue)
 		return
 	if team_of(shot.cart.side).use_shield(shot.to.y):
-		add_effect(&"parry", shot.to)
+		effects.play(&"parry", shot.to)
 		Audio.play(shield_cue)
 		return
 	match shot.cart.take_shot():
 		Cart.ShotResult.PARRIED:
-			add_effect(&"parry", shot.to)
+			effects.play(&"parry", shot.to)
 			camera.shake(parry_shake)
 			Audio.play(parry_cue)
 			_send_back(shot)
 		Cart.ShotResult.BROKEN:
-			_add_blast(hit_blast, shot.cart.global_position)
+			effects.blast(&"hit", shot.cart.global_position)
 			camera.shake(break_shake)
 		Cart.ShotResult.SAFE:
-			add_effect(&"impact", shot.to)
+			effects.play(&"impact", shot.to)
 			Audio.play(miss_cue)
 
 
 func _on_blocked(shot: Shot, obstacle: Obstacle) -> void:
 	shot.queue_free()
-	_add_blast(hit_blast, obstacle.global_position)
+	effects.blast(&"hit", obstacle.global_position)
 	Audio.play(miss_cue)
 	obstacle.break_apart()
 

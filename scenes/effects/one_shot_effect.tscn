@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://tmwbjiqbyipe"]
 
 [ext_resource type="Material" path="res://assets/effects/glow.tres" id="1_g2by0"]
-[ext_resource type="Script" uid="uid://cwaa0s5k6coec" path="res://scripts/menu/one_shot_effect.gd" id="2_tcwfu"]
+[ext_resource type="Script" uid="uid://cwaa0s5k6coec" path="res://scripts/effects/one_shot_effect.gd" id="2_tcwfu"]
 [ext_resource type="SpriteFrames" path="res://assets/effects/fx_dust.tres" id="dust"]
 [ext_resource type="SpriteFrames" path="res://assets/effects/fx_pickup.tres" id="7_do5k1"]
 [ext_resource type="SpriteFrames" path="res://assets/effects/fx_muzzle.tres" id="8_qkg2r"]

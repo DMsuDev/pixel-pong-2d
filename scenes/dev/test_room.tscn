@@ -8,9 +8,6 @@
 [ext_resource type="PackedScene" path="res://scenes/train/mortar_car.tscn" id="mortar"]
 [ext_resource type="PackedScene" path="res://scenes/train/ballista_car.tscn" id="ballista"]
 [ext_resource type="PackedScene" path="res://scenes/train/dragon_car.tscn" id="dragon"]
-[ext_resource type="PackedScene" path="res://scenes/effects/goal_blast.tscn" id="b_goal"]
-[ext_resource type="PackedScene" path="res://scenes/effects/hit_blast.tscn" id="b_hit"]
-[ext_resource type="PackedScene" path="res://scenes/effects/miss_blast.tscn" id="b_miss"]
 [ext_resource type="Script" path="res://scripts/train/train_kind.gd" id="kind"]
 [ext_resource type="Resource" path="res://assets/train/kinds/cargo.tres" id="k_cargo"]
 [ext_resource type="Resource" path="res://assets/train/kinds/prize.tres" id="k_prize"]
@@ -50,11 +47,6 @@ weapon_cars = Dictionary[StringName, PackedScene]({
 &"mortar": ExtResource("mortar"),
 &"ballista": ExtResource("ballista"),
 &"dragon": ExtResource("dragon")
-})
-blasts = Dictionary[StringName, PackedScene]({
-&"goal": ExtResource("b_goal"),
-&"hit": ExtResource("b_hit"),
-&"miss": ExtResource("b_miss")
 })
 
 [node name="Split" type="Control" parent="."]

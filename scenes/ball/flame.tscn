@@ -20,12 +20,6 @@ shader_parameter/aim_shift = 3.0
 shader_parameter/flame_size = 7.0
 shader_parameter/raggedness = 1.15
 shader_parameter/sway = 4.0
-shader_parameter/smoulder = Color(0.431, 0.11, 0.204, 1)
-shader_parameter/red = Color(0.706, 0.227, 0.173, 1)
-shader_parameter/orange = Color(0.91, 0.416, 0.157, 1)
-shader_parameter/amber = Color(0.973, 0.647, 0.227, 1)
-shader_parameter/yellow = Color(0.988, 0.847, 0.408, 1)
-shader_parameter/core = Color(1, 0.965, 0.8, 1)
 
 [node name="Flame" type="Node2D" unique_id=366266768]
 material = SubResource("ShaderMaterial_2flpn")

@@ -11,7 +11,6 @@ extends StaticBody2D
 @export_custom(PROPERTY_HINT_NONE, "suffix:s") var fall_time := 0.35
 
 @export_group("Effects")
-@export var effect_scene: PackedScene
 @export var break_effect := &"splinters"
 @export var land_effect := &"dust"
 ## Distance from the center to the floor, where the dust comes out.
@@ -58,22 +57,20 @@ func stops(at: Vector2, radius: float) -> bool:
 
 
 func break_apart() -> void:
-	_add_effect(break_effect, global_position)
+	_effects().play(break_effect, global_position)
 	Audio.play(break_cue)
 	queue_free()
 
 
 func _land() -> void:
 	_is_on_the_floor = true
-	_add_effect(land_effect, global_position + Vector2(0.0, foot))
+	_effects().play(land_effect, global_position + Vector2(0.0, foot))
 	Audio.play(land_cue)
 
 
-func _add_effect(effect_name: StringName, at: Vector2) -> void:
-	var effect: AnimatedSprite2D = effect_scene.instantiate()
-	add_sibling(effect)
-	effect.global_position = at
-	effect.start(effect_name)
+## It appears during the match, so nobody can give it the node in the editor.
+func _effects() -> Effects:
+	return get_tree().get_first_node_in_group(&"effects")
 
 
 func _is_over_ball() -> bool:

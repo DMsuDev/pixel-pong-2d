@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://p2ux3dlo77sp"]
 
 [ext_resource type="Script" uid="uid://c5ga53eden7ms" path="res://scripts/menu/backdrop.gd" id="1_384i2"]
-[ext_resource type="PackedScene" uid="uid://tmwbjiqbyipe" path="res://scenes/menu/one_shot_effect.tscn" id="2_ob231"]
 [ext_resource type="Resource" path="res://assets/audio/cues/ball_hit.tres" id="3_hyhqs"]
 [ext_resource type="Resource" path="res://assets/match/maps.tres" id="4_p00c2"]
 [ext_resource type="PackedScene" uid="uid://0lrhxyaduqcq" path="res://scenes/arena/tavern.tscn" id="4_xrboi"]
+[ext_resource type="PackedScene" uid="uid://bya4mjv3wj103" path="res://scenes/effects/effects.tscn" id="5_p00c2"]
 [ext_resource type="PackedScene" uid="uid://cmbb55h8fpksd" path="res://scenes/train/train.tscn" id="5_pw1aq"]
 [ext_resource type="SpriteFrames" uid="uid://ds75ui2f5q4ad" path="res://assets/carts/cart_red.tres" id="10_5qw7s"]
 [ext_resource type="Texture2D" uid="uid://cvxeo1pxqvgby" path="res://assets/arena/lights/light_bands.png" id="11_ob231"]
@@ -15,7 +15,6 @@
 
 [node name="Backdrop" type="Node2D" unique_id=255603808]
 script = ExtResource("1_384i2")
-effect_scene = ExtResource("2_ob231")
 hit_cue = ExtResource("3_hyhqs")
 maps = ExtResource("4_p00c2")
 
@@ -23,6 +22,9 @@ maps = ExtResource("4_p00c2")
 unique_name_in_owner = true
 
 [node name="Tavern" parent="Map" unique_id=557582546 instance=ExtResource("4_xrboi")]
+
+[node name="Effects" parent="." unique_id=604139255 instance=ExtResource("5_p00c2")]
+unique_name_in_owner = true
 
 [node name="Train" parent="." unique_id=628492452 instance=ExtResource("5_pw1aq")]
 unique_name_in_owner = true

@@ -118,11 +118,14 @@ func _test_effects() -> void:
 	for button in _room.get_node("%Panel/%Effects").get_children() + _room.get_node("%Panel/%Obstacles").get_children():
 		button.pressed.emit()
 	await _ticks(2)
-	_expect(_room.game.get_node("%Items").get_child_count(), 4, "effects: three obstacles and a crater")
-	_expect(_room.game.get_node("%Effects").get_child_count() >= 7, true, "effects: the others")
+	var effects := _room.game.get_node("%Effects")
+	var count := func(layer: String) -> int: return effects.get_node(layer).get_child_count()
+	_expect(_room.game.get_node("%Items").get_child_count(), 3, "effects: three obstacles")
+	_expect(count.call("Floor"), 1, "effects: a crater")
+	_expect(count.call("Middle") + count.call("Top") >= 7, true, "effects: the others")
 	_room.clear()
 	await _ticks(2)
-	_expect(_room.game.get_node("%Items").get_child_count() + _room.game.get_node("%Effects").get_child_count(), 0, "effects: all gone")
+	_expect(_room.game.get_node("%Items").get_child_count() + count.call("Floor") + count.call("Middle") + count.call("Top"), 0, "effects: all gone")
 
 
 func _test_time() -> void:

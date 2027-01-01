@@ -5,7 +5,6 @@ const COURT_TOP := 140.0
 const COURT_BOTTOM := 438.0
 const MIDDLE := Vector2(480, 290)
 
-@export var effect_scene: PackedScene
 @export var hit_cue: SoundCue
 ## Plays no sound for the hits.
 @export var quiet := true
@@ -79,16 +78,9 @@ func throw_ball(to: Vector2, seconds: float) -> void:
 	var tween := create_tween()
 	tween.tween_property(%Ball, "position", to, seconds)
 	await tween.finished
-	add_effect(&"impact", to)
+	%Effects.play(&"impact", to)
 	_serve(1.0)
 	set_process(true)
-
-
-func add_effect(effect: StringName, at: Vector2) -> void:
-	var sprite: AnimatedSprite2D = effect_scene.instantiate()
-	sprite.position = at
-	add_child(sprite)
-	sprite.start(effect)
 
 
 func _put_map(map: int) -> void:
@@ -121,7 +113,7 @@ func _move_ball(delta: float) -> void:
 
 
 func _hit() -> void:
-	add_effect(&"impact", %Ball.position)
+	%Effects.play(&"impact", %Ball.position)
 	if not quiet:
 		Audio.play(hit_cue)
 

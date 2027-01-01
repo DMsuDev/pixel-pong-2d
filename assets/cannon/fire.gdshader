@@ -2,6 +2,8 @@ shader_type canvas_item;
 render_mode unshaded;
 // Fire of a dragon on whole pixels: the jet from its mouth and the stretch of rail that burns.
 
+#include "res://assets/effects/pixel_fire.gdshaderinc"
+
 // Measured from the middle of the stretch.
 uniform vec2 mouth = vec2(100.0, 0.0);
 uniform float jet : hint_range(0.0, 1.0) = 0.0;
@@ -18,30 +20,8 @@ uniform float jet_radius : hint_range(4.0, 40.0) = 19.0;
 uniform float flame_size : hint_range(3.0, 30.0) = 9.0;
 uniform float rise_speed : hint_range(0.0, 200.0) = 70.0;
 
-group_uniforms colors;
-uniform vec3 smoulder : source_color = vec3(0.431, 0.110, 0.204);
-uniform vec3 red : source_color = vec3(0.706, 0.227, 0.173);
-uniform vec3 orange : source_color = vec3(0.910, 0.416, 0.157);
-uniform vec3 amber : source_color = vec3(0.973, 0.647, 0.227);
-uniform vec3 yellow : source_color = vec3(0.988, 0.847, 0.408);
-uniform vec3 core : source_color = vec3(1.0, 0.965, 0.800);
-
 varying vec2 world;
 varying flat vec2 center;
-
-float hash(vec2 p) {
-	vec3 q = fract(vec3(p.xyx) * 0.1031);
-	q += dot(q, q.yzx + 33.33);
-	return fract((q.x + q.y) * q.z);
-}
-
-float noise(vec2 p) {
-	vec2 cell = floor(p);
-	vec2 f = fract(p);
-	f = f * f * (3.0 - 2.0 * f);
-	return mix(mix(hash(cell), hash(cell + vec2(1.0, 0.0)), f.x),
-			mix(hash(cell + vec2(0.0, 1.0)), hash(cell + vec2(1.0, 1.0)), f.x), f.y);
-}
 
 void vertex() {
 	world = (MODEL_MATRIX * vec4(VERTEX, 0.0, 1.0)).xy;
@@ -75,11 +55,11 @@ void fragment() {
 		float found = 1.2 - distance(place, mouth + along * t) / radius - ragged * mix(0.5, 1.0, t);
 		heat = max(heat, found);
 	}
-	vec3 color = smoulder;
-	color = heat > 0.10 ? red : color;
-	color = heat > 0.24 ? orange : color;
-	color = heat > 0.44 ? amber : color;
-	color = heat > 0.66 ? yellow : color;
-	color = heat > 0.90 ? core : color;
+	vec3 color = FIRE_SMOULDER;
+	color = heat > 0.10 ? FIRE_RED : color;
+	color = heat > 0.24 ? FIRE_ORANGE : color;
+	color = heat > 0.44 ? FIRE_AMBER : color;
+	color = heat > 0.66 ? FIRE_YELLOW : color;
+	color = heat > 0.90 ? FIRE_CORE : color;
 	COLOR = vec4(color, heat > 0.0 ? 1.0 : 0.0);
 }

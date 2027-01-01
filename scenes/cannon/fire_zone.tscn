@@ -20,12 +20,6 @@ shader_parameter/mouth_radius = 6.0
 shader_parameter/jet_radius = 19.0
 shader_parameter/flame_size = 9.0
 shader_parameter/rise_speed = 70.0
-shader_parameter/smoulder = Color(0.431, 0.11, 0.204, 1)
-shader_parameter/red = Color(0.706, 0.227, 0.173, 1)
-shader_parameter/orange = Color(0.91, 0.416, 0.157, 1)
-shader_parameter/amber = Color(0.973, 0.647, 0.227, 1)
-shader_parameter/yellow = Color(0.988, 0.847, 0.408, 1)
-shader_parameter/core = Color(1, 0.965, 0.8, 1)
 
 [node name="FireZone" type="Node2D" unique_id=1193047667 groups=["fires"]]
 material = SubResource("Paint")

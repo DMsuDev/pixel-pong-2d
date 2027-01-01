@@ -4,8 +4,6 @@ extends Node2D
 
 enum State { SERVING, PLAYING, OVER }
 
-@export var effect_scene: PackedScene
-@export var goal_blast: PackedScene
 ## Easy, normal and hard, in that order.
 @export var ai_levels: Array[AiLevel] = []
 ## Maps and the gate of each one. The menu uses the same list.
@@ -81,21 +79,6 @@ func _physics_process(delta: float) -> void:
 	if _serve_left <= 0.0:
 		state = State.PLAYING
 		%Ball.serve()
-
-
-func add_effect(effect: StringName, at: Vector2) -> void:
-	var sprite: AnimatedSprite2D = effect_scene.instantiate()
-	sprite.position = at
-	%Effects.add_child(sprite)
-	sprite.start(effect)
-
-
-## The explosion opens toward the court.
-func _blow_up(at: Vector2, way: int) -> void:
-	var blast: Blast = goal_blast.instantiate()
-	blast.position = at.round()
-	%Effects.add_child(blast)
-	blast.start(Vector2(way, 0.0))
 
 
 ## New balls come out of one that is in play, until the next serve.
@@ -174,12 +157,13 @@ func _on_goal_entered(body: Node2D, side: int) -> void:
 	var defender: Team = %RedTeam if side < 0 else %BlueTeam
 	if defender.use_shield(ball.position.y):
 		ball.deflect(ball.velocity * Vector2(-1.0, 1.0))
-		add_effect(&"parry", ball.position)
+		%Effects.play(&"parry", ball.position)
 		Audio.play(shield_cue)
 		return
 	var scorer := 0 if side == 1 else 1
 	score[scorer] += 1
-	_blow_up(ball.position, -side)
+	# The explosion opens toward the court.
+	%Effects.blast(&"goal", ball.position, Vector2(-side, 0.0))
 	%Camera.shake(goal_shake)
 	Audio.play(goal_cue)
 	_show_score()
@@ -219,7 +203,7 @@ func _show_score() -> void:
 
 
 func _on_cart_hit(_cart: Cart, parried: bool, ball: Ball) -> void:
-	add_effect(&"parry" if parried else &"impact", ball.position)
+	%Effects.play(&"parry" if parried else &"impact", ball.position)
 	%Camera.shake(parry_shake if parried else hit_shake * ball.heat())
 	Audio.play(parry_cue if parried else hit_cue, _pitch(ball))
 
@@ -229,7 +213,7 @@ func _on_wall_hit(ball: Ball) -> void:
 
 
 func _on_train_hit(_car: TrainCar, ball: Ball) -> void:
-	add_effect(&"impact", ball.position)
+	%Effects.play(&"impact", ball.position)
 	Audio.play(wall_cue, _pitch(ball))
 
 
