@@ -43,6 +43,9 @@ func _process(delta: float) -> void:
 		# The test room makes the window wider for its panel.
 		if _owns_window() and window.content_scale_size == _viewport_size():
 			remember_window(window.mode, window.size)
+			# Godot changes the window by itself with Alt+Enter.
+			if current.fullscreen != _is_full:
+				apply()
 	_screen_wait -= delta
 	if _screen_wait <= 0.0 and _owns_window():
 		_screen_wait = screen_check_time
@@ -56,7 +59,12 @@ func _exit_tree() -> void:
 
 ## Keeps what the player does with the window, and not the sizes that the game gives to it.
 func remember_window(mode: Window.Mode, size: Vector2i) -> void:
-	if mode == Window.MODE_MAXIMIZED:
+	if mode == Window.MODE_FULLSCREEN or mode == Window.MODE_EXCLUSIVE_FULLSCREEN:
+		current.fullscreen = true
+	elif mode != Window.MODE_MINIMIZED and current.fullscreen:
+		# The size that it has now is not from the player either.
+		current.fullscreen = false
+	elif mode == Window.MODE_MAXIMIZED:
 		current.window_maximized = true
 	elif mode == Window.MODE_WINDOWED:
 		current.window_maximized = false

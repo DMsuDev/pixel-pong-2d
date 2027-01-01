@@ -109,6 +109,9 @@ func _test_remember() -> void:
 	manager.remember_window(Window.MODE_MAXIMIZED, Vector2i(1920, 1020))
 	manager.remember_window(Window.MODE_FULLSCREEN, Vector2i(1920, 1080))
 	_expect([manager.current.window_maximized, manager.current.window_size], [true, Vector2i(1280, 613)], "maximized, it keeps the size for later")
+	_expect(manager.current.fullscreen, true, "Alt+Enter turns the setting on")
+	manager.remember_window(Window.MODE_WINDOWED, Vector2i(1280, 613))
+	_expect(manager.current.fullscreen, false, "Alt+Enter turns the setting off")
 	manager.free()
 
 

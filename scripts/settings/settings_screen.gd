@@ -37,6 +37,7 @@ func _ready() -> void:
 	%Reset.pressed.connect(_reset)
 	%Back.pressed.connect(close)
 	Controls.changed.connect(_show_controls)
+	Settings.changed.connect(_refresh)
 	_set_active(false)
 
 
@@ -131,14 +132,11 @@ func _on_changed(value: Variant, row: SettingRow) -> void:
 	_play(move_cue)
 	if row.property == &"vibration" and Controls.device == Controls.Device.GAMEPAD:
 		Rumble.preview(preview_rumble)
-	if row.property == &"fullscreen":
-		_refresh()
 
 
 func _reset() -> void:
 	if await _ask("Reset every setting?"):
 		Settings.reset()
-		_refresh()
 
 
 func _ask(question: String) -> bool:
