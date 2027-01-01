@@ -4,7 +4,7 @@
 
 **A frantic ping pong between two minecarts, in a worn medieval tavern.**
 
-[![Version](https://img.shields.io/badge/Version-1.1.0-e8664c?style=flat)](../../releases)
+[![Version](https://img.shields.io/badge/Version-1.2.0-e8664c?style=flat)](../../releases)
 [![Tests](https://img.shields.io/github/actions/workflow/status/DMsuDev/pixel-pong-2d/tests.yml?branch=main&style=flat&label=Tests&logo=githubactions&logoColor=white)](../../actions/workflows/tests.yml)
 [![Godot](https://img.shields.io/badge/Godot-4.8-58a8d8?style=flat&logo=godotengine&logoColor=white)](https://godotengine.org)
 ![Platform](https://img.shields.io/badge/Platform-Windows-586484?style=flat&logo=windows&logoColor=white)

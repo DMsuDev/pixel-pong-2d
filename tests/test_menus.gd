@@ -35,7 +35,7 @@ func _test_main_menu() -> void:
 	menu.get_node("%Quit/Button").mouse_entered.emit()
 	_expect(_focus_owner(), "TwoPlayers", "main menu: a still mouse chooses nothing")
 	var version: String = ProjectSettings.get_setting("application/config/version", "")
-	_expect(version, "1.1.0", "version: the one of the project")
+	_expect(version, "1.2.0", "version: the one of the project")
 	_expect(menu.get_node("%Version").text, "v" + version, "version: shown in the main menu")
 	_expect(FileAccess.get_file_as_string("res://README.md").contains("Version-%s-" % version), true, "version: the badge of the README")
 	_press("ui_down")
