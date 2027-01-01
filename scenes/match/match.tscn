@@ -183,12 +183,14 @@ unique_name_in_owner = true
 script = ExtResource("player")
 team = NodePath("../BlueTeam")
 
-[node name="Ai" type="Node" parent="." unique_id=2012800966 node_paths=PackedStringArray("team", "shots")]
+[node name="Ai" type="Node" parent="." unique_id=2012800966 node_paths=PackedStringArray("team", "shots", "top_wall", "bottom_wall")]
 unique_name_in_owner = true
 script = ExtResource("ai")
 team = NodePath("../BlueTeam")
 shots = NodePath("../Shots")
 level = ExtResource("normal")
+top_wall = NodePath("../Court/Walls/Top")
+bottom_wall = NodePath("../Court/Walls/Bottom")
 
 [node name="CartRed" parent="." unique_id=1946550872 instance=ExtResource("red")]
 unique_name_in_owner = true

@@ -7,9 +7,9 @@ extends Node
 @export var level: AiLevel
 
 @export_group("Court")
-## Limits of the middle of the ball.
-@export_custom(PROPERTY_HINT_NONE, "suffix:px") var top := 132.0
-@export_custom(PROPERTY_HINT_NONE, "suffix:px") var bottom := 448.0
+## The walls that the ball bounces on.
+@export var top_wall: CollisionShape2D
+@export var bottom_wall: CollisionShape2D
 
 @export_group("Style")
 ## Hits away from the middle of the cart on purpose, to send the ball up or down.
@@ -34,7 +34,12 @@ var _will_leave_fire := false
 
 
 func _ready() -> void:
-	_target = (top + bottom) / 2.0
+	_target = _middle()
+
+
+## Highest and lowest place of the middle of a ball of that radius.
+func limits(radius: float) -> Vector2:
+	return Vector2(_face(top_wall, 1.0) + radius, _face(bottom_wall, -1.0) - radius)
 
 
 func _physics_process(delta: float) -> void:
@@ -73,13 +78,24 @@ func _physics_process(delta: float) -> void:
 
 func _decide(cart: Cart) -> void:
 	_will_parry = false
-	_target = (top + bottom) / 2.0
+	_target = _middle()
 	if _ball == null:
 		return
+	var ends := limits(_ball.radius())
 	var fall := _ball.position.y + _ball.velocity.y * _time_to_arrive(_ball, cart)
 	var mistake := randf_range(-1.0, 1.0) * level.error * _ball.speed / _ball.start_speed
-	_target = top + pingpong(fall - top, bottom - top) + mistake + randf_range(-aim, aim)
+	_target = ends.x + pingpong(fall - ends.x, ends.y - ends.x) + mistake + randf_range(-aim, aim)
 	_will_parry = randf() < level.parry_chance
+
+
+func _middle() -> float:
+	var ends := limits(0.0)
+	return (ends.x + ends.y) / 2.0
+
+
+## Height of the side of a wall that looks at the court.
+func _face(wall: CollisionShape2D, toward: float) -> float:
+	return wall.global_position.y + toward * (wall.shape as RectangleShape2D).size.y / 2.0
 
 
 ## The ball that will arrive first, or null when none is coming.

@@ -36,6 +36,7 @@ func _play() -> void:
 	await _test_goals()
 	await _test_pause()
 	await _test_players()
+	await _test_court()
 
 
 func _test_cart() -> void:
@@ -281,6 +282,17 @@ func _test_players() -> void:
 	await _ticks(12)
 	Input.action_release("p2_down")
 	_expect(cart.position.y > from, true, "players: the second one moves with its keys")
+	await _stop()
+
+
+## The AI reads where the walls are, so moving one is enough.
+func _test_court() -> void:
+	await _start(true)
+	var ai: AiController = _game.get_node("%Ai")
+	var radius: float = (_game.get_node("%Ball") as Ball).radius()
+	_expect(ai.limits(radius), Vector2(132, 448), "court: the limits of the ball")
+	ai.top_wall.position.y += 20.0
+	_expect(ai.limits(radius), Vector2(152, 448), "court: they follow a wall")
 	await _stop()
 
 
