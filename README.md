@@ -1,16 +1,13 @@
 <div align="center">
 
-<img src=".github/media/banner.png" width="800" alt="Pixel Pong">
+<img src=".github/media/banner.png" width="840" alt="Pixel Pong">
 
 **A frantic ping pong between two minecarts, in a worn medieval tavern.**
 
-[![Version](https://img.shields.io/badge/version-1.0.0-e8664c?style=for-the-badge)](../../tags)
-[![Godot](https://img.shields.io/badge/Godot-4.8-58a8d8?style=for-the-badge&logo=godotengine&logoColor=white)](https://godotengine.org)
-<br>
-![GDScript](https://img.shields.io/badge/GDScript-typed-8048c0?style=for-the-badge)
-![Platform](https://img.shields.io/badge/platform-Windows-586484?style=for-the-badge&logo=windows&logoColor=white)
-![Players](https://img.shields.io/badge/players-1--2-64a84c?style=for-the-badge)
-![Pixel art](https://img.shields.io/badge/pixel_art-960x540-f8a53a?style=for-the-badge)
+[![Version](https://img.shields.io/badge/version-1.0.0-e8664c?style=flat-square)](../../tags)
+[![Godot](https://img.shields.io/badge/Godot-4.8-58a8d8?style=flat-square&logo=godotengine&logoColor=white)](https://godotengine.org)
+![Platform](https://img.shields.io/badge/platform-Windows-586484?style=flat-square&logo=windows&logoColor=white)
+![Players](https://img.shields.io/badge/players-1--2-64a84c?style=flat-square)
 
 [Overview](#overview) · [Gallery](#gallery) · [Features](#features) · [Controls](#controls) · [Getting started](#getting-started) · [Credits](#credits)
 
