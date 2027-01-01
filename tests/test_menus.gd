@@ -164,6 +164,8 @@ func _test_settings() -> void:
 		_expect(page.is_ancestor_of(_root.gui_get_focus_owner()), true, "settings: page %d has the focus" % i)
 	for row: SettingRow in screen.get_node("%Pages").find_children("*", "SettingRow", true, false):
 		_expect(row.property in Settings.current, true, "settings: %s exists" % row.name)
+	var vibration: SliderRow = screen.get_node("%Pages").find_child("Vibration", true, false)
+	_expect(vibration != null and vibration.property == &"vibration", true, "settings: the vibration can be chosen")
 	var size_row: OptionRow = screen.get_node("%WindowSize")
 	_expect(size_row.values, GameSettings.WINDOW_HEIGHTS.filter(func(height: int) -> bool: return height <= Settings.largest_height()), "settings: every window size that fits")
 	_expect(screen.get_node("%Scaling").focus_mode, Control.FOCUS_NONE, "settings: a window is always filled")

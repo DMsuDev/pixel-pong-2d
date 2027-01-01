@@ -44,6 +44,7 @@ const ARRIVAL := 15.0
 @export_custom(PROPERTY_HINT_NONE, "suffix:s") var safe_blink := 0.125
 @export_range(0.0, 1.0, 0.05) var safe_alpha := 0.55
 @export var break_cue: SoundCue
+@export var break_rumble: RumbleCue
 @export var back_cue: SoundCue
 
 @export_group("Size")
@@ -210,6 +211,7 @@ func _break() -> void:
 	%Sprite.play(&"break")
 	_update_collision()
 	Audio.play(break_cue)
+	Rumble.play(break_rumble, side)
 	broke.emit()
 
 

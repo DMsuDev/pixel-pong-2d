@@ -1,5 +1,12 @@
 [gd_scene format=3 uid="uid://bc8xc5ml3ocah"]
 
+[ext_resource type="Script" uid="uid://c35yq26kkn427" path="res://scripts/controls/rumble_cue.gd" id="15_c70dd"]
+[ext_resource type="Resource" uid="uid://d0yxvuyej2tu7" path="res://assets/controls/rumble/break.tres" id="16_xa4u0"]
+[ext_resource type="Resource" uid="uid://df0qnwafpr7lb" path="res://assets/controls/rumble/fire.tres" id="17_87d1g"]
+[ext_resource type="Resource" uid="uid://b8os40uhtq8nt" path="res://assets/controls/rumble/landing.tres" id="18_c65et"]
+[ext_resource type="Resource" uid="uid://b7ke3du4pbtg3" path="res://assets/controls/rumble/blast.tres" id="19_cj0n6"]
+[ext_resource type="Resource" uid="uid://d4c0a4fi0sl2d" path="res://assets/controls/rumble/goal.tres" id="20_j5ahr"]
+[ext_resource type="Resource" uid="uid://b4nil7mrnheg" path="res://assets/controls/rumble/parry.tres" id="21_u183l"]
 [ext_resource type="PackedScene" uid="uid://biy1otltcmoxs" path="res://scenes/train/ballista_car.tscn" id="ballista"]
 [ext_resource type="PackedScene" uid="uid://fh53cs7aup6k" path="res://scenes/train/cannon_car.tscn" id="cannon"]
 [ext_resource type="PackedScene" uid="uid://besx3u54uwvn" path="res://scenes/train/dragon_car.tscn" id="dragon"]
@@ -76,6 +83,7 @@ theme = ExtResource("theme")
 script = ExtResource("panel")
 room = NodePath("../..")
 trains = Array[ExtResource("kind")]([ExtResource("k_cargo"), ExtResource("k_prize"), ExtResource("k_tnt"), ExtResource("k_war"), ExtResource("k_random")])
+rumbles = Array[ExtResource("15_c70dd")]([ExtResource("16_xa4u0"), ExtResource("17_87d1g"), ExtResource("18_c65et"), ExtResource("19_cj0n6"), ExtResource("20_j5ahr"), ExtResource("21_u183l")])
 
 [node name="Rows" type="VBoxContainer" parent="Split/Panel" unique_id=25049857]
 layout_mode = 2
@@ -569,6 +577,44 @@ text = "Rock"
 [node name="Spikes" type="Button" parent="Split/Panel/Rows/DropRow/Obstacles" unique_id=1898927]
 layout_mode = 2
 text = "Spikes"
+
+[node name="RumbleRow" type="HBoxContainer" parent="Split/Panel/Rows" unique_id=379239010]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Split/Panel/Rows/RumbleRow" unique_id=1729116774]
+custom_minimum_size = Vector2(68, 0)
+layout_mode = 2
+size_flags_vertical = 0
+text = "Rumble"
+
+[node name="Rumbles" type="HFlowContainer" parent="Split/Panel/Rows/RumbleRow" unique_id=752253251]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Break" type="Button" parent="Split/Panel/Rows/RumbleRow/Rumbles" unique_id=1508511630]
+layout_mode = 2
+text = "Break"
+
+[node name="Fire" type="Button" parent="Split/Panel/Rows/RumbleRow/Rumbles" unique_id=18464894]
+layout_mode = 2
+text = "Fire"
+
+[node name="Landing" type="Button" parent="Split/Panel/Rows/RumbleRow/Rumbles" unique_id=349916137]
+layout_mode = 2
+text = "Land"
+
+[node name="Blast" type="Button" parent="Split/Panel/Rows/RumbleRow/Rumbles" unique_id=1263044571]
+layout_mode = 2
+text = "Blast"
+
+[node name="Goal" type="Button" parent="Split/Panel/Rows/RumbleRow/Rumbles" unique_id=75881204]
+layout_mode = 2
+text = "Goal"
+
+[node name="Parry" type="Button" parent="Split/Panel/Rows/RumbleRow/Rumbles" unique_id=13411987]
+layout_mode = 2
+text = "Parry"
 
 [node name="CleanRow" type="HBoxContainer" parent="Split/Panel/Rows" unique_id=1795163206]
 layout_mode = 2

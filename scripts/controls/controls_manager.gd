@@ -91,6 +91,11 @@ func device_of(player: int) -> Device:
 	return _player_devices[player] if forced_device == Forced.NONE else device
 
 
+## Number of the gamepad of a player, connected or not.
+func pad_of(player: int) -> int:
+	return _pads[player]
+
+
 func has_pad(player: int) -> bool:
 	return _pads[player] in Input.get_connected_joypads()
 
