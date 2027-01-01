@@ -4,11 +4,12 @@
 
 **A frantic ping pong between two minecarts, in a worn medieval tavern.**
 
-[![Version](https://img.shields.io/badge/version-1.1.0-e8664c?style=flat-square)](../../releases)
-[![Godot](https://img.shields.io/badge/Godot-4.8-58a8d8?style=flat-square&logo=godotengine&logoColor=white)](https://godotengine.org)
-![Platform](https://img.shields.io/badge/platform-Windows-586484?style=flat-square&logo=windows&logoColor=white)
-![Players](https://img.shields.io/badge/players-1--2-64a84c?style=flat-square)
-[![License](https://img.shields.io/badge/code-GPL--3.0-8048c0?style=flat-square)](#license)
+[![Version](https://img.shields.io/badge/Version-1.1.0-e8664c?style=flat)](../../releases)
+[![Tests](https://img.shields.io/github/actions/workflow/status/DMsuDev/pixel-pong-2d/tests.yml?branch=main&style=flat&label=Tests&logo=githubactions&logoColor=white)](../../actions/workflows/tests.yml)
+[![Godot](https://img.shields.io/badge/Godot-4.8-58a8d8?style=flat&logo=godotengine&logoColor=white)](https://godotengine.org)
+![Platform](https://img.shields.io/badge/Platform-Windows-586484?style=flat&logo=windows&logoColor=white)
+![Players](https://img.shields.io/badge/Players-1--2-64a84c?style=flat)
+[![Code](https://img.shields.io/badge/Code-GPL--3.0-8048c0?style=flat)](#license)
 
 [Overview](#overview) · [Gallery](#gallery) · [Features](#features) · [Controls](#controls) · [Getting started](#getting-started) · [Credits](#credits) · [License](#license)
 
