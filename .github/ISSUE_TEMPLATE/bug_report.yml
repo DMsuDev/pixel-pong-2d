@@ -1,0 +1,93 @@
+name: "Bug report"
+description: "Something in the game breaks or behaves wrong."
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please report one bug per issue, and check the [existing issues](https://github.com/DMsuDev/pixel-pong-2d/issues?q=is%3Aissue) first.
+
+  - type: input
+    id: version
+    attributes:
+      label: "Game version"
+      description: "The release, or the commit if you run it from Godot."
+      placeholder: "e.g. 1.1.0"
+    validations:
+      required: true
+
+  - type: input
+    id: system
+    attributes:
+      label: "System"
+      description: "Windows version and graphics card."
+      placeholder: "e.g. Windows 11, GeForce GTX 1660"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: mode
+    attributes:
+      label: "Mode"
+      options:
+        - "Two players"
+        - "Against the AI, easy"
+        - "Against the AI, normal"
+        - "Against the AI, hard"
+        - "Menus, outside a match"
+
+  - type: dropdown
+    id: map
+    attributes:
+      label: "Map"
+      options:
+        - "Tavern"
+        - "Dungeon"
+        - "Castle"
+        - "Cavern"
+        - "Not in a map"
+
+  - type: dropdown
+    id: train
+    attributes:
+      label: "Train"
+      options:
+        - "Cargo"
+        - "Prize"
+        - "TNT"
+        - "War"
+        - "Random"
+        - "Not sure"
+
+  - type: input
+    id: controls
+    attributes:
+      label: "Controls"
+      description: "Keyboard, mouse or gamepad. Name the gamepad model if you use one."
+      placeholder: "e.g. two Xbox controllers"
+
+  - type: textarea
+    id: description
+    attributes:
+      label: "What happened"
+      description: "What you expected, and what you saw instead."
+      placeholder: |
+        Expected: ...
+        Actual: ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: "Steps to reproduce"
+      description: "How to make it happen again, and how often it does."
+      placeholder: |
+        1. ...
+        2. ...
+
+  - type: textarea
+    id: extras
+    attributes:
+      label: "Screenshots, video or log"
+      description: "A short clip helps a lot. The log is in %APPDATA%\\Godot\\app_userdata\\PixelPong2D\\logs"

@@ -1,0 +1,19 @@
+Pixel Pong assets
+Copyright (c) 2026-2027 Dayron Mustelier. All rights reserved.
+
+The GNU General Public License in LICENSE covers the code of Pixel Pong. It does
+not cover the following, which may not be copied, modified, distributed or used
+in another work without written permission from the copyright holder:
+
+- The art: every image and sprite source in assets/ and .github/media/,
+  including the pictures that a script in tools/ generates.
+- The music and sound effects in assets/audio/, and the melodies.
+- The font in assets/ui/font/.
+- The name "Pixel Pong" and the logo.
+
+Shaders, scripts, scenes and resource files are code, also when they are inside
+assets/.
+
+The CC0 recordings used in the music and in some effects remain CC0. This notice
+does not claim any rights over them. Their authors are listed in
+.claude/docs/sound-credits.md.
