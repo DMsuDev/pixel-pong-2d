@@ -26,6 +26,7 @@ func _run() -> void:
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(MEDIA))
 	_banner()
 	_medals()
+	_cards()
 	await _menu()
 	_room = (load("res://scenes/dev/test_room.tscn") as PackedScene).instantiate()
 	root.add_child(_room)
@@ -71,6 +72,51 @@ func _medals() -> void:
 		var medal := _rgba(frames.get_frame_texture(id, 0).get_image())
 		medal.resize(medal.get_width() * ZOOM, medal.get_height() * ZOOM, Image.INTERPOLATE_NEAREST)
 		medal.save_png(ProjectSettings.globalize_path(MEDIA + "power_%s.png" % id))
+
+
+## The sprite that stands for each map and each train, cut to its drawing.
+func _cards() -> void:
+	var cards := {
+		"map_dungeon": ["arena/props/cell", Rect2i()],
+		"map_castle": ["cannon/gun", Rect2i(0, 0, 80, 80)],
+		"map_cavern": ["arena/props/crystal_violet", Rect2i(0, 0, 50, 44)],
+		"train_cargo": ["train/train_cargo", Rect2i(0, 0, 56, 100)],
+		"train_prize": ["train/train_prize", Rect2i(0, 0, 56, 100)],
+		"train_tnt": ["train/train_tnt", Rect2i(0, 0, 56, 100)],
+		"train_random": ["train/train_engine", Rect2i(0, 0, 58, 128)],
+	}
+	for card: String in cards:
+		var art := _image("res://assets/%s.png" % cards[card][0])
+		var frame: Rect2i = cards[card][1]
+		if frame.has_area():
+			art = art.get_region(frame)
+		art = art.get_region(art.get_used_rect())
+		art.resize(art.get_width() * ZOOM, art.get_height() * ZOOM, Image.INTERPOLATE_NEAREST)
+		art.save_png(ProjectSettings.globalize_path(MEDIA + card + ".png"))
+	_tavern_card()
+	_war_card()
+
+
+## A barrel alone is too small next to the other maps, so it stands by the keg, both on the floor.
+func _tavern_card() -> void:
+	var barrel := _image("res://assets/arena/props/barrel.png")
+	var keg := _image("res://assets/arena/props/keg.png")
+	var picture := Image.create_empty(barrel.get_width() + keg.get_width(), barrel.get_height(), false, Image.FORMAT_RGBA8)
+	picture.blend_rect(barrel, Rect2i(Vector2i.ZERO, barrel.get_size()), Vector2i.ZERO)
+	var floor_place := Vector2i(barrel.get_width(), barrel.get_height() - keg.get_height())
+	picture.blend_rect(keg, Rect2i(Vector2i.ZERO, keg.get_size()), floor_place)
+	picture.resize(picture.get_width() * 3, picture.get_height() * 3, Image.INTERPOLATE_NEAREST)
+	picture.save_png(ProjectSettings.globalize_path(MEDIA + "map_tavern.png"))
+
+
+## The platform car with the dragon on it.
+func _war_card() -> void:
+	var car := _image("res://assets/train/train_cannon.png").get_region(Rect2i(0, 0, 56, 100))
+	var dragon := _image("res://assets/cannon/dragon.png").get_region(Rect2i(0, 0, 56, 44))
+	_paste(car, dragon, car.get_size() / 2)
+	car = car.get_region(car.get_used_rect())
+	car.resize(car.get_width() * ZOOM, car.get_height() * ZOOM, Image.INTERPOLATE_NEAREST)
+	car.save_png(ProjectSettings.globalize_path(MEDIA + "train_war.png"))
 
 
 func _image(path: String) -> Image:

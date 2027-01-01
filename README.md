@@ -45,34 +45,62 @@ A parry at the right moment sends the ball back quicker, or returns a cannon bal
 
 ### Maps
 
-| Map | What is different |
-|---|---|
-| Tavern | Only the train. The place to learn |
-| Dungeon | Mirror rails: each player drives two carts that move in opposite directions |
-| Castle | Four cannon towers, on top of the train |
-| Cavern | Four crystals that the ball bounces off, faster than it came |
+<table>
+  <tr>
+    <td align="center" valign="bottom" width="25%"><img src=".github/media/map_tavern.png" alt=""></td>
+    <td align="center" valign="bottom" width="25%"><img src=".github/media/map_dungeon.png" alt=""></td>
+    <td align="center" valign="bottom" width="25%"><img src=".github/media/map_castle.png" alt=""></td>
+    <td align="center" valign="bottom" width="25%"><img src=".github/media/map_cavern.png" alt=""></td>
+  </tr>
+  <tr>
+    <td align="center" valign="top"><b>Tavern</b><br><sub>Only the train. The place to learn</sub></td>
+    <td align="center" valign="top"><b>Dungeon</b><br><sub>Mirror rails: each player drives two carts that move in opposite directions</sub></td>
+    <td align="center" valign="top"><b>Castle</b><br><sub>Four cannon towers, on top of the train</sub></td>
+    <td align="center" valign="top"><b>Cavern</b><br><sub>Four crystals that the ball bounces off, faster than it came</sub></td>
+  </tr>
+</table>
 
 ### Trains
 
-| Train | Cars |
-|---|---|
-| Cargo | Leaves crates, rocks and spikes in the court |
-| Prize | Hit it with the ball and it drops power-ups |
-| TNT | Hit it and the fuse starts |
-| War | Cannon, mortar, ballista or dragon, aimed at the players |
-| Random | Any four cars |
+<table>
+  <tr>
+    <td align="center" valign="bottom" width="20%"><img src=".github/media/train_cargo.png" alt=""></td>
+    <td align="center" valign="bottom" width="20%"><img src=".github/media/train_prize.png" alt=""></td>
+    <td align="center" valign="bottom" width="20%"><img src=".github/media/train_tnt.png" alt=""></td>
+    <td align="center" valign="bottom" width="20%"><img src=".github/media/train_war.png" alt=""></td>
+    <td align="center" valign="bottom" width="20%"><img src=".github/media/train_random.png" alt=""></td>
+  </tr>
+  <tr>
+    <td align="center" valign="top"><b>Cargo</b><br><sub>Leaves crates, rocks and spikes in the court</sub></td>
+    <td align="center" valign="top"><b>Prize</b><br><sub>Hit it with the ball and it drops power-ups</sub></td>
+    <td align="center" valign="top"><b>TNT</b><br><sub>Hit it and the fuse starts</sub></td>
+    <td align="center" valign="top"><b>War</b><br><sub>Cannon, mortar, ballista or dragon, aimed at the players</sub></td>
+    <td align="center" valign="top"><b>Random</b><br><sub>Any four cars</sub></td>
+  </tr>
+</table>
 
 ### Power-ups
 
-| | Name | Effect |
-|:---:|---|---|
-| <img src=".github/media/power_boost.png" width="24" alt=""> | Speed | Your cart moves 50% faster |
-| <img src=".github/media/power_magnet.png" width="24" alt=""> | Magnet | The ball bends toward your cart |
-| <img src=".github/media/power_multiball.png" width="24" alt=""> | Multiball | Two more balls until the point ends |
-| <img src=".github/media/power_grow.png" width="24" alt=""> | Big cart | Covers more of the goal |
-| <img src=".github/media/power_shield.png" width="24" alt=""> | Shield | A row of shields stops one goal or one attack |
-| <img src=".github/media/power_freeze.png" width="24" alt=""> | Freeze | The rival moves at half speed |
-| <img src=".github/media/power_mirror.png" width="24" alt=""> | Mirror rails | A second cart that moves the other way |
+<table>
+  <tr>
+    <td align="center" valign="bottom" width="14%"><img src=".github/media/power_boost.png" width="48" alt=""></td>
+    <td align="center" valign="bottom" width="14%"><img src=".github/media/power_magnet.png" width="48" alt=""></td>
+    <td align="center" valign="bottom" width="14%"><img src=".github/media/power_multiball.png" width="48" alt=""></td>
+    <td align="center" valign="bottom" width="14%"><img src=".github/media/power_grow.png" width="48" alt=""></td>
+    <td align="center" valign="bottom" width="14%"><img src=".github/media/power_shield.png" width="48" alt=""></td>
+    <td align="center" valign="bottom" width="14%"><img src=".github/media/power_freeze.png" width="48" alt=""></td>
+    <td align="center" valign="bottom" width="14%"><img src=".github/media/power_mirror.png" width="48" alt=""></td>
+  </tr>
+  <tr>
+    <td align="center" valign="top"><b>Speed</b><br><sub>Your cart moves 50% faster</sub></td>
+    <td align="center" valign="top"><b>Magnet</b><br><sub>The ball bends toward your cart</sub></td>
+    <td align="center" valign="top"><b>Multiball</b><br><sub>Two more balls until the point ends</sub></td>
+    <td align="center" valign="top"><b>Big cart</b><br><sub>Covers more of the goal</sub></td>
+    <td align="center" valign="top"><b>Shield</b><br><sub>A row of shields stops one goal or one attack</sub></td>
+    <td align="center" valign="top"><b>Freeze</b><br><sub>The rival moves at half speed</sub></td>
+    <td align="center" valign="top"><b>Mirror rails</b><br><sub>A second cart that moves the other way</sub></td>
+  </tr>
+</table>
 
 ## Controls
 
