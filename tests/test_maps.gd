@@ -59,7 +59,7 @@ func _test_prizes(map_name: String) -> void:
 		await _ticks(1)
 		var seen: Dictionary[StringName, bool] = {}
 		for power_up: PowerUp in items.find_children("*", "PowerUp", true, false):
-			seen[power_up.kind] = true
+			seen[power_up.kind.id] = true
 			power_up.free()
 		_expect(seen.has(&"mirror"), map_name != "Dungeon", "%s: mirror prize for %d" % [map_name, side])
 		_expect(seen.size(), items.kinds.size() - int(map_name == "Dungeon"), "%s: every other prize for %d" % [map_name, side])

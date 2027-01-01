@@ -71,7 +71,7 @@ func _test_cart() -> void:
 	var items: Items = _game.get_node("%Items")
 	var power_up: PowerUp = items.power_up_scene.instantiate()
 	power_up.position = AT
-	power_up.kind = &"boost"
+	power_up.kind = load("res://assets/power_ups/kinds/boost.tres")
 	items._on_taken(power_up, cart)
 	power_up.free()
 	_expect(_count("Middle"), 1, "cart: takes a power-up")

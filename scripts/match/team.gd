@@ -13,7 +13,6 @@ signal mirror_lost(at: Vector2)
 @export var shield_wall: ShieldWall
 
 @export_group("Power-ups")
-@export_custom(PROPERTY_HINT_NONE, "suffix:s") var power_time := 6.0
 @export_range(1.0, 3.0, 0.05) var boost_scale := 1.5
 ## Speed of the carts while the rival freezes them.
 @export_range(0.1, 1.0, 0.05) var freeze_scale := 0.5
@@ -69,10 +68,10 @@ func working_carts() -> Array[Cart]:
 	return carts.filter(func(one: Cart) -> bool: return one.is_working())
 
 
-func start_power(kind: StringName) -> void:
-	_powers[kind] = power_time
+func start_power(kind: PowerKind) -> void:
+	_powers[kind.id] = kind.time
 	_update()
-	power_started.emit(kind)
+	power_started.emit(kind.id)
 
 
 func has_power(kind: StringName) -> bool:

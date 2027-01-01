@@ -153,7 +153,7 @@ func _test_obstacle() -> void:
 
 ## Any of the two carts can be the target.
 func _test_second_cart() -> void:
-	_game.get_node("%RedTeam").start_power(&"mirror")
+	_game.get_node("%RedTeam").start_power(_game.get_node("%Items").kind_of(&"mirror"))
 	var aimed: Dictionary[Cart, bool] = {}
 	for i in 40:
 		aimed[_shots.aim(-1).cart] = true
