@@ -7,8 +7,9 @@ extends CanvasLayer
 @export_range(0.5, 2.0, 0.05) var leave_haste := 0.8
 ## Time to enjoy the last goal before the sign falls.
 @export_custom(PROPERTY_HINT_NONE, "suffix:s") var wait := 0.9
-@export var winner_texts: Array[String] = ["Red wins", "Blue wins"]
-@export var winner_colors: Array[Color] = [Color("e8664c"), Color("58a8d8")]
+@export var winner_text := "%s wins"
+## The left player and the right one, as in the score.
+@export var players: Array[PlayerProfile] = []
 
 
 func _ready() -> void:
@@ -18,8 +19,8 @@ func _ready() -> void:
 
 
 func announce(winner: int, score: Array[int]) -> void:
-	%Winner.text = winner_texts[winner]
-	%Winner.add_theme_color_override("font_color", winner_colors[winner])
+	%Winner.text = winner_text % players[winner].title
+	%Winner.add_theme_color_override("font_color", players[winner].color)
 	%FinalScore.text = "%d - %d" % score
 	await get_tree().create_timer(wait).timeout
 	%Shade.show()

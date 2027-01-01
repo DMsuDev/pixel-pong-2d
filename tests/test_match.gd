@@ -35,6 +35,7 @@ func _play() -> void:
 	await _test_parry()
 	await _test_goals()
 	await _test_pause()
+	await _test_players()
 
 
 func _test_cart() -> void:
@@ -256,6 +257,31 @@ func _stop() -> void:
 	MatchSetup.versus_ai = false
 	MatchSetup.goals = 7
 	await _ticks(2)
+
+
+## Each cart takes its side, name, color and keys from its player.
+func _test_players() -> void:
+	await _start(false)
+	var red: PlayerProfile = load("res://assets/match/player_red.tres")
+	var blue: PlayerProfile = load("res://assets/match/player_blue.tres")
+	_expect([red.side, red.title, red.color, red.prefix], [-1, "Red", Color("e8664c"), "p1"], "players: the red one")
+	_expect([blue.side, blue.title, blue.color, blue.prefix], [1, "Blue", Color("58a8d8"), "p2"], "players: the blue one")
+	var hints: Node = _game.get_node("%ControlsHints")
+	var teams: Array[Team] = [_game.get_node("%RedTeam"), _game.get_node("%BlueTeam")]
+	for i in 2:
+		var player: PlayerProfile = [red, blue][i]
+		_expect([teams[i].cart.profile, teams[i].mirror_cart.profile], [player, player], "players: both carts of %s" % player.title)
+		_expect(teams[i].cart.side, player.side, "players: the side of %s" % player.title)
+		for key: ControlKey in hints.get_child(i).find_children("*", "ControlKey"):
+			_expect(String(key.action).begins_with(player.prefix + "_"), true, "players: the hint of %s" % player.title)
+	_expect(_game.get_node("%ResultMenu").players, [red, blue] as Array[PlayerProfile], "players: the sign of the winner")
+	var cart: Cart = teams[1].cart
+	var from := cart.position.y
+	Input.action_press("p2_down")
+	await _ticks(12)
+	Input.action_release("p2_down")
+	_expect(cart.position.y > from, true, "players: the second one moves with its keys")
+	await _stop()
 
 
 ## Puts the ball in play from any place.

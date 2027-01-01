@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="MapInfo" format=3]
+
+[ext_resource type="PackedScene" uid="uid://bdlvg6snhrwto" path="res://scenes/gate/leaves_castle.tscn" id="1_21cjy"]
+[ext_resource type="AudioStream" uid="uid://uo4qab1milq6" path="res://assets/audio/music/battle.ogg" id="2_yw41a"]
+[ext_resource type="PackedScene" uid="uid://co4houfi4l4wt" path="res://scenes/arena/dungeon.tscn" id="3_kipcb"]
+[ext_resource type="Script" uid="uid://dn0l0yyd7utwq" path="res://scripts/match/map_info.gd" id="4_gaipb"]
+
+[resource]
+script = ExtResource("4_gaipb")
+title = "Dungeon"
+scene = ExtResource("3_kipcb")
+gate = ExtResource("1_21cjy")
+music = ExtResource("2_yw41a")

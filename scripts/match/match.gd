@@ -119,12 +119,12 @@ func _connect_ball(ball: Ball) -> void:
 func _load_map() -> void:
 	var index := MatchSetup.map
 	if index == MatchSetup.RANDOM_MAP:
-		index = randi() % maps.scenes.size()
+		index = randi() % maps.entries.size()
 	Gate.next_leaves = maps.gate_of(index)
 	var map: Arena = %Map.get_child(0)
-	if map.scene_file_path != maps.scenes[index].resource_path:
+	if map.scene_file_path != maps.entries[index].scene.resource_path:
 		map.free()
-		map = maps.scenes[index].instantiate()
+		map = maps.entries[index].scene.instantiate()
 		%Map.add_child(map)
 	for team: Team in [%RedTeam, %BlueTeam]:
 		team.always_mirror = map.rails == Arena.Rails.TWO

@@ -19,8 +19,6 @@ enum Stage { AIMING, LOCKED, FLYING }
 @export var is_level := false
 
 @export_group("Warning")
-## Colors of the player in danger, the left one first.
-@export var colors: Array[Color] = [Color("e8664c"), Color("58a8d8")]
 @export_custom(PROPERTY_HINT_NONE, "suffix:px") var dot_distance := 14.0
 @export_custom(PROPERTY_HINT_NONE, "suffix:px") var dot_size := 4.0
 @export_custom(PROPERTY_HINT_NONE, "suffix:px/s") var dot_speed := 30.0
@@ -75,7 +73,7 @@ func _physics_process(delta: float) -> void:
 
 
 func _draw() -> void:
-	var color := colors[0 if cart.side < 0 else 1]
+	var color := cart.profile.color
 	var way := to - from
 	if %Target.visible and arc <= 0.0:
 		var step := way.normalized()

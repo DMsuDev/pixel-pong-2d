@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cwnunsyf3wxx6"]
 
 [ext_resource type="Script" uid="uid://b2u8m8md2i001" path="res://scripts/cart/cart.gd" id="1_613hl"]
+[ext_resource type="Resource" path="res://assets/match/player_red.tres" id="2_a2gu5"]
 [ext_resource type="SpriteFrames" uid="uid://ds75ui2f5q4ad" path="res://assets/carts/cart_red.tres" id="2_ft1t0"]
 [ext_resource type="Resource" path="res://assets/audio/cues/cart_break.tres" id="2_l23f8"]
 [ext_resource type="Resource" path="res://assets/audio/cues/cart_back.tres" id="3_a2gu5"]
@@ -22,6 +23,7 @@ collision_layer = 2
 collision_mask = 0
 sync_to_physics = false
 script = ExtResource("1_613hl")
+profile = ExtResource("2_a2gu5")
 break_cue = ExtResource("2_l23f8")
 back_cue = ExtResource("3_a2gu5")
 frames = ExtResource("2_ft1t0")

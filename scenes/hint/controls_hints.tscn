@@ -12,4 +12,3 @@ position = Vector2(120, 290)
 [node name="BlueHint" parent="." unique_id=1328205733 instance=ExtResource("2_mgksi")]
 unique_name_in_owner = true
 position = Vector2(840, 290)
-player = "p2"

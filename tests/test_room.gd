@@ -147,7 +147,9 @@ func _launch_room(ball: Ball) -> void:
 
 
 func _test_maps() -> void:
+	_expect(_room.get_node("%Panel/%Maps").get_child_count(), _room.game.maps.entries.size(), "maps: a button for each one")
 	for button in _room.get_node("%Panel/%Maps").get_children():
+		_expect(button.text, _room.game.maps.entries[button.get_index()].title, "maps: the name of the list")
 		button.pressed.emit()
 		await _ticks(2)
 		var map: Node = _room.game.get_node("%Map").get_child(0)

@@ -173,7 +173,6 @@ team = NodePath("../RedTeam")
 unique_name_in_owner = true
 script = ExtResource("player")
 team = NodePath("../BlueTeam")
-player = "p2"
 
 [node name="Ai" type="Node" parent="." unique_id=2012800966 node_paths=PackedStringArray("team", "shots")]
 unique_name_in_owner = true

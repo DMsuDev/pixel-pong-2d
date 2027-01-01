@@ -152,6 +152,6 @@ func _test_files() -> void:
 		var stream := load(MUSIC + theme + ".ogg") as AudioStreamOggVorbis
 		_expect(stream != null and stream.loop, theme != "victory", theme + ": only the victory plays once")
 	var maps: MapList = load(MAPS)
-	for map in maps.scenes.size():
+	for map in maps.entries.size():
 		_expect(maps.music_of(map) != null, true, "map %d has music" % map)
 	_expect(maps.music_of(MatchSetup.RANDOM_MAP), null, "no music before the map is chosen")
