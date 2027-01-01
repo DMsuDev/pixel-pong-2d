@@ -34,6 +34,9 @@ func _test_main_menu() -> void:
 	# A sign that falls under a mouse that nobody moves.
 	menu.get_node("%Quit/Button").mouse_entered.emit()
 	_expect(_focus_owner(), "TwoPlayers", "main menu: a still mouse chooses nothing")
+	var version: String = ProjectSettings.get_setting("application/config/version", "")
+	_expect(version, "1.0.0", "version: the one of the project")
+	_expect(menu.get_node("%Version").text, "v" + version, "version: shown in the main menu")
 	_press("ui_down")
 	await _wait(0.05)
 	_expect(_focus_owner(), "VsAi", "main menu: down goes to the next sign")

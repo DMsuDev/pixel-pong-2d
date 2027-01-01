@@ -160,7 +160,7 @@ La primera vez que alguien juega, sus teclas aparecen alrededor de su vagoneta: 
 
 ## Menú y ajustes
 
-- El menú principal lleva a 2 jugadores, contra la IA, ajustes y salir. Antes de jugar se eligen el mapa y, contra la IA, la dificultad.
+- El menú principal lleva a 2 jugadores, contra la IA, ajustes y salir, y enseña la versión del juego en una esquina. Antes de jugar se eligen el mapa y, contra la IA, la dificultad.
 - Los menús son carteles de madera colgados de cadenas. Caen al abrirse, se mecen, y un torno los sube al cerrarse.
 - Al empezar, el título cae sin la O. La vagoneta roja lanza la pelota y completa el nombre.
 - Detrás del menú principal las vagonetas juegan solas, y el tren hace temblar los carteles al pasar.
