@@ -26,6 +26,8 @@ Los sprites se dibujan solo con estos colores, de la sombra a la luz. La ilumina
 - Sombra del interior de los muros: `#0b0911` `#100d18` `#171322` `#201b2d`
 - Tonos intermedios para suelos y ladrillos: `#574e62` `#7f4c3e` `#a2684a` `#ab704a` `#c3884f`
 
+Los shaders de fuego y humo toman sus colores de `assets/effects/pixel_fire.gdshaderinc`. Si aquí cambia un tono de Fuego o de Humo, se cambia también allí.
+
 ## Reglas
 
 - Cada material se sombrea con su propia familia. Una sombra de madera nunca usa grises de piedra.
@@ -66,6 +68,7 @@ Los sprites se dibujan solo con estos colores, de la sombra a la luz. La ilumina
 - Todas las armas avisan con la misma línea de puntos y la misma diana. No se inventan marcas nuevas.
 - El humo es una columna de bolas con volumen, en bandas planas y opacas. Se queda atrás, crece y se deshace en trozos. No puede tapar la pelota ni el tren.
 - Las explosiones del gol y de las balas las dibuja un shader, `blast`, como el humo del tren: bolas de fuego que se vuelven humo, tablones, hierros, brasas y una onda en el suelo. No llevan contorno y son iguales en todos los mapas. La del gol se abre hacia la cancha.
+- Los efectos se dibujan en tres capas. Los cráteres van en el suelo, debajo de los obstáculos, las vagonetas y el tren. La explosión del vagón, la recogida de un power-up, el polvo y los restos van por encima del tren y de las vagonetas, pero nunca tapan la pelota. El parry, los impactos, el fogonazo y las explosiones del gol y de las balas van por encima de todo.
 - Una bala que falla deja un cráter con el borde al rojo, que se enfría y desaparece en 3 segundos. Va debajo de las vagonetas y del tren.
 
 ## Luz
