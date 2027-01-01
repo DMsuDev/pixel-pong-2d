@@ -11,7 +11,7 @@ func _play() -> void:
 	_room = load(ROOM).instantiate()
 	_root.add_child(_room)
 	await _ticks(2)
-	for test: Callable in [_test_quiet, _test_powers, _test_attacks, _test_train, _test_ball, _test_carts, _test_effects, _test_time, _test_maps]:
+	for test: Callable in [_test_quiet, _test_rumbles, _test_powers, _test_attacks, _test_train, _test_ball, _test_carts, _test_effects, _test_time, _test_maps]:
 		_room.load_game()
 		_room.side = -1
 		await _ticks(2)
@@ -28,9 +28,20 @@ func _press(path: String) -> void:
 
 
 func _test_quiet() -> void:
+	# A viewport inside the window does not take the filter of the project on its own.
+	_expect(_room.get_node("%Screen").canvas_item_default_texture_filter, Viewport.DEFAULT_CANVAS_ITEM_TEXTURE_FILTER_NEAREST, "quiet: the pixels stay sharp")
 	_expect(_room._train().has_calls, false, "quiet: no train comes on its own")
 	_expect(_room.find_children("*", "BaseButton", true, false).filter(
 			func(button: Control) -> bool: return _room.get_node("%Panel").is_ancestor_of(button) and button.focus_mode != Control.FOCUS_NONE).size(), 0, "quiet: the buttons never take the keys")
+
+
+func _test_rumbles() -> void:
+	for file in DirAccess.get_files_at("res://assets/controls/rumble"):
+		var cue := file.get_basename().to_pascal_case()
+		_expect(_room.get_node("%Panel/%Rumbles").has_node(cue), true, "rumble: a button for %s" % cue)
+	var panel: TestPanel = _room.get_node("%Panel")
+	_expect(panel.rumbles.map(func(cue: RumbleCue) -> String: return cue.resource_path.get_file().get_basename().to_pascal_case()),
+			panel.get_node("%Rumbles").get_children().map(func(button: Node) -> String: return String(button.name)), "rumble: the cues in the order of the buttons")
 
 
 func _test_powers() -> void:

@@ -25,6 +25,11 @@ enum State { SERVING, PLAYING, OVER }
 ## Shake of a normal hit with the ball at its maximum speed.
 @export_custom(PROPERTY_HINT_NONE, "suffix:px") var hit_shake := 1.5
 
+@export_group("Rumble")
+## For who concedes.
+@export var goal_rumble: RumbleCue
+@export var parry_rumble: RumbleCue
+
 @export_group("Sounds")
 @export var hit_cue: SoundCue
 @export var parry_cue: SoundCue
@@ -166,6 +171,7 @@ func _on_goal_entered(body: Node2D, side: int) -> void:
 	%Effects.blast(&"goal", ball.position, Vector2(-side, 0.0))
 	%Camera.shake(goal_shake)
 	Audio.play(goal_cue)
+	Rumble.play(goal_rumble, side)
 	_show_score()
 	var banners: Array[ScoreBanner] = [%RedScore, %BlueScore]
 	banners[scorer].celebrate()
@@ -202,10 +208,12 @@ func _show_score() -> void:
 	%BlueScore.show_score(score[1])
 
 
-func _on_cart_hit(_cart: Cart, parried: bool, ball: Ball) -> void:
+func _on_cart_hit(cart: Cart, parried: bool, ball: Ball) -> void:
 	%Effects.play(&"parry" if parried else &"impact", ball.position)
 	%Camera.shake(parry_shake if parried else hit_shake * ball.heat())
 	Audio.play(parry_cue if parried else hit_cue, _pitch(ball))
+	if parried:
+		Rumble.play(parry_rumble, cart.side)
 
 
 func _on_wall_hit(ball: Ball) -> void:

@@ -150,6 +150,11 @@ El juego sigue al último dispositivo usado. Los ajustes y la ayuda de la partid
 
 Con dos mandos, cada jugador lleva uno. Con uno solo, los ajustes dicen quién lo lleva, y contra la IA siempre es del jugador 1.
 
+El mando vibra en los momentos fuertes, y solo el del jugador al que le pasan: cuando se rompe una de sus vagonetas, cuando el
+dragón le quema la vía, cuando una bala, una bomba o un virote cae en su lado, cuando le meten un gol y cuando hace un parry. La
+explosión del vagón de TNT la sienten los dos. Un golpe normal de la pelota no vibra. La IA no hace vibrar ningún mando. La
+fuerza se elige en los ajustes, y con 0 se quita.
+
 La primera vez que alguien juega, sus teclas aparecen alrededor de su vagoneta: subir encima, bajar debajo y el parry delante.
 
 - Cada tecla se enciende al pulsarla. Desaparecen cuando se han probado las tres, o a los 6 segundos*.
@@ -171,7 +176,7 @@ La primera vez que alguien juega, sus teclas aparecen alrededor de su vagoneta: 
 - El portón cerrado es también la pantalla de carga y la imagen de arranque. La bola de su cerradura crece mientras carga y se prende al terminar.
 - Mientras el portón está cerrado no responde ninguna tecla. Al empezar a abrirse, sí.
 - La pausa detiene todo y su cartel responde al momento, sin esperar a la animación.
-- Los ajustes se guardan solos: modo y tamaño de ventana, V-Sync, límite de FPS, volúmenes, vibración de cámara y controles.
+- Los ajustes se guardan solos: modo y tamaño de ventana, V-Sync, límite de FPS, volúmenes, vibración de cámara, vibración del mando y controles.
 - En ventana se elige entre 960x540, 1280x720, 1600x900, 1920x1080, 2560x1440 y 3840x2160*, según lo que quepa en la pantalla. También se puede estirar a mano, y la imagen siempre la llena.
 - A pantalla completa, si la pantalla no es múltiplo de 960x540, se puede elegir entre píxeles exactos con bordes negros o llenar la pantalla*.
 - Todo el texto del juego está en inglés.

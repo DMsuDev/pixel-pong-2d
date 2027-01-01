@@ -8,6 +8,8 @@ const MEDIA := "res://.github/media/"
 const ZOOM := 2
 ## Physics ticks between two frames of the clip.
 const STEP := 5
+## Space between the sign of the banner and each cart.
+const CART_GAP := 20
 const FRAMES := 36
 
 var _room: Node
@@ -40,18 +42,24 @@ func _run() -> void:
 
 ## The title of the menu, hung from its chains between the two carts, over nothing.
 func _banner() -> void:
-	var picture := Image.create_empty(800, 150, false, Image.FORMAT_RGBA8)
-	var board := Vector2i(400, 86)
+	var picture := Image.create_empty(840, 150, false, Image.FORMAT_RGBA8)
+	var board := Vector2i(420, 86)
 	var link := _image("res://assets/ui/chain_link.png")
 	for side: int in [-180, 180]:
 		for y in range(0, 40, link.get_height() - 3):
 			_paste(picture, link, Vector2i(board.x + side, y))
-	_paste(picture, _image("res://assets/ui/title_board.png"), board)
+	var sign := _image("res://assets/ui/title_board.png")
+	_paste(picture, sign, board)
 	_paste(picture, _image("res://assets/ui/title_ring.png"), board + Vector2i(103, -1))
 	_paste(picture, _image("res://assets/ui/title_ball.png"), board + Vector2i(103, 4))
-	for cart: Array in [["red", 56], ["blue", 744]]:
+	for cart: Array in [["red", -1], ["blue", 1]]:
 		var frames: SpriteFrames = load("res://assets/carts/cart_%s.tres" % cart[0])
-		_paste(picture, _rgba(frames.get_frame_texture(&"idle", 0).get_image()), Vector2i(cart[1], 88))
+		var image := _rgba(frames.get_frame_texture(&"idle", 0).get_image())
+		image = image.get_region(image.get_used_rect())
+		image.resize(image.get_width() * 2, image.get_height() * 2, Image.INTERPOLATE_NEAREST)
+		# The same gap between each cart and the sign, whatever the width of the cart.
+		var away: int = sign.get_width() / 2 + CART_GAP + image.get_width() / 2
+		_paste(picture, image, board + Vector2i(cart[1] * away, 2))
 	picture.resize(picture.get_width() * ZOOM, picture.get_height() * ZOOM, Image.INTERPOLATE_NEAREST)
 	picture.save_png(ProjectSettings.globalize_path(MEDIA + "banner.png"))
 

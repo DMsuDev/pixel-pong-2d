@@ -1,7 +1,9 @@
 [gd_scene format=3 uid="uid://dd7b3utyc0b5c"]
 
 [ext_resource type="Script" uid="uid://fv4jasqriwgq" path="res://scripts/match/ai_level.gd" id="3_xtdla"]
+[ext_resource type="Resource" uid="uid://d4c0a4fi0sl2d" path="res://assets/controls/rumble/goal.tres" id="8_5gud3"]
 [ext_resource type="Resource" path="res://assets/match/maps.tres" id="8_mp6mj"]
+[ext_resource type="Resource" uid="uid://b4nil7mrnheg" path="res://assets/controls/rumble/parry.tres" id="9_we2j4"]
 [ext_resource type="PackedScene" uid="uid://cmbb55h8fpksd" path="res://scenes/train/train.tscn" id="12_dqi03"]
 [ext_resource type="PackedScene" uid="uid://b7l3jjligrucj" path="res://scenes/train/train_signal.tscn" id="13_8xhb3"]
 [ext_resource type="Resource" path="res://assets/audio/cues/shield.tres" id="13_tdk84"]
@@ -26,6 +28,7 @@
 [ext_resource type="PackedScene" uid="uid://b7mweloi334c5" path="res://scenes/hint/controls_hints.tscn" id="33_acp8w"]
 [ext_resource type="Script" uid="uid://y6fh7j52427n" path="res://scripts/match/team.gd" id="33_kyeld"]
 [ext_resource type="SpriteFrames" uid="uid://d3xnks0bo73dr" path="res://assets/carts/cart_red_small.tres" id="34_acp8w"]
+[ext_resource type="Resource" uid="uid://b7ke3du4pbtg3" path="res://assets/controls/rumble/blast.tres" id="34_rj6x8"]
 [ext_resource type="SpriteFrames" uid="uid://ds75ui2f5q4ad" path="res://assets/carts/cart_red.tres" id="35_xbydy"]
 [ext_resource type="SpriteFrames" uid="uid://1g4ele41fukf" path="res://assets/carts/cart_blue_small.tres" id="38_02r5n"]
 [ext_resource type="SpriteFrames" uid="uid://n1gvorkfhns8" path="res://assets/carts/cart_blue.tres" id="39_275j6"]
@@ -33,6 +36,8 @@
 [ext_resource type="PackedScene" uid="uid://b4ex4bivij5ch" path="res://scenes/cannon/shot.tscn" id="41_6pkwk"]
 [ext_resource type="Resource" path="res://assets/audio/cues/shot_miss.tres" id="42_msk3y"]
 [ext_resource type="Environment" uid="uid://c0xgekq1jq0rs" path="res://assets/arena/lights/world_environment.tres" id="47_ik8nd"]
+[ext_resource type="Resource" uid="uid://b8os40uhtq8nt" path="res://assets/controls/rumble/landing.tres" id="58_1tkxk"]
+[ext_resource type="Resource" uid="uid://df0qnwafpr7lb" path="res://assets/controls/rumble/fire.tres" id="59_osl7e"]
 [ext_resource type="Script" uid="uid://c4dwr6hk0hmxb" path="res://scripts/cart/ai_controller.gd" id="ai"]
 [ext_resource type="PackedScene" uid="uid://k6b1fova5xfb" path="res://scenes/ball/ball.tscn" id="ball"]
 [ext_resource type="PackedScene" uid="uid://dm1imgb5b08sn" path="res://scenes/cart/cart_blue.tscn" id="blue"]
@@ -54,8 +59,8 @@
 [ext_resource type="PackedScene" uid="uid://0lrhxyaduqcq" path="res://scenes/arena/tavern.tscn" id="tavern"]
 [ext_resource type="AudioStream" uid="uid://d04tsgkb2h4vo" path="res://assets/audio/music/victory.ogg" id="victory"]
 [ext_resource type="Resource" path="res://assets/audio/cues/wall_hit.tres" id="wall"]
-[ext_resource type="PackedScene" path="res://scenes/match/shield_wall_blue.tscn" id="wall_blue"]
-[ext_resource type="PackedScene" path="res://scenes/match/shield_wall_red.tscn" id="wall_red"]
+[ext_resource type="PackedScene" uid="uid://3oby6whwk1h" path="res://scenes/match/shield_wall_blue.tscn" id="wall_blue"]
+[ext_resource type="PackedScene" uid="uid://6uak684sba20" path="res://scenes/match/shield_wall_red.tscn" id="wall_red"]
 
 [sub_resource type="RectangleShape2D" id="wall"]
 size = Vector2(1160, 100)
@@ -80,6 +85,8 @@ script = ExtResource("match")
 ai_levels = Array[ExtResource("3_xtdla")]([ExtResource("easy"), ExtResource("normal"), ExtResource("hard")])
 maps = ExtResource("8_mp6mj")
 ball_scene = ExtResource("ball")
+goal_rumble = ExtResource("8_5gud3")
+parry_rumble = ExtResource("9_we2j4")
 hit_cue = ExtResource("hit")
 parry_cue = ExtResource("parry")
 wall_cue = ExtResource("wall")
@@ -146,6 +153,7 @@ power_up_scene = ExtResource("18_ik8nd")
 kinds = Array[ExtResource("22_02r5n")]([ExtResource("23_275j6"), ExtResource("24_3pf0p"), ExtResource("25_6pkwk"), ExtResource("26_msk3y"), ExtResource("27_5gud3"), ExtResource("28_we2j4"), ExtResource("29_rj6x8")])
 pickup_cue = ExtResource("19_hasjl")
 blast_cue = ExtResource("20_37db4")
+blast_rumble = ExtResource("34_rj6x8")
 
 [node name="Train" parent="." unique_id=628492452 instance=ExtResource("12_dqi03")]
 unique_name_in_owner = true
@@ -284,6 +292,9 @@ right_team = NodePath("../BlueTeam")
 shot_scene = ExtResource("41_6pkwk")
 effects = NodePath("../Effects")
 camera = NodePath("../Camera")
+landing_rumble = ExtResource("58_1tkxk")
+parry_rumble = ExtResource("9_we2j4")
+fire_rumble = ExtResource("59_osl7e")
 parry_cue = ExtResource("parry")
 shield_cue = ExtResource("13_tdk84")
 miss_cue = ExtResource("42_msk3y")

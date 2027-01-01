@@ -6,6 +6,8 @@ signal closed
 
 @export var move_cue: SoundCue
 @export var back_cue: SoundCue
+## What the gamepad does to show the chosen strength.
+@export var preview_rumble: RumbleCue
 
 @export_group("Times")
 @export_custom(PROPERTY_HINT_NONE, "suffix:s") var key_time := 5.0
@@ -144,6 +146,8 @@ func _on_changed(value: Variant, row: SettingRow) -> void:
 	Settings.current.set(row.property, value)
 	Settings.apply()
 	_play(move_cue)
+	if row.property == &"vibration" and Controls.device == Controls.Device.GAMEPAD:
+		Rumble.preview(preview_rumble)
 	if row.property == &"window_mode":
 		_refresh()
 

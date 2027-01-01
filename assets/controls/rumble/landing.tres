@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="RumbleCue" format=3 uid="uid://b8os40uhtq8nt"]
+
+[ext_resource type="Script" path="res://scripts/controls/rumble_cue.gd" id="1_5vwxq"]
+
+[resource]
+script = ExtResource("1_5vwxq")
+weak = 0.3
+strong = 0.5

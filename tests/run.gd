@@ -12,7 +12,7 @@
 ## weapons (sorts of trains, mortar, ballista and dragon),
 ## power_ups (the seven of them), maps (every map and the choice in the menu),
 ## gate (every change of screen), hint (the controls before the first serve),
-## effects (the layer of each flash, explosion and crater).
+## effects (the layer of each flash, explosion and crater), rumble (what shakes the gamepads).
 ## No name runs them all.
 extends SceneTree
 
@@ -41,6 +41,7 @@ const SUITES: Dictionary[String, String] = {
 	"gate": "res://tests/test_gate.gd",
 	"hint": "res://tests/test_hint.gd",
 	"effects": "res://tests/test_effects.gd",
+	"rumble": "res://tests/test_rumble.gd",
 }
 
 

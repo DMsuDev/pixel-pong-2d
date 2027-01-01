@@ -5,6 +5,8 @@ extends Control
 @export var room: TestRoom
 ## The sorts of trains, in the order of their buttons.
 @export var trains: Array[TrainKind] = []
+## The shakes of the gamepad, in the order of their buttons.
+@export var rumbles: Array[RumbleCue] = []
 @export_custom(PROPERTY_HINT_NONE, "suffix:s") var message_time := 2.5
 
 var _last_effect := Callable()
@@ -19,6 +21,7 @@ func _ready() -> void:
 	_wire(%Sides, func(button: Button) -> void: room.side = -1 if button.get_index() == 0 else 1)
 	_wire(%Powers, func(button: Button) -> void: room.give_power(_id(button)))
 	_wire(%Trains, func(button: Button) -> void: room.send_train(trains[button.get_index()]))
+	_wire(%Rumbles, func(button: Button) -> void: Rumble.preview(rumbles[button.get_index()]))
 	_wire(%Attacks, func(button: Button) -> void: room.attack(_id(button)))
 	_wire(%Effects, func(button: Button) -> void: _show(room.show_effect.bind(_id(button))))
 	_wire(%Obstacles, func(button: Button) -> void: _show(room.drop_obstacle.bind(button.get_index())))

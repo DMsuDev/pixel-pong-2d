@@ -15,6 +15,11 @@ extends Node2D
 @export_custom(PROPERTY_HINT_NONE, "suffix:px") var break_shake := 6.0
 @export_custom(PROPERTY_HINT_NONE, "suffix:px") var parry_shake := 3.0
 
+@export_group("Rumble")
+@export var landing_rumble: RumbleCue
+@export var parry_rumble: RumbleCue
+@export var fire_rumble: RumbleCue
+
 @export_group("Sounds")
 @export var parry_cue: SoundCue
 @export var shield_cue: SoundCue
@@ -83,6 +88,7 @@ func add_fire(scene: PackedScene, cart: Cart) -> FireZone:
 	fire.cart = cart
 	fire.position = Vector2(cart.global_position.x, cart.global_position.y).round()
 	fire.touched.connect(_on_fire_touched)
+	fire.lit.connect(func() -> void: Rumble.play(fire_rumble, fire.cart.side))
 	add_child(fire)
 	return fire
 
@@ -127,16 +133,19 @@ func _on_arrived(shot: Shot) -> void:
 		effects.blast(&"miss", shot.to)
 		effects.add_crater(shot.to)
 		Audio.play(miss_cue)
+		Rumble.play(landing_rumble, shot.cart.side)
 		return
 	if team_of(shot.cart.side).use_shield(shot.to.y):
 		effects.play(&"parry", shot.to)
 		Audio.play(shield_cue)
+		Rumble.play(landing_rumble, shot.cart.side)
 		return
 	match shot.cart.take_shot():
 		Cart.ShotResult.PARRIED:
 			effects.play(&"parry", shot.to)
 			camera.shake(parry_shake)
 			Audio.play(parry_cue)
+			Rumble.play(parry_rumble, shot.cart.side)
 			_send_back(shot)
 		Cart.ShotResult.BROKEN:
 			effects.blast(&"hit", shot.cart.global_position)
@@ -144,12 +153,14 @@ func _on_arrived(shot: Shot) -> void:
 		Cart.ShotResult.SAFE:
 			effects.play(&"impact", shot.to)
 			Audio.play(miss_cue)
+			Rumble.play(landing_rumble, shot.cart.side)
 
 
 func _on_blocked(shot: Shot, obstacle: Obstacle) -> void:
 	shot.queue_free()
 	effects.blast(&"hit", obstacle.global_position)
 	Audio.play(miss_cue)
+	Rumble.play(landing_rumble, shot.cart.side)
 	obstacle.break_apart()
 
 

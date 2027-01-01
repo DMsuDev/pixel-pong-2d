@@ -6,6 +6,7 @@
 [ext_resource type="Resource" path="res://assets/audio/cues/ui_back.tres" id="3_2wom7"]
 [ext_resource type="Texture2D" uid="uid://r8pl5ujwbjfy" path="res://assets/ui/board_settings.png" id="3_10pun"]
 [ext_resource type="Theme" uid="uid://g47ogfvo3row" path="res://assets/ui/tavern_theme.tres" id="4_0vnie"]
+[ext_resource type="Resource" uid="uid://b8os40uhtq8nt" path="res://assets/controls/rumble/landing.tres" id="4_2wom7"]
 [ext_resource type="Resource" path="res://assets/ui/hanging_motion.tres" id="4_gou5k"]
 [ext_resource type="ButtonGroup" path="res://assets/ui/settings_tabs.tres" id="5_0sqcc"]
 [ext_resource type="Texture2D" uid="uid://bip70l4wnh6lm" path="res://assets/ui/chain_link.png" id="5_gm5wn"]
@@ -21,6 +22,7 @@
 script = ExtResource("1_7v31g")
 move_cue = ExtResource("2_wgrcl")
 back_cue = ExtResource("3_2wom7")
+preview_rumble = ExtResource("4_2wom7")
 motion = ExtResource("4_gou5k")
 chain_link = ExtResource("5_gm5wn")
 drop_cue = ExtResource("6_d13qt")
@@ -158,6 +160,7 @@ title = "Interface"
 
 [node name="Controls" type="VBoxContainer" parent="Board/Content/Pages" unique_id=1485089453]
 layout_mode = 0
+theme_override_constants/separation = 0
 
 [node name="Players" type="HBoxContainer" parent="Board/Content/Pages/Controls" unique_id=1378158682]
 layout_mode = 2
@@ -217,6 +220,11 @@ names = PackedStringArray("Player 1", "Player 2")
 values = [0, 1]
 property = &"gamepad_player"
 title = "Single gamepad"
+
+[node name="Vibration" parent="Board/Content/Pages/Controls" unique_id=739196749 instance=ExtResource("7_2yf12")]
+layout_mode = 2
+property = &"vibration"
+title = "Vibration"
 
 [node name="Reset" type="Button" parent="Board/Content" unique_id=1950866158]
 unique_name_in_owner = true

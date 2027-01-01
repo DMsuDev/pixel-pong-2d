@@ -23,11 +23,13 @@ func _test_round_trip() -> void:
 	var saved := GameSettings.new()
 	saved.window_height = 720
 	saved.music_volume = 0.25
+	saved.vibration = 0.4
 	saved.key_bindings = {&"p1_up": KEY_I}
 	_expect(saved.save_to(PATH), OK, "save result")
 	var loaded := _load()
 	_expect(loaded.window_height, 720, "saved window size")
 	_expect(loaded.music_volume, 0.25, "saved music volume")
+	_expect(loaded.vibration, 0.4, "saved vibration")
 	_expect(loaded.key_bindings, saved.key_bindings, "saved keys")
 
 

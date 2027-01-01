@@ -30,6 +30,7 @@ signal balls_wanted
 @export_range(0.0, 1.0, 0.05) var blast_gain := 0.15
 @export_custom(PROPERTY_HINT_NONE, "suffix:px") var blast_shake := 7.0
 @export var blast_cue: SoundCue
+@export var blast_rumble: RumbleCue
 
 const TRIES := 12
 
@@ -90,6 +91,7 @@ func explode(at: Vector2) -> void:
 	effects.play(&"explosion", at)
 	camera.shake(blast_shake)
 	Audio.play(blast_cue)
+	Rumble.play(blast_rumble, 0)
 	for ball: Ball in get_tree().get_nodes_in_group(&"balls"):
 		if ball.is_physics_processing() and ball.global_position.distance_to(at) < blast_reach:
 			ball.deflect(ball.global_position - at)
