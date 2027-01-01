@@ -1,0 +1,42 @@
+name: Tests
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  GODOT_VERSION: "4.8"
+
+jobs:
+  tests:
+    name: Headless suites
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # Outside the repository, so Godot does not import it.
+      - name: Install Godot
+        run: |
+          cd "$RUNNER_TEMP"
+          curl -sSfL -o godot.zip "https://github.com/godotengine/godot-builds/releases/download/$GODOT_VERSION-stable/Godot_v$GODOT_VERSION-stable_linux.x86_64.zip"
+          unzip -q godot.zip
+          echo "GODOT=$RUNNER_TEMP/Godot_v$GODOT_VERSION-stable_linux.x86_64" >> "$GITHUB_ENV"
+
+      # Twice, as new assets and class names need it. The time limits stop a script that does not compile.
+      - name: Import
+        run: |
+          timeout 300 "$GODOT" --headless --path . --import
+          timeout 300 "$GODOT" --headless --path . --import
+
+      - name: Run the suites
+        run: timeout 600 "$GODOT" --headless --path . --script tests/run.gd

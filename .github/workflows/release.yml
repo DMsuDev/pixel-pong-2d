@@ -1,0 +1,67 @@
+name: Release
+
+# Builds the Windows zip of a version tag and leaves it in a draft release, to try it before publishing.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+env:
+  GODOT_VERSION: "4.8"
+
+jobs:
+  windows:
+    name: Windows build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Check that the tag matches the project version
+        run: |
+          if ! grep -qxF "config/version=\"${GITHUB_REF_NAME#v}\"" project.godot; then
+            echo "::error::$GITHUB_REF_NAME does not match config/version in project.godot"
+            exit 1
+          fi
+
+      - name: Install Godot and the export templates
+        run: |
+          cd "$RUNNER_TEMP"
+          base="https://github.com/godotengine/godot-builds/releases/download/$GODOT_VERSION-stable"
+          curl -sSfL -o godot.zip "$base/Godot_v$GODOT_VERSION-stable_linux.x86_64.zip"
+          curl -sSfL -o templates.tpz "$base/Godot_v$GODOT_VERSION-stable_export_templates.tpz"
+          unzip -q godot.zip
+          unzip -q templates.tpz 'templates/windows_*x86_64*' templates/version.txt
+          mkdir -p "$HOME/.local/share/godot/export_templates"
+          mv templates "$HOME/.local/share/godot/export_templates/$GODOT_VERSION.stable"
+          echo "GODOT=$RUNNER_TEMP/Godot_v$GODOT_VERSION-stable_linux.x86_64" >> "$GITHUB_ENV"
+
+      - name: Export and zip
+        run: |
+          timeout 300 "$GODOT" --headless --path . --import
+          timeout 300 "$GODOT" --headless --path . --import
+          out="$RUNNER_TEMP/PixelPong2D"
+          mkdir "$out"
+          timeout 600 "$GODOT" --headless --path . --export-release "Windows Desktop" "$out/PixelPong2D.exe"
+          test -s "$out/PixelPong2D.exe"
+          test -s "$out/PixelPong2D.pck"
+          {
+            printf 'This game is made with Godot Engine, https://godotengine.org/license\n\n'
+            curl -sSfL "https://raw.githubusercontent.com/godotengine/godot/$GODOT_VERSION-stable/LICENSE.txt"
+          } > "$out/GODOT_LICENSE.txt"
+          cd "$RUNNER_TEMP"
+          zip -qr "PixelPong2D-${GITHUB_REF_NAME#v}-windows.zip" PixelPong2D
+
+      - name: Attach the zip to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          zip="$RUNNER_TEMP/PixelPong2D-${GITHUB_REF_NAME#v}-windows.zip"
+          if gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" "$zip"
+          else
+            gh release create "$GITHUB_REF_NAME" "$zip" --draft --verify-tag --generate-notes --title "$GITHUB_REF_NAME"
+          fi
