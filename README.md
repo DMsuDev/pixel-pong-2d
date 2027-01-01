@@ -19,26 +19,25 @@
 ## Overview
 
 Two carts roll on rails at both ends of the court and send a ball of fire back and forth. A train crosses the middle, gets
-in the way and brings help or trouble with it. A bell warns you first. Play against a friend on the same screen, or
-against the AI on easy, normal or hard. The first to 7 goals wins, and you can change that number before the match.
+in the way and brings help or trouble with it. Play against a friend on the same screen, or against the AI on easy,
+normal or hard. The first to 7 goals wins, and you can change that number before the match.
 
-The ball gets faster with every hit, and where it touches the cart decides the angle. A parry at the right moment sends
-it back quicker, or returns a cannon ball to whoever fired it.
+A parry at the right moment sends the ball back quicker, or returns a cannon ball to whoever fired it.
 
 ## Gallery
 
 <table>
   <tr>
-    <td width="50%"><img src=".github/media/menu.png" alt="Main menu"><br><sub>Wooden signs on chains</sub></td>
-    <td width="50%"><img src=".github/media/tavern.png" alt="Tavern"><br><sub>Tavern: shield wall and multiball</sub></td>
+    <td width="50%"><img src=".github/media/menu.png" alt="Main menu"></td>
+    <td width="50%"><img src=".github/media/tavern.png" alt="Tavern"></td>
   </tr>
   <tr>
-    <td><img src=".github/media/castle.png" alt="Castle"><br><sub>Castle at dusk: the towers take aim</sub></td>
-    <td><img src=".github/media/dungeon.png" alt="Dungeon"><br><sub>Dungeon by night: two rails each</sub></td>
+    <td><img src=".github/media/castle.png" alt="Castle"></td>
+    <td><img src=".github/media/dungeon.png" alt="Dungeon"></td>
   </tr>
   <tr>
-    <td><img src=".github/media/cavern.png" alt="Cavern"><br><sub>Cavern: lava, crystals and a blast</sub></td>
-    <td><img src=".github/media/goal.png" alt="Goal"><br><sub>A goal blows up where the ball went in</sub></td>
+    <td><img src=".github/media/cavern.png" alt="Cavern"></td>
+    <td><img src=".github/media/goal.png" alt="Goal"></td>
   </tr>
 </table>
 
@@ -53,8 +52,6 @@ it back quicker, or returns a cannon ball to whoever fired it.
 | Castle | Four cannon towers, on top of the train |
 | Cavern | Four crystals that the ball bounces off, faster than it came |
 
-Dawn, day, dusk and night pass during the match. In the cavern it is always night. "Random" picks a map for you.
-
 ### Trains
 
 | Train | Cars |
@@ -64,8 +61,6 @@ Dawn, day, dusk and night pass during the match. In the cavern it is always nigh
 | TNT | Hit it and the fuse starts |
 | War | Cannon, mortar, ballista or dragon, aimed at the players |
 | Random | Any four cars |
-
-Every shot shows where it will land before it fires, so you can move, parry or hide behind an obstacle.
 
 ### Power-ups
 
@@ -86,9 +81,6 @@ Every shot shows where it will land before it fires, so you can move, parry or h
 | Move | <kbd>W</kbd> <kbd>S</kbd> | <kbd>↑</kbd> <kbd>↓</kbd> | Stick or D-pad |
 | Parry | <kbd>D</kbd> | <kbd>←</kbd> | Bottom button |
 | Pause | <kbd>Esc</kbd> | <kbd>Esc</kbd> | Start |
-
-Keys and buttons can be changed in the settings. The gamepad vibrates when your cart breaks, when you concede and on other
-strong moments, only for the player they happen to. Its strength is also in the settings, under Controls.
 
 ## Getting started
 
