@@ -1,6 +1,8 @@
 shader_type canvas_item;
 // Draws each puff as a round lump over the others, on whole pixels and in flat bands of color.
 
+#include "res://assets/effects/pixel_fire.gdshaderinc"
+
 const int MOST = 48;
 
 // Place on the screen, radius and strength of each puff.
@@ -16,27 +18,7 @@ uniform float bump_size : hint_range(3.0, 40.0) = 9.0;
 uniform float tear_from : hint_range(0.0, 1.0) = 0.2;
 uniform float opacity : hint_range(0.0, 1.0) = 0.92;
 
-group_uniforms colors;
-uniform vec3 shadow : source_color = vec3(0.200, 0.173, 0.259);
-uniform vec3 dark : source_color = vec3(0.341, 0.306, 0.384);
-uniform vec3 middle : source_color = vec3(0.459, 0.420, 0.471);
-uniform vec3 bright : source_color = vec3(0.592, 0.549, 0.576);
-
 varying vec2 world;
-
-float hash(vec2 p) {
-	vec3 q = fract(vec3(p.xyx) * 0.1031);
-	q += dot(q, q.yzx + 33.33);
-	return fract((q.x + q.y) * q.z);
-}
-
-float noise(vec2 p) {
-	vec2 cell = floor(p);
-	vec2 f = fract(p);
-	f = f * f * (3.0 - 2.0 * f);
-	return mix(mix(hash(cell), hash(cell + vec2(1.0, 0.0)), f.x),
-			mix(hash(cell + vec2(0.0, 1.0)), hash(cell + vec2(1.0, 1.0)), f.x), f.y);
-}
 
 void vertex() {
 	world = (MODEL_MATRIX * vec4(VERTEX, 0.0, 1.0)).xy;
@@ -60,10 +42,10 @@ void fragment() {
 	}
 	// The light comes from the top left.
 	float light = 0.5 - dot(side, vec2(0.5, 0.65)) + (bump - 0.5) * 0.7;
-	vec3 color = shadow;
-	color = light > 0.12 ? dark : color;
-	color = light > 0.40 ? middle : color;
-	color = light > 0.74 ? bright : color;
+	vec3 color = SMOKE_SHADOW;
+	color = light > 0.12 ? SMOKE_DARK : color;
+	color = light > 0.40 ? SMOKE_MIDDLE : color;
+	color = light > 0.74 ? SMOKE_BRIGHT : color;
 	// It goes away in pieces, from the thin parts to the thick ones.
 	float age = clamp((1.0 - left - tear_from) / (1.0 - tear_from), 0.0, 1.0);
 	float whole = noise(pixel / 7.0 + vec2(3.0, clock * 1.5)) * 0.6 + noise(pixel / 11.0 + 40.0) * 0.4;

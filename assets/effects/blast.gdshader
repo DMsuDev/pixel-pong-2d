@@ -2,6 +2,8 @@ shader_type canvas_item;
 render_mode unshaded;
 // Fire that turns into smoke, pieces and a wave, on whole pixels, in flat bands of color and without outline.
 
+#include "res://assets/effects/pixel_fire.gdshaderinc"
+
 const int MOST_PUFFS = 24;
 const int MOST_CHIPS = 32;
 
@@ -24,36 +26,8 @@ uniform float burning : hint_range(0.05, 1.0) = 0.45;
 // Age at which the smoke starts to break into pieces.
 uniform float tear_from : hint_range(0.0, 1.0) = 0.3;
 
-group_uniforms fire;
-uniform vec3 smoulder : source_color = vec3(0.431, 0.110, 0.204);
-uniform vec3 red : source_color = vec3(0.706, 0.227, 0.173);
-uniform vec3 orange : source_color = vec3(0.910, 0.416, 0.157);
-uniform vec3 amber : source_color = vec3(0.973, 0.647, 0.227);
-uniform vec3 yellow : source_color = vec3(0.988, 0.847, 0.408);
-uniform vec3 core : source_color = vec3(1.0, 0.965, 0.800);
-
-group_uniforms smoke;
-uniform vec3 shadow : source_color = vec3(0.200, 0.173, 0.259);
-uniform vec3 dark : source_color = vec3(0.341, 0.306, 0.384);
-uniform vec3 middle : source_color = vec3(0.459, 0.420, 0.471);
-uniform vec3 bright : source_color = vec3(0.592, 0.549, 0.576);
-
 varying vec2 world;
 varying flat vec2 center;
-
-float hash(vec2 p) {
-	vec3 q = fract(vec3(p.xyx) * 0.1031);
-	q += dot(q, q.yzx + 33.33);
-	return fract((q.x + q.y) * q.z);
-}
-
-float noise(vec2 p) {
-	vec2 cell = floor(p);
-	vec2 f = fract(p);
-	f = f * f * (3.0 - 2.0 * f);
-	return mix(mix(hash(cell), hash(cell + vec2(1.0, 0.0)), f.x),
-			mix(hash(cell + vec2(0.0, 1.0)), hash(cell + vec2(1.0, 1.0)), f.x), f.y);
-}
 
 void vertex() {
 	world = (MODEL_MATRIX * vec4(VERTEX, 0.0, 1.0)).xy;
@@ -68,7 +42,7 @@ void fragment() {
 	// The wave is a thin ring with gaps, wider at the start.
 	float ring = abs(length(place) - wave.x);
 	if (wave.y > 0.0 && ring < 1.0 + wave.y * 2.5 && noise(pixel / 6.0 + 9.0) < 0.25 + wave.y * 0.75) {
-		paint = vec4(wave.y > 0.6 ? yellow : (wave.y > 0.3 ? amber : bright), 1.0);
+		paint = vec4(wave.y > 0.6 ? FIRE_YELLOW : (wave.y > 0.3 ? FIRE_AMBER : SMOKE_BRIGHT), 1.0);
 	}
 
 	// Balls of fire, one over another.
@@ -91,14 +65,14 @@ void fragment() {
 	float age = clamp((share - tear_from) / (1.0 - tear_from), 0.0, 1.0);
 	if (highest > 0.0 && whole > age * 0.95) {
 		float light = 0.5 - dot(side, vec2(0.5, 0.65)) + (bump - 0.5) * 0.7;
-		vec3 color = light > 0.74 ? bright : (light > 0.40 ? middle : (light > 0.12 ? dark : shadow));
+		vec3 color = light > 0.74 ? SMOKE_BRIGHT : (light > 0.40 ? SMOKE_MIDDLE : (light > 0.12 ? SMOKE_DARK : SMOKE_SHADOW));
 		heat += (bump - 0.5) * 0.8;
-		color = heat > 0.02 ? smoulder : color;
-		color = heat > 0.18 ? red : color;
-		color = heat > 0.42 ? orange : color;
-		color = heat > 0.74 ? amber : color;
-		color = heat > 1.08 ? yellow : color;
-		color = heat > 1.45 ? core : color;
+		color = heat > 0.02 ? FIRE_SMOULDER : color;
+		color = heat > 0.18 ? FIRE_RED : color;
+		color = heat > 0.42 ? FIRE_ORANGE : color;
+		color = heat > 0.74 ? FIRE_AMBER : color;
+		color = heat > 1.08 ? FIRE_YELLOW : color;
+		color = heat > 1.45 ? FIRE_CORE : color;
 		paint = vec4(color, 1.0);
 	}
 
@@ -116,7 +90,7 @@ void fragment() {
 		if (kind == 0) {
 			float size = share < 0.4 ? 1.5 : 1.0;
 			if (max(abs(at.x), abs(at.y)) < size) {
-				paint = vec4(share < 0.25 ? core : (share < 0.45 ? yellow : (share < 0.65 ? amber : orange)), 1.0);
+				paint = vec4(share < 0.25 ? FIRE_CORE : (share < 0.45 ? FIRE_YELLOW : (share < 0.65 ? FIRE_AMBER : FIRE_ORANGE)), 1.0);
 			}
 			continue;
 		}
@@ -129,7 +103,7 @@ void fragment() {
 			vec3 top = kind == 1 ? vec3(0.831, 0.604, 0.361) : (kind == 2 ? vec3(0.714, 0.769, 0.784) : vec3(0.647, 0.604, 0.580));
 			vec3 color = lit > 0.7 ? top : (lit > -0.7 ? mid : low);
 			// The tips of the planks are still burning.
-			color = kind == 1 && share < 0.5 && on.x > half_size.x - 2.0 ? orange : color;
+			color = kind == 1 && share < 0.5 && on.x > half_size.x - 2.0 ? FIRE_ORANGE : color;
 			paint = vec4(color, 1.0);
 		}
 	}
