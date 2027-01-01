@@ -4,7 +4,7 @@
 
 **A frantic ping pong between two minecarts, in a worn medieval tavern.**
 
-[![Version](https://img.shields.io/badge/version-1.0.0-e8664c?style=flat-square)](../../tags)
+[![Version](https://img.shields.io/badge/version-1.1.0-e8664c?style=flat-square)](../../releases)
 [![Godot](https://img.shields.io/badge/Godot-4.8-58a8d8?style=flat-square&logo=godotengine&logoColor=white)](https://godotengine.org)
 ![Platform](https://img.shields.io/badge/platform-Windows-586484?style=flat-square&logo=windows&logoColor=white)
 ![Players](https://img.shields.io/badge/players-1--2-64a84c?style=flat-square)
