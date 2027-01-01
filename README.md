@@ -86,7 +86,8 @@ Every shot shows where it will land before it fires, so you can move, parry or h
 | Parry | <kbd>D</kbd> | <kbd>←</kbd> | Bottom button |
 | Pause | <kbd>Esc</kbd> | <kbd>Esc</kbd> | Start |
 
-Keys and buttons can be changed in the settings.
+Keys and buttons can be changed in the settings. The gamepad vibrates when your cart breaks, when you concede and on other
+strong moments, only for the player they happen to. Its strength is also in the settings, under Controls.
 
 ## Getting started
 
