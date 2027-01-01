@@ -149,7 +149,7 @@ CC0. Their authors are listed in [sound credits](.claude/docs/sound-credits.md).
 | What | License |
 |---|---|
 | Game code | [GPL-3.0](LICENSE) |
-| Art, music, name and logo | [All rights reserved](LICENSE-ASSETS) |
+| Art, music, name and logo | [All rights reserved](assets/LICENSE) |
 | Agent skills in `.claude/skills/` | [Apache 2.0](.claude/skills/LICENSE) |
 
 You can study, change and share the code under the terms of version 3 of the GPL. A version of your own needs its own art,
