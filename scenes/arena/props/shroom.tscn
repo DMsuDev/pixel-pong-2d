@@ -10,7 +10,7 @@ animation = &"glow"
 autoplay = "glow"
 centered = false
 
-[node name="Light" type="PointLight2D" parent="." unique_id=1038298089]
+[node name="Light" type="PointLight2D" parent="." unique_id=1038298089 groups=["high_lights"]]
 position = Vector2(20, 18)
 color = Color(0.6, 0.85, 0.42, 1)
 energy = 0.9

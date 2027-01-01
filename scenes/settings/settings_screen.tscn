@@ -95,18 +95,12 @@ offset_bottom = 366.0
 [node name="Display" type="VBoxContainer" parent="Board/Content/Pages" unique_id=1400069339]
 layout_mode = 0
 
-[node name="WindowMode" parent="Board/Content/Pages/Display" unique_id=1887559334 instance=ExtResource("6_48r4j")]
+[node name="Fullscreen" parent="Board/Content/Pages/Display" unique_id=1887559334 instance=ExtResource("6_48r4j")]
 layout_mode = 2
-names = PackedStringArray("Windowed", "Borderless", "Fullscreen")
-values = [0, 1, 2]
-property = &"window_mode"
-title = "Window mode"
-
-[node name="WindowSize" parent="Board/Content/Pages/Display" unique_id=1292358832 instance=ExtResource("6_48r4j")]
-unique_name_in_owner = true
-layout_mode = 2
-property = &"window_height"
-title = "Window size"
+names = PackedStringArray("Off", "On")
+values = [false, true]
+property = &"fullscreen"
+title = "Fullscreen"
 
 [node name="Scaling" parent="Board/Content/Pages/Display" unique_id=1336920220 instance=ExtResource("6_48r4j")]
 unique_name_in_owner = true
@@ -114,14 +108,14 @@ layout_mode = 2
 names = PackedStringArray("Pixel perfect", "Fill screen")
 values = [0, 1]
 property = &"scaling"
-title = "Scaling"
+title = "Screen fit"
 
 [node name="Vsync" parent="Board/Content/Pages/Display" unique_id=1426489988 instance=ExtResource("6_48r4j")]
 layout_mode = 2
 names = PackedStringArray("Off", "On")
 values = [false, true]
 property = &"vsync"
-title = "Vsync"
+title = "V-Sync"
 
 [node name="FpsLimit" parent="Board/Content/Pages/Display" unique_id=1680458678 instance=ExtResource("6_48r4j")]
 layout_mode = 2
@@ -129,6 +123,13 @@ names = PackedStringArray("No limit", "60", "120", "144", "240")
 values = [0, 60, 120, 144, 240]
 property = &"max_fps"
 title = "FPS limit"
+
+[node name="Quality" parent="Board/Content/Pages/Display" unique_id=836337294 instance=ExtResource("6_48r4j")]
+layout_mode = 2
+names = PackedStringArray("Low", "High")
+values = [0, 1]
+property = &"quality"
+title = "Quality"
 
 [node name="CameraShake" parent="Board/Content/Pages/Display" unique_id=705856913 instance=ExtResource("7_2yf12")]
 layout_mode = 2

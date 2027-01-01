@@ -1,6 +1,5 @@
 [gd_scene format=4 uid="uid://bf4srogcdygwx"]
 
-[ext_resource type="Material" path="res://assets/arena/tiles/rail.tres" id="rail"]
 [ext_resource type="Script" uid="uid://be3q8i0blqkd4" path="res://scripts/arena/arena.gd" id="1_i1a81"]
 [ext_resource type="TileSet" uid="uid://cwdhctf63rffj" path="res://assets/arena/tiles/cavern.tres" id="2_llgrx"]
 [ext_resource type="Material" path="res://assets/arena/tiles/cave_face.tres" id="3_8m4h7"]
@@ -29,6 +28,7 @@
 [ext_resource type="Resource" uid="uid://c2m3ogdciqnwf" path="res://assets/arena/lights/cavern_cycle.tres" id="18_78p6k"]
 [ext_resource type="Script" uid="uid://dxod0pbvh6t3a" path="res://scripts/arena/living_light.gd" id="22_eyixf"]
 [ext_resource type="PackedScene" uid="uid://c6mjtmxjj3fc5" path="res://scenes/arena/light_shaft.tscn" id="25_8m4h7"]
+[ext_resource type="Material" path="res://assets/arena/tiles/rail.tres" id="rail"]
 
 [node name="Cavern" type="Node2D" unique_id=557582546]
 script = ExtResource("1_i1a81")
@@ -262,7 +262,7 @@ position = Vector2(523, 504)
 
 [node name="LavaLights" type="Node2D" parent="." unique_id=1439517099]
 
-[node name="BottomLeft" type="PointLight2D" parent="LavaLights" unique_id=888345574]
+[node name="BottomLeft" type="PointLight2D" parent="LavaLights" unique_id=888345574 groups=["high_lights"]]
 position = Vector2(125, 494)
 color = Color(1, 0.62, 0.32, 1)
 texture = ExtResource("16_kql4j")
@@ -271,7 +271,7 @@ height = 90.0
 script = ExtResource("22_eyixf")
 pulse_time = 5.0
 
-[node name="Left" type="PointLight2D" parent="LavaLights" unique_id=1016242873]
+[node name="Left" type="PointLight2D" parent="LavaLights" unique_id=1016242873 groups=["high_lights"]]
 position = Vector2(52, 420)
 color = Color(1, 0.62, 0.32, 1)
 texture = ExtResource("16_kql4j")
@@ -280,7 +280,7 @@ height = 90.0
 script = ExtResource("22_eyixf")
 pulse_time = 6.0
 
-[node name="Top" type="PointLight2D" parent="LavaLights" unique_id=1623937021]
+[node name="Top" type="PointLight2D" parent="LavaLights" unique_id=1623937021 groups=["high_lights"]]
 position = Vector2(285, 88)
 color = Color(1, 0.62, 0.32, 1)
 texture = ExtResource("16_kql4j")
