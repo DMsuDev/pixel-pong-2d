@@ -160,7 +160,7 @@ func _test_dragon_parry() -> void:
 
 
 func _test_fire_shield() -> void:
-	_game.get_node("%RedTeam").start_power(&"shield")
+	_game.get_node("%RedTeam").start_power(_game.get_node("%Items").kind_of(&"shield"))
 	var fire := await _breathe()
 	await _ticks(144)
 	_expect(_red.is_working(), true, "shield: protects from the fire")

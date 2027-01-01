@@ -22,8 +22,7 @@ signal balls_wanted
 @export_group("Power-ups")
 @export var power_up_scene: PackedScene
 @export var power_ups_per_prize := 2
-@export var kinds: Array[StringName] = [
-	&"boost", &"magnet", &"multiball", &"grow", &"shield", &"freeze", &"mirror"]
+@export var kinds: Array[PowerKind] = []
 @export var pickup_cue: SoundCue
 
 @export_group("Explosion")
@@ -49,15 +48,23 @@ func scatter(at: Vector2, side: int) -> void:
 	var bag := kinds.duplicate()
 	# It would do nothing where the second cart is always there.
 	if (left_team if side < 0 else right_team).always_mirror:
-		bag.erase(&"mirror")
+		bag.erase(kind_of(&"mirror"))
 	bag.shuffle()
-	for kind: StringName in bag.slice(0, power_ups_per_prize):
-		add_power_up(kind, at, side)
+	for kind: PowerKind in bag.slice(0, power_ups_per_prize):
+		add_power_up(kind.id, at, side)
 
 
-func add_power_up(kind: StringName, at: Vector2, side: int) -> PowerUp:
+## Null for a name that is not in the list.
+func kind_of(id: StringName) -> PowerKind:
+	for kind in kinds:
+		if kind.id == id:
+			return kind
+	return null
+
+
+func add_power_up(id: StringName, at: Vector2, side: int) -> PowerUp:
 	var power_up: PowerUp = power_up_scene.instantiate()
-	power_up.kind = kind
+	power_up.kind = kind_of(id)
 	power_up.position = at
 	power_up.throw(side)
 	power_up.taken.connect(_on_taken)
@@ -104,10 +111,10 @@ func _on_taken(power_up: PowerUp, cart: Cart) -> void:
 	Audio.play(pickup_cue)
 	var team := left_team if cart.side < 0 else right_team
 	var rival := right_team if cart.side < 0 else left_team
-	match power_up.kind:
-		&"multiball":
+	match power_up.kind.target:
+		PowerKind.Target.BALLS:
 			balls_wanted.emit()
-		&"freeze":
-			rival.start_power(&"freeze")
+		PowerKind.Target.RIVAL:
+			rival.start_power(power_up.kind)
 		_:
 			team.start_power(power_up.kind)

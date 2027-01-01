@@ -94,6 +94,8 @@ func load_game() -> void:
 	_red_ai = AiController.new()
 	_red_ai.team = team_of(-1)
 	_red_ai.shots = game.get_node("%Shots")
+	_red_ai.top_wall = game.get_node("%Ai").top_wall
+	_red_ai.bottom_wall = game.get_node("%Ai").bottom_wall
 	_red_ai.level = game.get_node("%Ai").level
 	game.add_child(_red_ai)
 	for one: int in _ai_sides:

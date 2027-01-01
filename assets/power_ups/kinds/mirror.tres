@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="PowerKind" format=3]
+
+[ext_resource type="Script" uid="uid://biwsxo8qjhqyk" path="res://scripts/power_ups/power_kind.gd" id="1_fyhca"]
+
+[resource]
+script = ExtResource("1_fyhca")
+id = &"mirror"

@@ -15,13 +15,13 @@ signal taken(power_up: PowerUp, cart: Cart)
 @export_custom(PROPERTY_HINT_NONE, "suffix:px") var left := 50.0
 @export_custom(PROPERTY_HINT_NONE, "suffix:px") var right := 910.0
 
-var kind := &"boost"
+var kind: PowerKind
 var velocity := Vector2.ZERO
 
 
 func _ready() -> void:
 	body_entered.connect(_on_body_entered)
-	%Sprite.play(kind)
+	%Sprite.play(kind.id)
 
 
 func _physics_process(delta: float) -> void:

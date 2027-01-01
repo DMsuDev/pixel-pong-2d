@@ -34,6 +34,10 @@ func _test_quiet() -> void:
 
 
 func _test_powers() -> void:
+	for kind: PowerKind in _room.game.get_node("%Items").kinds:
+		_expect(_room.get_node("%Panel/%Powers").has_node(String(kind.id).to_pascal_case()), true, "powers: a button for %s" % kind.id)
+	var walls: AiController = _room._red_ai
+	_expect(walls.top_wall != null and walls.bottom_wall != null, true, "powers: the red AI of the room knows the walls")
 	for side: int in [-1, 1]:
 		_room.side = side
 		for kind: String in ["Boost", "Magnet", "Grow", "Shield", "Freeze", "Mirror"]:

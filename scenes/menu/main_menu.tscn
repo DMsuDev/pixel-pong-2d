@@ -5,6 +5,7 @@
 [ext_resource type="Resource" path="res://assets/audio/cues/goal.tres" id="3_si58d"]
 [ext_resource type="PackedScene" uid="uid://p2ux3dlo77sp" path="res://scenes/menu/backdrop.tscn" id="4_anexq"]
 [ext_resource type="Texture2D" uid="uid://y73m40sk00h3" path="res://assets/ui/vignette.png" id="5_qvxhw"]
+[ext_resource type="Theme" uid="uid://g47ogfvo3row" path="res://assets/ui/tavern_theme.tres" id="6_do53f"]
 [ext_resource type="Script" uid="uid://dv3g0jh7gbtj1" path="res://scripts/ui/hanging_menu.gd" id="7_1bw8o"]
 [ext_resource type="Resource" path="res://assets/audio/cues/ui_move.tres" id="8_q78k2"]
 [ext_resource type="Resource" path="res://assets/audio/cues/ui_confirm.tres" id="9_neoyv"]
@@ -126,3 +127,13 @@ offset_right = 960.0
 offset_bottom = 540.0
 mouse_filter = 2
 color = Color(0.043137256, 0.03529412, 0.06666667, 0)
+
+[node name="Version" type="Label" parent="Interface" unique_id=1467543564]
+unique_name_in_owner = true
+offset_left = 872.0
+offset_top = 514.0
+offset_right = 952.0
+offset_bottom = 537.0
+theme = ExtResource("6_do53f")
+text = "v0.0.0"
+horizontal_alignment = 2

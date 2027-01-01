@@ -1,0 +1,172 @@
+## Takes the banner and the pictures of the README from the game itself, into .github/media/. It needs a window.
+## Run: godot --path . --resolution 960x540 --audio-driver Dummy --script tools/draw_readme.gd -- <folder>
+## The frames of the moving clip go to that folder, to be joined into .github/media/war.gif.
+extends SceneTree
+
+const MEDIA := "res://.github/media/"
+## Drawn pixels of the banner for each one of the art.
+const ZOOM := 2
+## Physics ticks between two frames of the clip.
+const STEP := 5
+const FRAMES := 36
+
+var _room: Node
+
+
+func _initialize() -> void:
+	_run.call_deferred()
+
+
+func _run() -> void:
+	# A key or the mouse on the window would change the pictures.
+	root.gui_disable_input = true
+	seed(7)
+	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(MEDIA))
+	_banner()
+	_medals()
+	await _menu()
+	_room = (load("res://scenes/dev/test_room.tscn") as PackedScene).instantiate()
+	root.add_child(_room)
+	await _seconds(0.5)
+	_room.show_panel(false)
+	await _tavern()
+	await _castle()
+	await _dungeon()
+	await _cavern()
+	await _goal()
+	await _war(OS.get_cmdline_user_args()[0])
+	quit()
+
+
+## The title of the menu, hung from its chains between the two carts, over nothing.
+func _banner() -> void:
+	var picture := Image.create_empty(800, 150, false, Image.FORMAT_RGBA8)
+	var board := Vector2i(400, 86)
+	var link := _image("res://assets/ui/chain_link.png")
+	for side: int in [-180, 180]:
+		for y in range(0, 40, link.get_height() - 3):
+			_paste(picture, link, Vector2i(board.x + side, y))
+	_paste(picture, _image("res://assets/ui/title_board.png"), board)
+	_paste(picture, _image("res://assets/ui/title_ring.png"), board + Vector2i(103, -1))
+	_paste(picture, _image("res://assets/ui/title_ball.png"), board + Vector2i(103, 4))
+	for cart: Array in [["red", 56], ["blue", 744]]:
+		var frames: SpriteFrames = load("res://assets/carts/cart_%s.tres" % cart[0])
+		_paste(picture, _rgba(frames.get_frame_texture(&"idle", 0).get_image()), Vector2i(cart[1], 88))
+	picture.resize(picture.get_width() * ZOOM, picture.get_height() * ZOOM, Image.INTERPOLATE_NEAREST)
+	picture.save_png(ProjectSettings.globalize_path(MEDIA + "banner.png"))
+
+
+## The medal of each power-up, for its table.
+func _medals() -> void:
+	var frames: SpriteFrames = load("res://assets/power_ups/power_ups.tres")
+	for id in frames.get_animation_names():
+		var medal := _rgba(frames.get_frame_texture(id, 0).get_image())
+		medal.resize(medal.get_width() * ZOOM, medal.get_height() * ZOOM, Image.INTERPOLATE_NEAREST)
+		medal.save_png(ProjectSettings.globalize_path(MEDIA + "power_%s.png" % id))
+
+
+func _image(path: String) -> Image:
+	return _rgba((load(path) as Texture2D).get_image())
+
+
+func _rgba(image: Image) -> Image:
+	image.convert(Image.FORMAT_RGBA8)
+	return image
+
+
+func _paste(on: Image, what: Image, middle: Vector2i) -> void:
+	on.blend_rect(what, Rect2i(Vector2i.ZERO, what.get_size()), middle - what.get_size() / 2)
+
+
+func _menu() -> void:
+	var menu: Node = (load("res://scenes/menu/main_menu.tscn") as PackedScene).instantiate()
+	root.add_child(menu)
+	await _seconds(4.0)
+	await _save("menu")
+	menu.free()
+
+
+func _tavern() -> void:
+	await _match(0, 0.22)
+	_give(-1, [&"shield", &"grow"])
+	_give(1, [&"boost", &"magnet"])
+	await _seconds(1.5)
+	_give(-1, [&"multiball"])
+	await _seconds(1.6)
+	await _save("tavern")
+
+
+func _castle() -> void:
+	await _match(2, 0.47)
+	_room.side = -1
+	_room.attack(&"tower")
+	await _seconds(1.0)
+	_room.side = 1
+	_room.attack(&"tower")
+	await _seconds(0.9)
+	await _save("castle")
+
+
+func _dungeon() -> void:
+	await _match(1, 0.75)
+	_room.send_train(load("res://assets/train/kinds/prize.tres"))
+	await _seconds(4.2)
+	await _save("dungeon")
+
+
+func _cavern() -> void:
+	await _match(3, 0.75)
+	for place: Vector2 in [Vector2(320, 200), Vector2(620, 380), Vector2(660, 190)]:
+		_room.spot = place
+		_room.drop_obstacle(int(place.x) % 3)
+	await _seconds(1.6)
+	_room.spot = Vector2(480, 300)
+	_room.show_effect(&"explosion")
+	await _seconds(0.15)
+	await _save("cavern")
+
+
+func _goal() -> void:
+	await _match(0, 0.75)
+	_room.spot = Vector2(90, 290)
+	_room.show_effect(&"goal")
+	await _seconds(0.35)
+	await _save("goal")
+
+
+## The war train, as a short clip.
+func _war(folder: String) -> void:
+	await _match(2, 0.75)
+	_room.send_train(load("res://assets/train/kinds/war.tres"))
+	await _seconds(3.5)
+	DirAccess.make_dir_recursive_absolute(folder)
+	for i in FRAMES:
+		for tick in STEP:
+			await physics_frame
+		await RenderingServer.frame_post_draw
+		root.get_texture().get_image().save_png(folder.path_join("%03d.png" % i))
+
+
+## A new match of two AIs in that map, at that hour, with the ball already moving.
+func _match(map: int, hour: float) -> void:
+	_room.show_map(map)
+	_room.set_ai(-1, true)
+	_room.set_ai(1, true)
+	_room.day_night().is_running = false
+	_room.day_night().hour = hour
+	await _seconds(2.5)
+
+
+func _give(side: int, powers: Array) -> void:
+	_room.side = side
+	for power: StringName in powers:
+		_room.give_power(power)
+
+
+func _seconds(time: float) -> void:
+	await create_timer(time).timeout
+
+
+func _save(picture: String) -> void:
+	await RenderingServer.frame_post_draw
+	root.get_texture().get_image().save_png(ProjectSettings.globalize_path(MEDIA + picture + ".png"))

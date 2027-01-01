@@ -14,6 +14,14 @@
 [ext_resource type="PackedScene" uid="uid://bf3pqw8ku5d4f" path="res://scenes/power_ups/power_up.tscn" id="18_ik8nd"]
 [ext_resource type="Resource" path="res://assets/audio/cues/pickup.tres" id="19_hasjl"]
 [ext_resource type="Resource" uid="uid://b5ujxtp6w1yfa" path="res://assets/audio/cues/explosion.tres" id="20_37db4"]
+[ext_resource type="Script" uid="uid://biwsxo8qjhqyk" path="res://scripts/power_ups/power_kind.gd" id="22_02r5n"]
+[ext_resource type="Resource" path="res://assets/power_ups/kinds/boost.tres" id="23_275j6"]
+[ext_resource type="Resource" path="res://assets/power_ups/kinds/magnet.tres" id="24_3pf0p"]
+[ext_resource type="Resource" path="res://assets/power_ups/kinds/multiball.tres" id="25_6pkwk"]
+[ext_resource type="Resource" path="res://assets/power_ups/kinds/grow.tres" id="26_msk3y"]
+[ext_resource type="Resource" path="res://assets/power_ups/kinds/shield.tres" id="27_5gud3"]
+[ext_resource type="Resource" path="res://assets/power_ups/kinds/freeze.tres" id="28_we2j4"]
+[ext_resource type="Resource" path="res://assets/power_ups/kinds/mirror.tres" id="29_rj6x8"]
 [ext_resource type="PackedScene" uid="uid://b6qy7ce3vekwu" path="res://scenes/match/power_row.tscn" id="30_mp6mj"]
 [ext_resource type="PackedScene" uid="uid://b7mweloi334c5" path="res://scenes/hint/controls_hints.tscn" id="33_acp8w"]
 [ext_resource type="Script" uid="uid://y6fh7j52427n" path="res://scripts/match/team.gd" id="33_kyeld"]
@@ -135,6 +143,7 @@ camera = NodePath("../Camera")
 effects = NodePath("../Effects")
 obstacle_scenes = Array[PackedScene]([ExtResource("15_pxfpu"), ExtResource("16_jck11"), ExtResource("17_f283n")])
 power_up_scene = ExtResource("18_ik8nd")
+kinds = Array[ExtResource("22_02r5n")]([ExtResource("23_275j6"), ExtResource("24_3pf0p"), ExtResource("25_6pkwk"), ExtResource("26_msk3y"), ExtResource("27_5gud3"), ExtResource("28_we2j4"), ExtResource("29_rj6x8")])
 pickup_cue = ExtResource("19_hasjl")
 blast_cue = ExtResource("20_37db4")
 
@@ -174,12 +183,14 @@ unique_name_in_owner = true
 script = ExtResource("player")
 team = NodePath("../BlueTeam")
 
-[node name="Ai" type="Node" parent="." unique_id=2012800966 node_paths=PackedStringArray("team", "shots")]
+[node name="Ai" type="Node" parent="." unique_id=2012800966 node_paths=PackedStringArray("team", "shots", "top_wall", "bottom_wall")]
 unique_name_in_owner = true
 script = ExtResource("ai")
 team = NodePath("../BlueTeam")
 shots = NodePath("../Shots")
 level = ExtResource("normal")
+top_wall = NodePath("../Court/Walls/Top")
+bottom_wall = NodePath("../Court/Walls/Bottom")
 
 [node name="CartRed" parent="." unique_id=1946550872 instance=ExtResource("red")]
 unique_name_in_owner = true

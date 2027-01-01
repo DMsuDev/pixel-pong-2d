@@ -17,6 +17,7 @@ extends Node2D
 func _ready() -> void:
 	if music != null:
 		Audio.play_music(music)
+	%Version.text = "v%s" % ProjectSettings.get_setting("application/config/version")
 	%TitleBall.hide()
 	%Menu.landed.connect(_on_landed)
 	%TwoPlayers.pressed.connect(_open_setup.bind(%SetupTwoPlayers))
