@@ -1,0 +1,74 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://bfl2skylyt4qr" path="res://scripts/effects/shader_warmup.gd" id="script"]
+[ext_resource type="Shader" path="res://assets/effects/blast.gdshader" id="Blast"]
+[ext_resource type="Shader" path="res://assets/effects/crater.gdshader" id="Crater"]
+[ext_resource type="Shader" path="res://assets/cannon/fire.gdshader" id="Fire"]
+[ext_resource type="Shader" path="res://assets/train/smoke.gdshader" id="Smoke"]
+[ext_resource type="Material" path="res://assets/obstacles/glint.tres" id="Glint"]
+[ext_resource type="Material" path="res://assets/arena/tiles/rail.tres" id="Rail"]
+[ext_resource type="Material" path="res://assets/arena/tiles/chains.tres" id="Chains"]
+
+[sub_resource type="ShaderMaterial" id="BlastPaint"]
+shader = ExtResource("Blast")
+
+[sub_resource type="ShaderMaterial" id="CraterPaint"]
+shader = ExtResource("Crater")
+
+[sub_resource type="ShaderMaterial" id="FirePaint"]
+shader = ExtResource("Fire")
+
+[sub_resource type="ShaderMaterial" id="SmokePaint"]
+shader = ExtResource("Smoke")
+
+[node name="ShaderWarmup" type="Node2D" groups=["shader_warmup"]]
+script = ExtResource("script")
+
+[node name="Blast" type="ColorRect" parent="."]
+material = SubResource("BlastPaint")
+offset_left = -14.0
+offset_right = -12.0
+offset_bottom = 2.0
+mouse_filter = 2
+
+[node name="Crater" type="ColorRect" parent="."]
+material = SubResource("CraterPaint")
+offset_left = -10.0
+offset_right = -8.0
+offset_bottom = 2.0
+mouse_filter = 2
+
+[node name="Fire" type="ColorRect" parent="."]
+material = SubResource("FirePaint")
+offset_left = -6.0
+offset_right = -4.0
+offset_bottom = 2.0
+mouse_filter = 2
+
+[node name="Smoke" type="ColorRect" parent="."]
+material = SubResource("SmokePaint")
+offset_left = -2.0
+offset_right = 0.0
+offset_bottom = 2.0
+mouse_filter = 2
+
+[node name="Glint" type="ColorRect" parent="."]
+material = ExtResource("Glint")
+offset_left = 2.0
+offset_right = 4.0
+offset_bottom = 2.0
+mouse_filter = 2
+
+[node name="Rail" type="ColorRect" parent="."]
+material = ExtResource("Rail")
+offset_left = 6.0
+offset_right = 8.0
+offset_bottom = 2.0
+mouse_filter = 2
+
+[node name="Chains" type="ColorRect" parent="."]
+material = ExtResource("Chains")
+offset_left = 10.0
+offset_right = 12.0
+offset_bottom = 2.0
+mouse_filter = 2

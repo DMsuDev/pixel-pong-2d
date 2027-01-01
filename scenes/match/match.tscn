@@ -14,6 +14,7 @@
 [ext_resource type="PackedScene" uid="uid://dvnqus5emsdwu" path="res://scenes/obstacles/spikes_obstacle.tscn" id="17_f283n"]
 [ext_resource type="Resource" path="res://assets/audio/cues/power_end.tres" id="17_ik8nd"]
 [ext_resource type="PackedScene" uid="uid://bf3pqw8ku5d4f" path="res://scenes/power_ups/power_up.tscn" id="18_ik8nd"]
+[ext_resource type="PackedScene" path="res://scenes/effects/shader_warmup.tscn" id="18_we2j4"]
 [ext_resource type="Resource" path="res://assets/audio/cues/pickup.tres" id="19_hasjl"]
 [ext_resource type="Resource" uid="uid://b5ujxtp6w1yfa" path="res://assets/audio/cues/explosion.tres" id="20_37db4"]
 [ext_resource type="Script" uid="uid://biwsxo8qjhqyk" path="res://scripts/power_ups/power_kind.gd" id="22_02r5n"]
@@ -99,6 +100,9 @@ victory_music = ExtResource("victory")
 unique_name_in_owner = true
 
 [node name="Tavern" parent="Map" unique_id=557582546 instance=ExtResource("tavern")]
+
+[node name="ShaderWarmup" parent="." unique_id=1003040723 instance=ExtResource("18_we2j4")]
+position = Vector2(120, 290)
 
 [node name="Court" type="Node2D" parent="." unique_id=197040313]
 

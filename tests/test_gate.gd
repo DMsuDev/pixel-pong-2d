@@ -13,6 +13,7 @@ func run(root: Node) -> Array[String]:
 	_root.get_tree().scene_changed.connect(func() -> void: _changes += 1)
 	await _test_change()
 	await _test_leaves()
+	await _test_warmup()
 	await _test_missing_scene()
 	await _test_first_screen()
 	return _errors
@@ -64,6 +65,22 @@ func _test_leaves() -> void:
 
 func _leaves() -> GateLeaves:
 	return Gate.get_node("%Leaves").get_child(0)
+
+
+## The leaves do not move until every shader of the match has been drawn.
+func _test_warmup() -> void:
+	for path: String in ["res://scenes/match/match.tscn", "res://scenes/menu/main_menu.tscn"]:
+		Gate.go_to(path, "", "", 3.0)
+		await _root.get_tree().scene_changed
+		_expect(_root.get_tree().get_nodes_in_group(ShaderWarmup.GROUP).size(), 1, "shaders: %s prepares them" % path)
+		var is_early := false
+		var limit := Time.get_ticks_msec() + 8000
+		while Gate.is_busy and Time.get_ticks_msec() < limit:
+			if _root.get_tree().get_first_node_in_group(ShaderWarmup.GROUP) != null:
+				is_early = is_early or not Gate._is_blocking
+			await _root.get_tree().process_frame
+		_expect(is_early, false, "shaders: %s waits for them" % path)
+		_expect(_root.get_tree().get_nodes_in_group(ShaderWarmup.GROUP).size(), 0, "shaders: %s leaves nothing" % path)
 
 
 func _test_missing_scene() -> void:
