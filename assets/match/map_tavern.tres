@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="MapInfo" format=3]
+
+[ext_resource type="AudioStream" uid="uid://b1m6qpgtjkmga" path="res://assets/audio/music/tavern.ogg" id="1_l7c4f"]
+[ext_resource type="PackedScene" uid="uid://0lrhxyaduqcq" path="res://scenes/arena/tavern.tscn" id="2_onm4n"]
+[ext_resource type="Script" uid="uid://dn0l0yyd7utwq" path="res://scripts/match/map_info.gd" id="3_e235q"]
+
+[resource]
+script = ExtResource("3_e235q")
+title = "Tavern"
+scene = ExtResource("2_onm4n")
+music = ExtResource("1_l7c4f")

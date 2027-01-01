@@ -8,11 +8,15 @@ signal cancelled
 signal map_changed(map: int)
 
 @export var versus_ai := false
+## The maps that the sign offers, and after them a random one.
+@export var maps: MapList
+@export var random_title := "Random"
 
 
 func _ready() -> void:
 	super()
 	_current = %Play
+	%Map.options = maps.titles() + PackedStringArray([random_title])
 	%Goals.index = maxi(%Goals.options.find(str(MatchSetup.goals)), 0)
 	%Map.index = MatchSetup.map if MatchSetup.map != MatchSetup.RANDOM_MAP else %Map.options.size() - 1
 	if versus_ai:

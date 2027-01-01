@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="MapInfo" format=3]
+
+[ext_resource type="PackedScene" uid="uid://bdlvg6snhrwto" path="res://scenes/gate/leaves_castle.tscn" id="1_m8jrg"]
+[ext_resource type="AudioStream" uid="uid://uo4qab1milq6" path="res://assets/audio/music/battle.ogg" id="2_0x2hx"]
+[ext_resource type="PackedScene" uid="uid://cnjt24aigc45i" path="res://scenes/arena/castle.tscn" id="3_27iv4"]
+[ext_resource type="Script" uid="uid://dn0l0yyd7utwq" path="res://scripts/match/map_info.gd" id="4_iopvv"]
+
+[resource]
+script = ExtResource("4_iopvv")
+title = "Castle"
+scene = ExtResource("3_27iv4")
+gate = ExtResource("1_m8jrg")
+music = ExtResource("2_0x2hx")

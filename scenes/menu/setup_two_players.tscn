@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://bq7yedy1i4plj"]
 
+[ext_resource type="Resource" path="res://assets/match/maps.tres" id="2_k5m0l"]
 [ext_resource type="Resource" path="res://assets/audio/cues/ui_move.tres" id="3_0dble"]
 [ext_resource type="Resource" path="res://assets/audio/cues/ball_hit.tres" id="4_4v0vr"]
 [ext_resource type="Resource" path="res://assets/audio/cues/ui_confirm.tres" id="4_pxr7b"]
@@ -18,6 +19,7 @@
 
 [node name="SetupTwoPlayers" type="Node2D" unique_id=526629140]
 script = ExtResource("setup")
+maps = ExtResource("2_k5m0l")
 move_cue = ExtResource("3_0dble")
 confirm_cue = ExtResource("4_pxr7b")
 crash_cue = ExtResource("4_4v0vr")
@@ -54,8 +56,7 @@ vertical_alignment = 1
 unique_name_in_owner = true
 position = Vector2(480, 156)
 label = "Map"
-options = PackedStringArray("Tavern", "Dungeon", "Castle", "Cavern", "Random")
-text = "<  Map Tavern  >"
+text = "<  Map  >"
 
 [node name="Goals" parent="." unique_id=544992510 instance=ExtResource("opt")]
 unique_name_in_owner = true

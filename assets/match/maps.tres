@@ -1,16 +1,12 @@
 [gd_resource type="Resource" script_class="MapList" format=3]
 
-[ext_resource type="PackedScene" uid="uid://0lrhxyaduqcq" path="res://scenes/arena/tavern.tscn" id="1_tavern"]
-[ext_resource type="PackedScene" uid="uid://co4houfi4l4wt" path="res://scenes/arena/dungeon.tscn" id="2_dungeon"]
-[ext_resource type="PackedScene" uid="uid://cnjt24aigc45i" path="res://scenes/arena/castle.tscn" id="3_castle"]
-[ext_resource type="PackedScene" uid="uid://bf4srogcdygwx" path="res://scenes/arena/cavern.tscn" id="4_cavern"]
-[ext_resource type="PackedScene" uid="uid://bdlvg6snhrwto" path="res://scenes/gate/leaves_castle.tscn" id="5_gate"]
-[ext_resource type="Script" path="res://scripts/match/map_list.gd" id="6_script"]
-[ext_resource type="AudioStream" path="res://assets/audio/music/tavern.ogg" id="7_tavern"]
-[ext_resource type="AudioStream" path="res://assets/audio/music/battle.ogg" id="8_battle"]
+[ext_resource type="Script" uid="uid://dn0l0yyd7utwq" path="res://scripts/match/map_info.gd" id="1_0qqjl"]
+[ext_resource type="Resource" path="res://assets/match/map_tavern.tres" id="2_y3om2"]
+[ext_resource type="Resource" path="res://assets/match/map_dungeon.tres" id="3_q76sn"]
+[ext_resource type="Resource" path="res://assets/match/map_castle.tres" id="4_tcct0"]
+[ext_resource type="Resource" path="res://assets/match/map_cavern.tres" id="5_j66wt"]
+[ext_resource type="Script" uid="uid://b01t78mb4e3ls" path="res://scripts/match/map_list.gd" id="6_script"]
 
 [resource]
 script = ExtResource("6_script")
-scenes = Array[PackedScene]([ExtResource("1_tavern"), ExtResource("2_dungeon"), ExtResource("3_castle"), ExtResource("4_cavern")])
-gates = Array[PackedScene]([null, ExtResource("5_gate"), ExtResource("5_gate"), ExtResource("5_gate")])
-music = Array[AudioStream]([ExtResource("7_tavern"), ExtResource("8_battle"), ExtResource("8_battle"), ExtResource("8_battle")])
+entries = Array[ExtResource("1_0qqjl")]([ExtResource("2_y3om2"), ExtResource("3_q76sn"), ExtResource("4_tcct0"), ExtResource("5_j66wt")])

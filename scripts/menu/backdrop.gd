@@ -44,7 +44,7 @@ func _process(delta: float) -> void:
 
 ## Shows a map of the list. With RANDOM_MAP they take turns.
 func show_map(map: int) -> void:
-	var next := (_map + 1) % maps.scenes.size() if map == MatchSetup.RANDOM_MAP else map
+	var next := (_map + 1) % maps.entries.size() if map == MatchSetup.RANDOM_MAP else map
 	if _map_change != null:
 		_map_change.kill()
 	if next == _map and %Map.modulate == Color.WHITE:
@@ -86,7 +86,7 @@ func throw_ball(to: Vector2, seconds: float) -> void:
 func _put_map(map: int) -> void:
 	_map = map
 	%Map.get_child(0).free()
-	%Map.add_child(maps.scenes[map].instantiate())
+	%Map.add_child(maps.entries[map].scene.instantiate())
 
 
 func _serve(side: float) -> void:

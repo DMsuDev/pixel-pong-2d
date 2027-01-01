@@ -15,6 +15,7 @@ func run(root: Node) -> Array[String]:
 	Settings.reset()
 	await _test_main_menu()
 	await _test_setup()
+	await _test_map_list()
 	await _test_map_preview()
 	await _test_settings()
 	await _test_keys()
@@ -104,6 +105,24 @@ func _test_setup() -> void:
 	_expect(MatchSetup.difficulty, 2, "the match knows the difficulty")
 	MatchSetup.difficulty = 1
 	MatchSetup.versus_ai = false
+
+
+## The menu takes the names from the list of maps, so a new map only needs its place there.
+func _test_map_list() -> void:
+	var menu: SetupMenu = (load("res://scenes/menu/setup_two_players.tscn") as PackedScene).instantiate()
+	var titles := menu.maps.titles()
+	_expect(titles, PackedStringArray(["Tavern", "Dungeon", "Castle", "Cavern"]), "list: the maps by name")
+	for entry: MapInfo in menu.maps.entries:
+		_expect(entry.scene != null and entry.music != null, true, "list: %s is complete" % entry.title)
+	var extra := MapInfo.new()
+	extra.title = "Forge"
+	var longer := MapList.new()
+	longer.entries = menu.maps.entries.duplicate()
+	longer.entries.append(extra)
+	menu.maps = longer
+	_root.add_child(menu)
+	_expect(menu.get_node("%Map").options, titles + PackedStringArray(["Forge", "Random"]), "list: the menu shows a new map")
+	await _remove(menu)
 
 
 func _test_map_preview() -> void:

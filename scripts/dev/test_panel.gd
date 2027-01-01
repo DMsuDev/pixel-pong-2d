@@ -98,6 +98,8 @@ func _send() -> void:
 
 func _read_game() -> void:
 	room.day_night().is_running = %Clock.button_pressed
+	for button: Button in %Maps.get_children():
+		button.text = room.game.maps.entries[button.get_index()].title
 	%Maps.get_child(maxi(MatchSetup.map, 0)).button_pressed = true
 
 
