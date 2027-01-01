@@ -1,47 +1,30 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://3oby6whwk1h"]
 
-[ext_resource type="Script" path="res://scripts/match/shield_wall.gd" id="1"]
-[ext_resource type="SpriteFrames" path="res://assets/power_ups/shield_blue.tres" id="2"]
+[ext_resource type="SpriteFrames" uid="uid://c03wlt5j3kvue" path="res://assets/power_ups/shield_blue.tres" id="2"]
+[ext_resource type="PackedScene" uid="uid://dsfo6x8bp8e5y" path="res://scenes/match/shield_wall.tscn" id="base"]
 
-[node name="ShieldWall" type="Node2D"]
-script = ExtResource("1")
+[node name="ShieldWall" unique_id=538377411 instance=ExtResource("base")]
 
-[node name="Shield1" type="AnimatedSprite2D" parent="."]
-position = Vector2(0, -140)
+[node name="Shield1" parent="." index="0" unique_id=1251182175]
 sprite_frames = ExtResource("2")
-animation = &"idle"
 
-[node name="Shield2" type="AnimatedSprite2D" parent="."]
-position = Vector2(0, -100)
+[node name="Shield2" parent="." index="1" unique_id=2054402697]
 sprite_frames = ExtResource("2")
-animation = &"idle"
 
-[node name="Shield3" type="AnimatedSprite2D" parent="."]
-position = Vector2(0, -60)
+[node name="Shield3" parent="." index="2" unique_id=1321726939]
 sprite_frames = ExtResource("2")
-animation = &"idle"
 
-[node name="Shield4" type="AnimatedSprite2D" parent="."]
-position = Vector2(0, -20)
+[node name="Shield4" parent="." index="3" unique_id=554614584]
 sprite_frames = ExtResource("2")
-animation = &"idle"
 
-[node name="Shield5" type="AnimatedSprite2D" parent="."]
-position = Vector2(0, 20)
+[node name="Shield5" parent="." index="4" unique_id=1982156860]
 sprite_frames = ExtResource("2")
-animation = &"idle"
 
-[node name="Shield6" type="AnimatedSprite2D" parent="."]
-position = Vector2(0, 60)
+[node name="Shield6" parent="." index="5" unique_id=1585277483]
 sprite_frames = ExtResource("2")
-animation = &"idle"
 
-[node name="Shield7" type="AnimatedSprite2D" parent="."]
-position = Vector2(0, 100)
+[node name="Shield7" parent="." index="6" unique_id=543009428]
 sprite_frames = ExtResource("2")
-animation = &"idle"
 
-[node name="Shield8" type="AnimatedSprite2D" parent="."]
-position = Vector2(0, 140)
+[node name="Shield8" parent="." index="7" unique_id=173111064]
 sprite_frames = ExtResource("2")
-animation = &"idle"

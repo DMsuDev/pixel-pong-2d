@@ -37,6 +37,7 @@ func _play() -> void:
 	await _test_pause()
 	await _test_players()
 	await _test_court()
+	_test_shared_scenes()
 
 
 func _test_cart() -> void:
@@ -294,6 +295,18 @@ func _test_court() -> void:
 	ai.top_wall.position.y += 20.0
 	_expect(ai.limits(radius), Vector2(152, 448), "court: they follow a wall")
 	await _stop()
+
+
+## A change in a base scene reaches both variants.
+func _test_shared_scenes() -> void:
+	for family: Array in [["cart/cart", "cart/cart_red", "cart/cart_blue"],
+			["match/shield_wall", "match/shield_wall_red", "match/shield_wall_blue"],
+			["match/score_banner", "match/score_banner_red", "match/score_banner_blue"],
+			["obstacles/crystal", "obstacles/crystal_ice", "obstacles/crystal_violet"]]:
+		for i in [1, 2]:
+			var scene: PackedScene = load("res://scenes/%s.tscn" % family[i])
+			var base := scene.get_state().get_node_instance(0)
+			_expect("" if base == null else base.resource_path, "res://scenes/%s.tscn" % family[0], "scenes: %s has its base" % family[i])
 
 
 ## Puts the ball in play from any place.
